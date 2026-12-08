@@ -105,6 +105,12 @@ async function seedState(context, extensionId) {
     const before = await sendToBackground(page, { type: UPDATE_STATE });
     assertKnownSettings(before);
 
+    // A fresh profile deletes nothing until setup is completed.
+    await sendToBackground(page, {
+      type: DISPATCH,
+      action: { type: 'COMPLETE_SETUP', payload: { keep: [] } },
+    });
+
     for (const [name, value] of Object.entries(SEED_SETTINGS)) {
       await sendToBackground(page, {
         type: DISPATCH,
@@ -124,6 +130,9 @@ async function seedState(context, extensionId) {
       throw new SetupError(
         `seeding did not install the ${WHITELIST_EXPRESSION.expression} whitelist entry`,
       );
+    }
+    if (state.setup.pending !== false) {
+      throw new SetupError('seeding did not complete the first-run setup');
     }
     assertSettingValue(state, 'activeMode', true);
     assertSettingValue(state, 'localStorageCleanup', true);

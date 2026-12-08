@@ -21,6 +21,7 @@ import {
   getStoreId,
   isChrome,
   isFirefoxAndroid,
+  isSetupPending,
   showNotification,
   sleep,
 } from '../services/Libs';
@@ -98,6 +99,34 @@ export const addExpression = (payload: Expression) => (
     },
     type: ReduxConstants.ADD_EXPRESSION,
   });
+};
+
+export const completeSetup = (payload: { keep: string[] }) => (
+  dispatch: Dispatch<ReduxAction>,
+  getState: GetState,
+): void => {
+  payload.keep.forEach((expression) => {
+    // Every "Keep ..." option on, whatever the list defaults say.
+    const entry = {
+      cleanAllCookies: true,
+      cleanSiteData: [],
+      expression,
+      listType: ListType.WHITE,
+      storeId: 'default',
+    };
+    const existing = getState().lists.default?.find(
+      (e) => e.expression === expression,
+    );
+    if (existing) {
+      updateExpression({ ...existing, ...entry })(dispatch, getState);
+    } else {
+      addExpression(entry)(dispatch, getState);
+    }
+  });
+  // A leftover setup page still adds its sites, but changes nothing else.
+  if (!isSetupPending(getState())) return;
+  dispatch({ type: ReduxConstants.FINISH_SETUP });
+  dispatch(updateSetting({ name: SettingID.ACTIVE_MODE, value: true }));
 };
 
 export const clearExpressions = (payload: StoreIdToExpressionList) => (

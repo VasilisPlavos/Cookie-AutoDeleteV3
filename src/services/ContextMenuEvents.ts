@@ -26,6 +26,7 @@ import {
   getHostname,
   getSetting,
   isChrome,
+  isSetupPending,
   isFirefoxNotAndroid,
   localFileToRegex,
   parseCookieStoreId,
@@ -289,6 +290,7 @@ export default class ContextMenuEvents extends StoreUser {
       title: browser.i18n.getMessage('settingsText'),
     });
 
+    ContextMenuEvents.applySetupState();
   }
 
   public static async menuClear(): Promise<void> {
@@ -314,6 +316,23 @@ export default class ContextMenuEvents extends StoreUser {
       },
       ContextMenuEvents.onCreatedOrUpdated,
     );
+  }
+
+  public static applySetupState(): void {
+    if (!browser.contextMenus || !ContextMenuEvents.isInitialized) return;
+    const enabled = !isSetupPending(StoreUser.store.getState());
+    [
+      ContextMenuEvents.MenuID.PARENT_CLEAN,
+      ContextMenuEvents.MenuID.CLEAN,
+      ContextMenuEvents.MenuID.CLEAN_OPEN,
+      ContextMenuEvents.MenuID.ACTIVE_MODE,
+    ].forEach((id) => {
+      // Fails harmlessly while menuInit rebuilds; menuInit then reapplies.
+      Promise.resolve(browser.contextMenus.update(id, { enabled })).then(
+        ContextMenuEvents.onCreatedOrUpdated,
+        ContextMenuEvents.onCreatedOrUpdated,
+      );
+    });
   }
 
   public static updateMenuItemCheckbox(id: string, checked: boolean): void {
@@ -380,6 +399,12 @@ export default class ContextMenuEvents extends StoreUser {
       },
       debug,
     );
+    if (
+      info.menuItemId === ContextMenuEvents.MenuID.ACTIVE_MODE &&
+      isSetupPending(StoreUser.store.getState())
+    ) {
+      return;
+    }
     const cookieStoreId = (tab && tab.cookieStoreId) || '';
     const selectionText = (info && info.selectionText) || '';
     if (

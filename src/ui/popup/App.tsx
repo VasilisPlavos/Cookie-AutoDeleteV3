@@ -28,6 +28,7 @@ import {
   isAnIP,
   isChrome,
   isFirefoxNotAndroid,
+  isSetupPending,
   localFileToRegex,
   parseCookieStoreId,
 } from '../../services/Libs';
@@ -37,6 +38,7 @@ import ActivityTable from '../common_components/ActivityTable';
 import IconButton from '../common_components/IconButton';
 import CleanCollapseGroup from './components/CleanCollapseGroup';
 import FilteredExpression from './components/FilteredExpression';
+import SetupPending from './components/SetupPending';
 import { animateFlash } from './popupLib';
 
 interface DispatchProps {
@@ -114,6 +116,13 @@ class App extends Component<PopupAppComponentProps, InitialState> {
 
   public render() {
     const { tab, storeId } = this.state;
+    if (isSetupPending(this.props.state)) {
+      return (
+        <div id="cadPopup" className="container-fluid">
+          <SetupPending />
+        </div>
+      );
+    }
     if (!tab) {
       return 'Loading';
     }

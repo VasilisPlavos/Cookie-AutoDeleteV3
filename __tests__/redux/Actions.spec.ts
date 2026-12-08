@@ -143,3 +143,108 @@ describe('cookieCleanup', () => {
     expect(store.getState().domainsToClean).toEqual(['protected.com']);
   });
 });
+
+describe('completeSetup', () => {
+  const pendingStore = (): Store<State, ReduxAction> =>
+    createStore({
+      ...initialState,
+      setup: { pending: true, reopenOnStartup: true },
+      settings: {
+        ...initialState.settings,
+        [SettingID.ACTIVE_MODE]: { name: SettingID.ACTIVE_MODE, value: false },
+      },
+    });
+
+  it('whitelists the kept sites, ends setup and enables Active Mode', () => {
+    const store = pendingStore();
+    store.dispatch<any>(Actions.completeSetup({ keep: ['*.github.com'] }));
+
+    expect(store.getState().lists.default).toEqual([
+      expect.objectContaining({
+        expression: '*.github.com',
+        listType: ListType.WHITE,
+      }),
+    ]);
+    expect(store.getState().setup.pending).toBe(false);
+    expect(store.getState().settings[SettingID.ACTIVE_MODE].value).toBe(true);
+  });
+
+  it('still keeps sites chosen on a page left over after setup ended', () => {
+    const store = pendingStore();
+    store.dispatch<any>(Actions.completeSetup({ keep: [] }));
+    store.dispatch<any>(
+      Actions.updateSetting({ name: SettingID.ACTIVE_MODE, value: false }),
+    );
+
+    store.dispatch<any>(Actions.completeSetup({ keep: ['*.github.com'] }));
+
+    expect(store.getState().lists.default).toEqual([
+      expect.objectContaining({ expression: '*.github.com' }),
+    ]);
+    expect(store.getState().settings[SettingID.ACTIVE_MODE].value).toBe(false);
+  });
+
+  it('adds no expression for "clean everything"', () => {
+    const store = pendingStore();
+    store.dispatch<any>(Actions.completeSetup({ keep: [] }));
+    expect(store.getState().lists).toEqual({});
+    expect(store.getState().setup.pending).toBe(false);
+  });
+});
+
+describe('completeSetup with an existing greylist entry', () => {
+  it('moves a kept site to the whitelist', () => {
+    const store: Store<State, ReduxAction> = createStore({
+      ...initialState,
+      setup: { pending: true, reopenOnStartup: false },
+      lists: {
+        default: [
+          {
+            expression: '*.a.com',
+            id: '1',
+            listType: ListType.GREY,
+            storeId: 'default',
+          },
+        ],
+      },
+    });
+
+    store.dispatch<any>(Actions.completeSetup({ keep: ['*.a.com'] }));
+
+    expect(store.getState().lists.default).toEqual([
+      expect.objectContaining({
+        expression: '*.a.com',
+        listType: ListType.WHITE,
+      }),
+    ]);
+  });
+});
+
+describe('completeSetup keep options', () => {
+  it('keeps all cookies and site data for a kept entry, whatever the defaults', () => {
+    const store: Store<State, ReduxAction> = createStore({
+      ...initialState,
+      setup: { pending: true, reopenOnStartup: false },
+      lists: {
+        default: [
+          {
+            cleanAllCookies: false,
+            cleanSiteData: [SiteDataType.CACHE],
+            expression: `_Default:${ListType.WHITE}`,
+            id: '1',
+            listType: ListType.WHITE,
+            storeId: 'default',
+          },
+        ],
+      },
+    });
+
+    store.dispatch<any>(Actions.completeSetup({ keep: ['a.com'] }));
+
+    expect(
+      store.getState().lists.default.find((e) => e.expression === 'a.com'),
+    ).toEqual(
+      expect.objectContaining({ cleanAllCookies: true, cleanSiteData: [] }),
+    );
+  });
+});

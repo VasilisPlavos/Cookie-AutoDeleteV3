@@ -1004,3 +1004,6 @@ export const validateExpressionDomain = (input: string): string => {
   }
   return '';
 };
+
+export const isSetupPending = (state: State): boolean =>
+  state.setup.pending === true;

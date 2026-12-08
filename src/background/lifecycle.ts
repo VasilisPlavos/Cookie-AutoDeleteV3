@@ -8,11 +8,18 @@ import { Store } from 'redux';
 import { validateSettings } from '../redux/Actions';
 import createStore from '../redux/Store';
 import {
+  applySetupBadge,
   checkIfProtected,
   setGlobalIcon,
 } from '../services/BrowserActionService';
+import ContextMenuEvents from '../services/ContextMenuEvents';
+import TabEvents from '../services/TabEvents';
 import ContextualIdentitiesEvents from '../services/ContextualIdentitiesEvents';
-import { detectPartitionedCookieSupport, getSetting } from '../services/Libs';
+import {
+  detectPartitionedCookieSupport,
+  getSetting,
+  isSetupPending,
+} from '../services/Libs';
 import { detectBrowser } from '../services/BrowserDetect';
 import SettingService from '../services/SettingService';
 import StoreUser from '../services/StoreUser';
@@ -168,6 +175,21 @@ async function init(): Promise<void> {
     }),
   );
   store.subscribe(saveSubscriber);
+  store.subscribe(
+    onSliceChange(store, (s) => s.setup, () => {
+      ContextMenuEvents.applySetupState();
+      const pending = isSetupPending(store.getState());
+      void applySetupBadge(pending).then(() =>
+        pending ? undefined : TabEvents.refreshAllTabs(),
+      );
+    }),
+  );
+
+  // Decided here rather than in onInstalled, which other events can beat.
+  // Dispatched after saveSubscriber so that it persists.
+  if ((local as { state?: string }).state === undefined) {
+    store.dispatch({ type: ReduxConstants.BEGIN_SETUP });
+  }
 
   store.dispatch(validateSettings());
 
@@ -176,6 +198,12 @@ async function init(): Promise<void> {
   );
 
   await checkIfProtected(store.getState());
+
+  // The badge does not survive a browser restart.
+  if (isSetupPending(store.getState())) {
+    // Not awaited: it takes one call per tab, and every event waits on init.
+    void applySetupBadge(true);
+  }
 
   if (browser.contextualIdentities) {
     await ContextualIdentitiesEvents.init();

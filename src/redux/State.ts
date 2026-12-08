@@ -142,6 +142,7 @@ export const initialState: State = {
   activityLog: [],
   cache: {},
   domainsToClean: [],
+  setup: { pending: false, reopenOnStartup: false },
 };
 
 // The authoritative "setting keys this version knows about" — the single
