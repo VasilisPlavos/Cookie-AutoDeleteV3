@@ -53,6 +53,12 @@ type State = Readonly<{
   activityLog: ReadonlyArray<ActivityLog>;
   cache: CacheMap;
   domainsToClean: ReadonlyArray<string>;
+  setup: SetupState;
+}>;
+
+type SetupState = Readonly<{
+  pending: boolean;
+  reopenOnStartup: boolean;
 }>;
 
 type Expression = Readonly<{

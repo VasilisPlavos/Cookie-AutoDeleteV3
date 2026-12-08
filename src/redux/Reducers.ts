@@ -265,6 +265,22 @@ export const domainsToClean = (
   }
 };
 
+export const setup = (
+  state: SetupState = initialState.setup,
+  action: ReduxAction,
+): SetupState => {
+  switch (action.type) {
+    case ReduxConstants.BEGIN_SETUP:
+      return { pending: true, reopenOnStartup: true };
+    case ReduxConstants.SETUP_REOPENED:
+      return { ...state, reopenOnStartup: false };
+    case ReduxConstants.FINISH_SETUP:
+      return initialState.setup;
+    default:
+      return state;
+  }
+};
+
 export default combineReducers<State, ReduxAction>({
   activityLog,
   cache,
@@ -273,4 +289,5 @@ export default combineReducers<State, ReduxAction>({
   domainsToClean,
   lists,
   settings,
+  setup,
 });

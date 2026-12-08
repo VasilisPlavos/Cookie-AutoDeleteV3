@@ -143,3 +143,37 @@ describe('cookieCleanup', () => {
     expect(store.getState().domainsToClean).toEqual(['protected.com']);
   });
 });
+
+describe('completeSetup', () => {
+  const pendingStore = (): Store<State, ReduxAction> =>
+    createStore({
+      ...initialState,
+      setup: { pending: true, reopenOnStartup: true },
+      settings: {
+        ...initialState.settings,
+        [SettingID.ACTIVE_MODE]: { name: SettingID.ACTIVE_MODE, value: false },
+      },
+    });
+
+  it('whitelists the kept sites, ends setup and enables Active Mode, once', () => {
+    const store = pendingStore();
+    store.dispatch<any>(Actions.completeSetup({ keep: ['*.github.com'] }));
+    store.dispatch<any>(Actions.completeSetup({ keep: ['*.other.com'] }));
+
+    expect(store.getState().lists.default).toEqual([
+      expect.objectContaining({
+        expression: '*.github.com',
+        listType: ListType.WHITE,
+      }),
+    ]);
+    expect(store.getState().setup.pending).toBe(false);
+    expect(store.getState().settings[SettingID.ACTIVE_MODE].value).toBe(true);
+  });
+
+  it('adds no expression for "clean everything"', () => {
+    const store = pendingStore();
+    store.dispatch<any>(Actions.completeSetup({ keep: [] }));
+    expect(store.getState().lists).toEqual({});
+    expect(store.getState().setup.pending).toBe(false);
+  });
+});

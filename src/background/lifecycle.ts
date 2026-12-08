@@ -169,6 +169,12 @@ async function init(): Promise<void> {
   );
   store.subscribe(saveSubscriber);
 
+  // Decided here rather than in onInstalled, which other events can beat.
+  // Dispatched after saveSubscriber so that it persists.
+  if ((local as { state?: string }).state === undefined) {
+    store.dispatch({ type: ReduxConstants.BEGIN_SETUP });
+  }
+
   store.dispatch(validateSettings());
 
   await setGlobalIcon(

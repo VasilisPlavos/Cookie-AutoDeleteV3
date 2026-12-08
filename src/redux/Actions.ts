@@ -21,6 +21,7 @@ import {
   getStoreId,
   isChrome,
   isFirefoxAndroid,
+  isSetupPending,
   showNotification,
   sleep,
 } from '../services/Libs';
@@ -30,6 +31,7 @@ import {
   ADD_EXPRESSION,
   CLEAR_ACTIVITY_LOG,
   CLEAR_EXPRESSIONS,
+  COMPLETE_SETUP,
   COOKIE_CLEANUP,
   INCREMENT_COOKIE_DELETED_COUNTER,
   ReduxAction,
@@ -49,6 +51,13 @@ import { initialState } from './State';
 export const addExpressionUI = (payload: Expression): ADD_EXPRESSION => ({
   payload,
   type: ReduxConstants.ADD_EXPRESSION,
+});
+
+export const completeSetupUI = (payload: {
+  keep: string[];
+}): COMPLETE_SETUP => ({
+  payload,
+  type: ReduxConstants.COMPLETE_SETUP,
 });
 
 export const clearExpressionsUI = (
@@ -98,6 +107,22 @@ export const addExpression = (payload: Expression) => (
     },
     type: ReduxConstants.ADD_EXPRESSION,
   });
+};
+
+export const completeSetup = (payload: { keep: string[] }) => (
+  dispatch: Dispatch<ReduxAction>,
+  getState: GetState,
+): void => {
+  if (!isSetupPending(getState())) return;
+  payload.keep.forEach((expression) =>
+    addExpression({
+      expression,
+      listType: ListType.WHITE,
+      storeId: 'default',
+    })(dispatch, getState),
+  );
+  dispatch({ type: ReduxConstants.FINISH_SETUP });
+  dispatch(updateSetting({ name: SettingID.ACTIVE_MODE, value: true }));
 };
 
 export const clearExpressions = (payload: StoreIdToExpressionList) => (

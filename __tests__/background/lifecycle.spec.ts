@@ -45,6 +45,18 @@ describe('background/lifecycle', () => {
     global.browser.runtime.getBrowserInfo = jest.fn().mockResolvedValue({ version: '100', name: 'Firefox', vendor: 'Mozilla', buildID: '0' });
   });
 
+  describe('first-run detection', () => {
+    it.each([
+      ['no stored state', {}, true],
+      ['stored state without a setup marker', { state: '{}' }, false],
+      ['unreadable stored state', { state: 'x' }, false],
+    ])('%s -> pending %s', async (_name, stored, pending) => {
+      when(global.browser.storage.local.get).calledWith().mockResolvedValue(stored as never);
+      await ready();
+      expect(getStore().getState().setup.pending).toBe(pending);
+    });
+  });
+
   describe('ready()', () => {
     it('returns the same Promise for concurrent callers (idempotent)', async () => {
       const p1 = ready();
