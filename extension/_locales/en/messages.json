@@ -1224,5 +1224,61 @@
   "whiteListWordText": {
     "message": "Whitelist",
     "description": "Whitelist"
+  },
+  "setupRequiredText": {
+    "message": "A choice is required. Cookie AutoDelete will not clean anything until you choose.",
+    "description": "A choice is required. Cookie AutoDelete will not clean anything until you choose."
+  },
+  "setupCleanAllTitle": {
+    "message": "Clean everything",
+    "description": "Clean everything"
+  },
+  "setupCleanAllDescription": {
+    "message": "As soon as you close a tab, cookies are deleted for every site that is not open. You will be signed out of your accounts.",
+    "description": "As soon as you close a tab, cookies are deleted for every site that is not open. You will be signed out of your accounts."
+  },
+  "setupChooseTitle": {
+    "message": "Choose what to keep first",
+    "description": "Choose what to keep first"
+  },
+  "setupChooseDescription": {
+    "message": "Pick the sites you want to stay signed in to. Everything else is cleaned as in \"Clean everything\".",
+    "description": "Pick the sites you want to stay signed in to. Everything else is cleaned as in \"Clean everything\"."
+  },
+  "setupBackText": {
+    "message": "Back",
+    "description": "Back"
+  },
+  "setupOpenNowText": {
+    "message": "Open now",
+    "description": "Open now"
+  },
+  "setupKnownText": {
+    "message": "Known services found",
+    "description": "Known services found"
+  },
+  "setupSearchText": {
+    "message": "Search other sites",
+    "description": "Search other sites"
+  },
+  "setupKeepButton": {
+    "message": "Keep the selected sites and start cleaning",
+    "description": "Keep the selected sites and start cleaning"
+  },
+  "setupDeleteNote": {
+    "message": "Cookies of all other sites will be deleted.",
+    "description": "Cookies of all other sites will be deleted."
+  },
+  "setupPendingText": {
+    "message": "Setup is not finished. No cookies are deleted until you choose.",
+    "description": "Setup is not finished. No cookies are deleted until you choose."
+  },
+  "setupFinishText": {
+    "message": "Finish setup",
+    "description": "Finish setup"
+  },
+  "setupReadError": {
+    "message": "Could not read your cookies. Reload this page to try again.",
+    "description": "Could not read your cookies. Reload this page to try again."
   }
 }

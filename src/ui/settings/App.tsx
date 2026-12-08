@@ -13,15 +13,18 @@
  */
 import { Component } from 'react';
 import { connect } from 'react-redux';
+import { isSetupPending } from '../../services/Libs';
 import ErrorBoundary from '../common_components/ErrorBoundary';
 import About from './components/About';
 import ActivityLog from './components/ActivityLog';
 import Expressions from './components/Expressions';
 import Settings from './components/Settings';
+import Setup from './components/Setup';
 import SideBar from './components/SideBar';
 import Welcome from './components/Welcome';
 
 interface OwnProps {
+  setupPending: boolean;
   sizeSetting: number;
 }
 
@@ -64,6 +67,15 @@ class App extends Component<OwnProps> {
 
   public render() {
     const { activeTab } = this.state;
+    if (this.props.setupPending) {
+      return (
+        <ErrorBoundary>
+          <div className="container">
+            <Setup />
+          </div>
+        </ErrorBoundary>
+      );
+    }
     return (
       <div id="layout" className="layout">
         <SideBar
@@ -87,6 +99,7 @@ class App extends Component<OwnProps> {
 const mapStateToProps = (state: State) => {
   const { settings } = state;
   return {
+    setupPending: isSetupPending(state),
     sizeSetting: (settings[SettingID.SIZE_SETTING].value as number) || 16,
   };
 };
