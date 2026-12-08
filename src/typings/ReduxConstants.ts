@@ -31,6 +31,10 @@ export const enum ReduxConstants {
   ADD_DOMAIN_TO_CLEAN = 'ADD_DOMAIN_TO_CLEAN',
   REMOVE_DOMAINS_TO_CLEAN = 'REMOVE_DOMAINS_TO_CLEAN',
   RESET_ALL = 'RESET_ALL',
+  BEGIN_SETUP = 'BEGIN_SETUP',
+  SETUP_REOPENED = 'SETUP_REOPENED',
+  FINISH_SETUP = 'FINISH_SETUP',
+  COMPLETE_SETUP = 'COMPLETE_SETUP',
 }
 
 export type ReduxAction =
@@ -51,7 +55,25 @@ export type ReduxAction =
   | REMOVE_ACTIVITY_LOG
   | ADD_DOMAIN_TO_CLEAN
   | REMOVE_DOMAINS_TO_CLEAN
-  | RESET_ALL;
+  | RESET_ALL
+  | BEGIN_SETUP
+  | SETUP_REOPENED
+  | FINISH_SETUP
+  | COMPLETE_SETUP;
+
+export type BEGIN_SETUP = Readonly<{
+  type: ReduxConstants.BEGIN_SETUP;
+}>;
+export type SETUP_REOPENED = Readonly<{
+  type: ReduxConstants.SETUP_REOPENED;
+}>;
+export type FINISH_SETUP = Readonly<{
+  type: ReduxConstants.FINISH_SETUP;
+}>;
+export type COMPLETE_SETUP = Readonly<{
+  type: ReduxConstants.COMPLETE_SETUP;
+  payload: { keep: string[] };
+}>;
 
 export type ADD_EXPRESSION = Readonly<{
   type: ReduxConstants.ADD_EXPRESSION;

@@ -1,6 +1,12 @@
 {
   "releases": [
     {
+      "version": "1.4.0",
+      "notes": [
+        "New installs now ask whether to clean everything or first choose which sites stay signed in. Nothing is deleted until you choose."
+      ]
+    },
+    {
       "version": "1.3.6",
       "notes": [
         "Updated the code-quality tooling. No change to how the extension behaves."

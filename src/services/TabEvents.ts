@@ -344,6 +344,13 @@ export default class TabEvents extends StoreUser {
       showNumberOfCookiesInIcon(tab, cookieLength);
     }
   };
+  public static async refreshAllTabs(): Promise<void> {
+    const tabs = await browser.tabs.query({ windowType: 'normal' });
+    for (const tab of tabs) {
+      await TabEvents.getAllCookieActions(tab);
+    }
+  }
+
   // Switching to a tab is the only moment a stale per-tab icon becomes visible:
   // list edits repaint just the active tab, so a tab that was in the background
   // when its list membership changed still shows the old colour.

@@ -11,6 +11,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
+import { setup } from '../../src/redux/Reducers';
 import {
   activityLog,
   cache,
@@ -611,5 +612,28 @@ describe('Reducer', () => {
       );
       expect(newState).toStrictEqual(initialState.settings);
     });
+  });
+});
+
+describe('setup reducer', () => {
+  const pending = { pending: true, reopenOnStartup: true };
+  const run = (state: SetupState | undefined, type: ReduxConstants) =>
+    setup(state, { type } as any);
+
+  it('moves through begin, reopened and finished', () => {
+    expect(run(undefined, ReduxConstants.BEGIN_SETUP)).toEqual(pending);
+    expect(run(pending, ReduxConstants.SETUP_REOPENED)).toEqual({
+      pending: true,
+      reopenOnStartup: false,
+    });
+    expect(run(pending, ReduxConstants.FINISH_SETUP)).toEqual({
+      pending: false,
+      reopenOnStartup: false,
+    });
+  });
+
+  it('survives reset all and reset settings', () => {
+    expect(run(pending, ReduxConstants.RESET_ALL)).toBe(pending);
+    expect(run(pending, ReduxConstants.RESET_SETTINGS)).toBe(pending);
   });
 });

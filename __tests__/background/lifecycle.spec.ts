@@ -8,6 +8,7 @@ import { when } from 'jest-when';
 
 // Mock heavy services so the test only focuses on lifecycle logic
 jest.mock('../../src/services/BrowserActionService', () => ({
+  applySetupBadge: jest.fn().mockResolvedValue(undefined),
   setGlobalIcon: jest.fn().mockResolvedValue(undefined),
   resetAllTabIcons: jest.fn().mockResolvedValue(undefined),
   checkIfProtected: jest.fn().mockResolvedValue(undefined),
@@ -45,7 +46,29 @@ describe('background/lifecycle', () => {
     global.browser.runtime.getBrowserInfo = jest.fn().mockResolvedValue({ version: '100', name: 'Firefox', vendor: 'Mozilla', buildID: '0' });
   });
 
+  describe('first-run detection', () => {
+    it.each([
+      ['no stored state', {}, true],
+      ['stored state without a setup marker', { state: '{}' }, false],
+      ['unreadable stored state', { state: 'x' }, false],
+    ])('%s -> pending %s', async (_name, stored, pending) => {
+      when(global.browser.storage.local.get).calledWith().mockResolvedValue(stored as never);
+      await ready();
+      expect(getStore().getState().setup.pending).toBe(pending);
+    });
+  });
+
   describe('ready()', () => {
+    it('does not wait for the setup badge of every tab', async () => {
+      const { applySetupBadge } = jest.requireMock(
+        '../../src/services/BrowserActionService',
+      );
+      applySetupBadge.mockReturnValue(new Promise(() => undefined));
+      await ready();
+      expect(applySetupBadge).toHaveBeenCalledWith(true);
+      applySetupBadge.mockResolvedValue(undefined);
+    }, 1000);
+
     it('returns the same Promise for concurrent callers (idempotent)', async () => {
       const p1 = ready();
       const p2 = ready();

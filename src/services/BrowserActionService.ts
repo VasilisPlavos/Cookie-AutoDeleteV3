@@ -12,7 +12,13 @@
  * SOFTWARE.
  */
 
-import { cadLog, getHostname, getSetting, returnMatchedExpressionObject } from './Libs';
+import {
+  cadLog,
+  getHostname,
+  getSetting,
+  isSetupPending,
+  returnMatchedExpressionObject,
+} from './Libs';
 import StoreUser from './StoreUser';
 
 // BrowserActionService has no `state` in scope and its functions can run during
@@ -76,10 +82,12 @@ export const showNumberOfCookiesInIcon = (
   cookieLength: number,
 ): void => {
   if (browser.action.setBadgeText) {
+    const state = StoreUser.safeState;
+    const count = cookieLength === 0 ? '' : cookieLength.toString();
     try {
       browser.action.setBadgeText({
         tabId: tab.id,
-        text: `${cookieLength === 0 ? '' : cookieLength.toString()}`,
+        text: state && isSetupPending(state) ? '!' : count,
       });
     } catch (err) {
       bacWarn('[CAD] browser.action.setBadgeText failed', err);
@@ -94,6 +102,25 @@ export const showNumberOfCookiesInIcon = (
     } catch (err) {
       bacWarn('[CAD] browser.action.setBadgeTextColor failed', err);
     }
+  }
+};
+
+// The global text covers tabs that never got a per-tab override.
+export const applySetupBadge = async (pending: boolean): Promise<void> => {
+  if (!browser.action.setBadgeText) return;
+  const text = pending ? '!' : '';
+  try {
+    await browser.action.setBadgeText({ text });
+    const tabs = await browser.tabs.query({ windowType: 'normal' });
+    for (const tab of tabs) {
+      try {
+        await browser.action.setBadgeText({ tabId: tab.id, text });
+      } catch (err) {
+        bacWarn('[CAD] applySetupBadge (tab) failed', err);
+      }
+    }
+  } catch (err) {
+    bacWarn('[CAD] applySetupBadge failed', err);
   }
 };
 

@@ -522,5 +522,69 @@
   "whiteListWordText": {
     "message": "Λίστα επιτρεπόμενων",
     "description": "Whitelist"
+  },
+  "setupRequiredText": {
+    "message": "Απαιτείται επιλογή. Το Cookie AutoDelete δεν θα καθαρίζει τίποτα μέχρι να διαλέξετε.",
+    "description": "A choice is required. Cookie AutoDelete will not clean anything until you choose."
+  },
+  "setupCleanAllTitle": {
+    "message": "Καθαρισμός όλων",
+    "description": "Clean everything"
+  },
+  "setupCleanAllDescription": {
+    "message": "Μόλις κλείσετε μια καρτέλα, διαγράφονται τα cookies κάθε ιστότοπου που δεν είναι ανοιχτός. Θα αποσυνδεθείτε από τους λογαριασμούς σας.",
+    "description": "As soon as you close a tab, cookies are deleted for every site that is not open. You will be signed out of your accounts."
+  },
+  "setupChooseTitle": {
+    "message": "Πρώτα διαλέγω τι κρατάω",
+    "description": "Choose what to keep first"
+  },
+  "setupChooseDescription": {
+    "message": "Διαλέξτε τους ιστότοπους στους οποίους θέλετε να μείνετε συνδεδεμένοι. Όλα τα υπόλοιπα καθαρίζονται όπως στον «Καθαρισμό όλων».",
+    "description": "Pick the sites you want to stay signed in to. Everything else is cleaned as in \"Clean everything\"."
+  },
+  "setupBackText": {
+    "message": "Πίσω",
+    "description": "Back"
+  },
+  "setupOpenNowText": {
+    "message": "Ανοιχτά τώρα",
+    "description": "Open now"
+  },
+  "setupKnownText": {
+    "message": "Γνωστές υπηρεσίες που βρέθηκαν",
+    "description": "Known services found"
+  },
+  "setupSearchText": {
+    "message": "Αναζήτηση σε άλλους ιστότοπους",
+    "description": "Search other sites"
+  },
+  "setupKeepButton": {
+    "message": "Κράτησε τους επιλεγμένους και ξεκίνα τον καθαρισμό",
+    "description": "Keep the selected sites and start cleaning"
+  },
+  "setupDeleteNote": {
+    "message": "Τα cookies όλων των άλλων ιστότοπων θα διαγραφούν.",
+    "description": "Cookies of all other sites will be deleted."
+  },
+  "setupPendingText": {
+    "message": "Η ρύθμιση δεν ολοκληρώθηκε. Δεν διαγράφονται cookies μέχρι να διαλέξετε.",
+    "description": "Setup is not finished. No cookies are deleted until you choose."
+  },
+  "setupFinishText": {
+    "message": "Ολοκλήρωση ρύθμισης",
+    "description": "Finish setup"
+  },
+  "setupReadError": {
+    "message": "Δεν ήταν δυνατή η ανάγνωση των cookies. Φορτώστε ξανά τη σελίδα για να δοκιμάσετε πάλι.",
+    "description": "Could not read your cookies. Reload this page to try again."
+  },
+  "setupSaveError": {
+    "message": "Δεν ήταν δυνατή η αποθήκευση της επιλογής σας. Φορτώστε ξανά τη σελίδα και δοκιμάστε πάλι.",
+    "description": "Could not save your choice. Reload this page and try again."
+  },
+  "setupWildcardNote": {
+    "message": "Το example.com κρατάει αυτή τη διεύθυνση και το www.example.com. Το *.example.com κρατάει και κάθε άλλο subdomain, όπως το mail.example.com.",
+    "description": "Difference between a domain and its wildcard"
   }
 }

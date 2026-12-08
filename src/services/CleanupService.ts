@@ -23,6 +23,7 @@ import {
   isAWebpage,
   isChrome,
   isFirefoxNotAndroid,
+  isSetupPending,
   prepareCleanupDomains,
   prepareCookieDomain,
   PRIVATE_STORE_IDS,
@@ -446,6 +447,7 @@ export const clearCookiesForThisDomain = async (
   state: State,
   tab: browser.tabs.Tab,
 ): Promise<boolean> => {
+  if (isSetupPending(state)) return false;
   const hostname = getHostname(tab.url);
   const getCookies = await browser.cookies.getAll(
     addPartitionKeyForRead(
@@ -521,7 +523,7 @@ export const clearSiteDataForThisDomain = async (
   siteData: SiteDataType | 'All',
   hostname: string,
 ): Promise<boolean> => {
-  if (hostname.trim() === '') return false;
+  if (isSetupPending(state) || hostname.trim() === '') return false;
   const debug = getSetting(state, SettingID.DEBUG_MODE) as boolean;
   cadLog(
     {
@@ -938,6 +940,8 @@ export const cleanCookiesOperation = async (
     ignoreOpenTabs: false,
   },
 ): Promise<Record<string, any>> => {
+  // cookieCleanup treats a falsy result as "nothing ran".
+  if (isSetupPending(state)) return undefined as unknown as Record<string, any>;
   const debug = getSetting(state, SettingID.DEBUG_MODE) as boolean;
   const deletedSiteDataArrays: ActivityLog['browsingDataCleanup'] = {};
   const setOfDeletedDomainCookies = new Set<string>();
