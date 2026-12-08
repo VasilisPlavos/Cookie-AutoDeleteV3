@@ -205,3 +205,32 @@ describe('completeSetup with an existing greylist entry', () => {
     ]);
   });
 });
+
+describe('completeSetup keep options', () => {
+  it('keeps all cookies and site data for a kept entry, whatever the defaults', () => {
+    const store: Store<State, ReduxAction> = createStore({
+      ...initialState,
+      setup: { pending: true, reopenOnStartup: false },
+      lists: {
+        default: [
+          {
+            cleanAllCookies: false,
+            cleanSiteData: [SiteDataType.CACHE],
+            expression: `_Default:${ListType.WHITE}`,
+            id: '1',
+            listType: ListType.WHITE,
+            storeId: 'default',
+          },
+        ],
+      },
+    });
+
+    store.dispatch<any>(Actions.completeSetup({ keep: ['a.com'] }));
+
+    expect(
+      store.getState().lists.default.find((e) => e.expression === 'a.com'),
+    ).toEqual(
+      expect.objectContaining({ cleanAllCookies: true, cleanSiteData: [] }),
+    );
+  });
+});

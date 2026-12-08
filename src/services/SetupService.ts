@@ -5,49 +5,46 @@
 import ipaddr from 'ipaddr.js';
 
 import { ReduxConstants } from '../typings/ReduxConstants';
-import { KNOWN_SERVICES } from './knownServices';
+import { KNOWN_DOMAINS } from './knownServices';
 import { extractMainDomain, getHostname } from './Libs';
 
-export type PickerRow = Readonly<{ label: string; domains: string[] }>;
+const knownDomainOf = (host: string): string | undefined =>
+  KNOWN_DOMAINS.find((d) => host === d || host.endsWith(`.${d}`));
 
-const rowFor = (host: string): PickerRow => {
-  const service = KNOWN_SERVICES.find(({ domains }) =>
-    domains.some((d) => host === d || host.endsWith(`.${d}`)),
-  );
-  if (service) return service;
-  const domain = extractMainDomain(host);
-  return { label: domain, domains: [domain] };
-};
+const expressionsFor = (domain: string): string[] =>
+  ipaddr.isValid(domain.replace(/^\[|\]$/g, '')) || !domain.includes('.')
+    ? [domain]
+    : [domain, `*.${domain}`];
 
-const isKnown = (row: PickerRow): boolean =>
-  KNOWN_SERVICES.some((service) => service.label === row.label);
-
+/** Rows are whitelist expressions, exactly as they will be stored. */
 export function buildPickerRows(
   cookieDomains: string[],
   tabUrls: string[],
-): { open: PickerRow[]; known: PickerRow[]; other: PickerRow[] } {
+): { open: string[]; known: string[]; other: string[] } {
   const seen = new Set<string>();
-  const unseenRows = (hosts: string[]): PickerRow[] => {
-    const rows: PickerRow[] = [];
+  const unseenDomains = (hosts: string[]): string[] => {
+    const domains: string[] = [];
     for (const host of hosts) {
       const bare = host.replace(/^\./, '');
       if (!bare) continue;
-      const row = rowFor(bare);
-      if (seen.has(row.label)) continue;
-      seen.add(row.label);
-      rows.push(row);
+      const domain = knownDomainOf(bare) || extractMainDomain(bare);
+      if (seen.has(domain)) continue;
+      seen.add(domain);
+      domains.push(domain);
     }
-    return rows.sort((a, b) => a.label.localeCompare(b.label));
+    return domains.sort((a, b) => a.localeCompare(b));
   };
+  const toRows = (domains: string[]): string[] =>
+    domains.reduce<string[]>((all, d) => all.concat(expressionsFor(d)), []);
 
-  const open = unseenRows(
+  const open = unseenDomains(
     tabUrls.filter((url) => /^https?:/.test(url)).map(getHostname),
   );
-  const rest = unseenRows(cookieDomains);
+  const rest = unseenDomains(cookieDomains);
   return {
-    open,
-    known: rest.filter(isKnown),
-    other: rest.filter((row) => !isKnown(row)),
+    open: toRows(open),
+    known: toRows(rest.filter((d) => knownDomainOf(d))),
+    other: toRows(rest.filter((d) => !knownDomainOf(d))),
   };
 }
 
@@ -81,18 +78,7 @@ export async function completeSetupFromPage(
   reload();
 }
 
-export function filterRows(rows: PickerRow[], query: string): PickerRow[] {
+export function filterRows(rows: string[], query: string): string[] {
   const needle = query.trim().toLowerCase();
-  return rows.filter((row) => row.label.toLowerCase().includes(needle));
-}
-
-export function toExpressions(rows: PickerRow[]): string[] {
-  const expressions = rows
-    .reduce<string[]>((all, row) => all.concat(row.domains), [])
-    .map((domain) =>
-      ipaddr.isValid(domain.replace(/^\[|\]$/g, '')) || !domain.includes('.')
-        ? domain
-        : `*.${domain}`,
-    );
-  return Array.from(new Set(expressions));
+  return rows.filter((row) => row.toLowerCase().includes(needle));
 }

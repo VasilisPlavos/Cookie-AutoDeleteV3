@@ -10,27 +10,34 @@ import {
   completeSetupFromPage,
   filterRows,
   toPickerInput,
-  toExpressions,
 } from '../../src/services/SetupService';
 
-const google = { label: 'Google', domains: ['google.com', 'youtube.com'] };
-
 describe('buildPickerRows', () => {
-  it('shows a service once, in the open group, with all its domains', () => {
-    const rows = buildPickerRows(
-      ['.mail.google.com'],
-      ['https://youtube.com/'],
-    );
-    expect(rows).toEqual({ open: [google], known: [], other: [] });
+  it('offers each domain bare and with subdomains', () => {
+    expect(buildPickerRows(['.mail.google.com'], []).known).toEqual([
+      'google.com',
+      '*.google.com',
+    ]);
+  });
+
+  it('keeps the domains of one company apart', () => {
+    expect(
+      buildPickerRows(['google.com'], ['https://www.youtube.com/']),
+    ).toEqual({
+      open: ['youtube.com', '*.youtube.com'],
+      known: ['google.com', '*.google.com'],
+      other: [],
+    });
   });
 
   it('matches a known service on a country second-level domain', () => {
     expect(buildPickerRows(['www.gov.gr'], []).known).toEqual([
-      { label: 'gov.gr', domains: ['gov.gr'] },
+      'gov.gr',
+      '*.gov.gr',
     ]);
   });
 
-  it('lists only services the browser holds cookies for', () => {
+  it('lists only sites the browser holds cookies for or has open', () => {
     expect(buildPickerRows([], [])).toEqual({
       open: [],
       known: [],
@@ -38,23 +45,23 @@ describe('buildPickerRows', () => {
     });
   });
 
-  it('does not take a lookalike domain for a service', () => {
-    const rows = buildPickerRows(['notgoogle.com'], []);
-    expect(rows.known).toEqual([]);
-    expect(rows.other).toEqual([
-      { label: 'notgoogle.com', domains: ['notgoogle.com'] },
-    ]);
+  it('does not take a lookalike domain for a known service', () => {
+    const found = buildPickerRows(['notgoogle.com'], []);
+    expect(found.known).toEqual([]);
+    expect(found.other).toEqual(['notgoogle.com', '*.notgoogle.com']);
   });
 
   it('groups unknown sites by main domain, sorted and without repeats', () => {
     expect(
-      buildPickerRows(
-        ['.shop.example.co.uk', 'example.co.uk', 'a.com'],
-        [],
-      ).other,
-    ).toEqual([
-      { label: 'a.com', domains: ['a.com'] },
-      { label: 'example.co.uk', domains: ['example.co.uk'] },
+      buildPickerRows(['.shop.example.co.uk', 'example.co.uk', 'a.com'], [])
+        .other,
+    ).toEqual(['a.com', '*.a.com', 'example.co.uk', '*.example.co.uk']);
+  });
+
+  it('offers no wildcard for an IP address or localhost', () => {
+    expect(buildPickerRows(['192.168.1.1', 'localhost'], []).other).toEqual([
+      '192.168.1.1',
+      'localhost',
     ]);
   });
 
@@ -66,18 +73,7 @@ describe('buildPickerRows', () => {
   });
 });
 
-describe('toExpressions', () => {
-  it('covers subdomains, leaves IPs and localhost alone, removes duplicates', () => {
-    expect(
-      toExpressions([
-        google,
-        google,
-        { label: '192.168.1.1', domains: ['192.168.1.1'] },
-        { label: 'localhost', domains: ['localhost'] },
-      ]),
-    ).toEqual(['*.google.com', '*.youtube.com', '192.168.1.1', 'localhost']);
-  });
-
+describe('picker expressions', () => {
   it('produces expressions that match the bare domain and subdomains', () => {
     const state: State = {
       ...initialState,
@@ -143,16 +139,16 @@ describe('completeSetupFromPage', () => {
 });
 
 describe('filterRows', () => {
-  const rows = [
-    { label: 'a-shop.com', domains: ['a-shop.com'] },
-    { label: 'news.org', domains: ['news.org'] },
-  ];
+  const entries = ['a-shop.com', '*.a-shop.com', 'news.org'];
 
   it('shows every row until something is typed', () => {
-    expect(filterRows(rows, '  ')).toEqual(rows);
+    expect(filterRows(entries, '  ')).toEqual(entries);
   });
 
-  it('narrows by label, ignoring case and surrounding spaces', () => {
-    expect(filterRows(rows, ' SHOP ')).toEqual([rows[0]]);
+  it('narrows the list, ignoring case and surrounding spaces', () => {
+    expect(filterRows(entries, ' SHOP ')).toEqual([
+      'a-shop.com',
+      '*.a-shop.com',
+    ]);
   });
 });

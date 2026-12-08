@@ -107,15 +107,19 @@ export const completeSetup = (payload: { keep: string[] }) => (
 ): void => {
   if (!isSetupPending(getState())) return;
   payload.keep.forEach((expression) => {
-    const entry = { expression, listType: ListType.WHITE, storeId: 'default' };
+    // Every "Keep ..." option on, whatever the list defaults say.
+    const entry = {
+      cleanAllCookies: true,
+      cleanSiteData: [],
+      expression,
+      listType: ListType.WHITE,
+      storeId: 'default',
+    };
     const existing = getState().lists.default?.find(
       (e) => e.expression === expression,
     );
     if (existing) {
-      updateExpression({ ...existing, listType: ListType.WHITE })(
-        dispatch,
-        getState,
-      );
+      updateExpression({ ...existing, ...entry })(dispatch, getState);
     } else {
       addExpression(entry)(dispatch, getState);
     }

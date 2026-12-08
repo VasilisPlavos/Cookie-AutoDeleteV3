@@ -11,8 +11,6 @@ import {
 import {
   buildPickerRows,
   filterRows,
-  PickerRow,
-  toExpressions,
   toPickerInput,
 } from '../../../services/SetupService';
 
@@ -48,37 +46,34 @@ const SetupPicker: React.FunctionComponent<Props> = ({
       const { cookieDomains, tabUrls } = toPickerInput(cookies, tabs);
       const found = buildPickerRows(cookieDomains, tabUrls);
       setSelected(
-        new Set(found.open.concat(found.known).map((row) => row.label)),
+        new Set(found.open.concat(found.known)),
       );
       setRows(found);
     };
     load().catch(() => setFailed(true));
   }, []);
 
-  const toggle = (label: string) => {
+  const toggle = (row: string) => {
     const next = new Set(selected);
-    if (!next.delete(label)) next.add(label);
+    if (!next.delete(row)) next.add(row);
     setSelected(next);
   };
 
-  const checkbox = (row: PickerRow) => (
-    <div className="form-check" key={row.label}>
+  const checkbox = (row: string) => (
+    <div className="form-check" key={row}>
       <label className="form-check-label">
         <input
           type="checkbox"
           className="form-check-input"
-          checked={selected.has(row.label)}
-          onChange={() => toggle(row.label)}
+          checked={selected.has(row)}
+          onChange={() => toggle(row)}
         />
-        {row.label}
-        {row.domains.length > 1 && (
-          <small className="text-muted"> ({row.domains.join(', ')})</small>
-        )}
+        {row}
       </label>
     </div>
   );
 
-  const group = (titleKey: string, groupRows: PickerRow[]) =>
+  const group = (titleKey: string, groupRows: string[]) =>
     groupRows.length > 0 && (
       <fieldset className="mb-3">
         <legend className="h5">{browser.i18n.getMessage(titleKey)}</legend>
@@ -130,7 +125,7 @@ const SetupPicker: React.FunctionComponent<Props> = ({
         className="btn btn-primary"
         disabled={!rows}
         onClick={() =>
-          onKeep(toExpressions(all.filter((row) => selected.has(row.label))))
+          onKeep(all.filter((row) => selected.has(row)))
         }
       >
         {browser.i18n.getMessage('setupKeepButton')}
