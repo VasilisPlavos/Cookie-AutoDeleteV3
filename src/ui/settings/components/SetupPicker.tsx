@@ -10,6 +10,7 @@ import {
 } from '../../../services/Libs';
 import {
   buildPickerRows,
+  defaultSelection,
   filterRows,
   toPickerInput,
 } from '../../../services/SetupService';
@@ -45,9 +46,7 @@ const SetupPicker: React.FunctionComponent<Props> = ({
       const tabs = await browser.tabs.query({ windowType: 'normal' });
       const { cookieDomains, tabUrls } = toPickerInput(cookies, tabs);
       const found = buildPickerRows(cookieDomains, tabUrls);
-      setSelected(
-        new Set(found.open.concat(found.known)),
-      );
+      setSelected(new Set(defaultSelection(found.open.concat(found.known))));
       setRows(found);
     };
     load().catch(() => setFailed(true));

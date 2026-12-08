@@ -155,10 +155,9 @@ describe('completeSetup', () => {
       },
     });
 
-  it('whitelists the kept sites, ends setup and enables Active Mode, once', () => {
+  it('whitelists the kept sites, ends setup and enables Active Mode', () => {
     const store = pendingStore();
     store.dispatch<any>(Actions.completeSetup({ keep: ['*.github.com'] }));
-    store.dispatch<any>(Actions.completeSetup({ keep: ['*.other.com'] }));
 
     expect(store.getState().lists.default).toEqual([
       expect.objectContaining({
@@ -168,6 +167,21 @@ describe('completeSetup', () => {
     ]);
     expect(store.getState().setup.pending).toBe(false);
     expect(store.getState().settings[SettingID.ACTIVE_MODE].value).toBe(true);
+  });
+
+  it('still keeps sites chosen on a page left over after setup ended', () => {
+    const store = pendingStore();
+    store.dispatch<any>(Actions.completeSetup({ keep: [] }));
+    store.dispatch<any>(
+      Actions.updateSetting({ name: SettingID.ACTIVE_MODE, value: false }),
+    );
+
+    store.dispatch<any>(Actions.completeSetup({ keep: ['*.github.com'] }));
+
+    expect(store.getState().lists.default).toEqual([
+      expect.objectContaining({ expression: '*.github.com' }),
+    ]);
+    expect(store.getState().settings[SettingID.ACTIVE_MODE].value).toBe(false);
   });
 
   it('adds no expression for "clean everything"', () => {

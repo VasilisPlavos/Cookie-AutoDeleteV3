@@ -579,8 +579,12 @@
     "message": "Δεν ήταν δυνατή η ανάγνωση των cookies. Φορτώστε ξανά τη σελίδα για να δοκιμάσετε πάλι.",
     "description": "Could not read your cookies. Reload this page to try again."
   },
+  "setupSaveError": {
+    "message": "Δεν ήταν δυνατή η αποθήκευση της επιλογής σας. Φορτώστε ξανά τη σελίδα και δοκιμάστε πάλι.",
+    "description": "Could not save your choice. Reload this page and try again."
+  },
   "setupWildcardNote": {
-    "message": "Το example.com κρατάει μόνο αυτή ακριβώς τη διεύθυνση. Το *.example.com κρατάει και τα subdomains της, όπως www.example.com ή mail.example.com.",
+    "message": "Το example.com κρατάει αυτή τη διεύθυνση και το www.example.com. Το *.example.com κρατάει και κάθε άλλο subdomain, όπως το mail.example.com.",
     "description": "Difference between a domain and its wildcard"
   }
 }

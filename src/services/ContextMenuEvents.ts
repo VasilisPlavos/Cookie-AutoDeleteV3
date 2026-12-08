@@ -327,7 +327,9 @@ export default class ContextMenuEvents extends StoreUser {
       ContextMenuEvents.MenuID.CLEAN_OPEN,
       ContextMenuEvents.MenuID.ACTIVE_MODE,
     ].forEach((id) => {
-      Promise.resolve(browser.contextMenus.update(id, { enabled })).finally(
+      // Fails harmlessly while menuInit rebuilds; menuInit then reapplies.
+      Promise.resolve(browser.contextMenus.update(id, { enabled })).then(
+        ContextMenuEvents.onCreatedOrUpdated,
         ContextMenuEvents.onCreatedOrUpdated,
       );
     });

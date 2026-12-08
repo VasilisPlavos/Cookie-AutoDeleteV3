@@ -8,6 +8,7 @@ import { returnMatchedExpressionObject } from '../../src/services/Libs';
 import {
   buildPickerRows,
   completeSetupFromPage,
+  defaultSelection,
   filterRows,
   toPickerInput,
 } from '../../src/services/SetupService';
@@ -56,6 +57,19 @@ describe('buildPickerRows', () => {
       buildPickerRows(['.shop.example.co.uk', 'example.co.uk', 'a.com'], [])
         .other,
     ).toEqual(['a.com', '*.a.com', 'example.co.uk', '*.example.co.uk']);
+  });
+
+  it('drops the www prefix that cleanup also ignores', () => {
+    expect(buildPickerRows(['www.ft.com', '.www2.hp.com'], []).other).toEqual([
+      'ft.com',
+      '*.ft.com',
+      'hp.com',
+      '*.hp.com',
+    ]);
+  });
+
+  it('lists an IPv6 address once, without the brackets', () => {
+    expect(buildPickerRows(['[::1]', '::1'], []).other).toEqual(['::1']);
   });
 
   it('offers no wildcard for an IP address or localhost', () => {
@@ -150,5 +164,13 @@ describe('filterRows', () => {
       'a-shop.com',
       '*.a-shop.com',
     ]);
+  });
+});
+
+describe('defaultSelection', () => {
+  it('ticks only the wildcard where there is one', () => {
+    expect(
+      defaultSelection(['a.com', '*.a.com', 'localhost', '192.168.1.1']),
+    ).toEqual(['*.a.com', 'localhost', '192.168.1.1']);
   });
 });

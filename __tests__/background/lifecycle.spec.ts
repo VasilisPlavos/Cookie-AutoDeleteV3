@@ -59,6 +59,16 @@ describe('background/lifecycle', () => {
   });
 
   describe('ready()', () => {
+    it('does not wait for the setup badge of every tab', async () => {
+      const { applySetupBadge } = jest.requireMock(
+        '../../src/services/BrowserActionService',
+      );
+      applySetupBadge.mockReturnValue(new Promise(() => undefined));
+      await ready();
+      expect(applySetupBadge).toHaveBeenCalledWith(true);
+      applySetupBadge.mockResolvedValue(undefined);
+    }, 1000);
+
     it('returns the same Promise for concurrent callers (idempotent)', async () => {
       const p1 = ready();
       const p2 = ready();

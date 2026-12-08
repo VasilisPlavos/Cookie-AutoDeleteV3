@@ -113,7 +113,11 @@ export const applySetupBadge = async (pending: boolean): Promise<void> => {
     await browser.action.setBadgeText({ text });
     const tabs = await browser.tabs.query({ windowType: 'normal' });
     for (const tab of tabs) {
-      await browser.action.setBadgeText({ tabId: tab.id, text });
+      try {
+        await browser.action.setBadgeText({ tabId: tab.id, text });
+      } catch (err) {
+        bacWarn('[CAD] applySetupBadge (tab) failed', err);
+      }
     }
   } catch (err) {
     bacWarn('[CAD] applySetupBadge failed', err);

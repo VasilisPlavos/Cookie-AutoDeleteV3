@@ -19,6 +19,7 @@ import {
 import ContextMenuEvents from '../../src/services/ContextMenuEvents';
 import SettingService from '../../src/services/SettingService';
 import StoreUser from '../../src/services/StoreUser';
+import TabEvents from '../../src/services/TabEvents';
 import { ReduxAction, ReduxConstants } from '../../src/typings/ReduxConstants';
 
 class TestContextMenuEvents extends ContextMenuEvents {
@@ -97,6 +98,36 @@ describe('while setup is pending', () => {
     });
   });
 
+  it('one closed tab does not stop the badge update of the others', async () => {
+    global.browser.tabs.query.mockResolvedValue([{ id: 1 }, { id: 2 }] as never);
+    global.browser.action.setBadgeText.mockImplementation((async (d: {
+      tabId?: number;
+    }) => {
+      if (d.tabId === 1) throw new Error('No tab with id: 1');
+    }) as never);
+
+    await applySetupBadge(false);
+
+    expect(global.browser.action.setBadgeText).toHaveBeenCalledWith({
+      tabId: 2,
+      text: '',
+    });
+    global.browser.action.setBadgeText.mockReset();
+  });
+
+  it('cookie counts are recalculated for every open tab', async () => {
+    const tabs = [{ id: 1 }, { id: 2 }];
+    global.browser.tabs.query.mockResolvedValue(tabs as never);
+    const spy = jest
+      .spyOn(TabEvents, 'getAllCookieActions' as never)
+      .mockResolvedValue(undefined as never);
+
+    await TabEvents.refreshAllTabs();
+
+    expect(spy.mock.calls).toEqual([[tabs[0]], [tabs[1]]]);
+    spy.mockRestore();
+  });
+
   it('the context menu cannot toggle Active Mode', async () => {
     const before = store.getState().settings;
     await ContextMenuEvents.onContextMenuClicked(
@@ -108,6 +139,18 @@ describe('while setup is pending', () => {
       tab,
     );
     expect(store.getState().settings).toBe(before);
+  });
+
+  it('a menu item missing during a rebuild is not an unhandled error', async () => {
+    TestContextMenuEvents.setIsInitialized(true);
+    global.browser.contextMenus.update.mockImplementation((() =>
+      Promise.reject(new Error('Cannot find menu item'))) as never);
+
+    ContextMenuEvents.applySetupState();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
+    expect(global.browser.contextMenus.update).toHaveBeenCalledTimes(4);
+    global.browser.contextMenus.update.mockReset();
   });
 
   it('the context menu greys out cleaning until setup is done', () => {

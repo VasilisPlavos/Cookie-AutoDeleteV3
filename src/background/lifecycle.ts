@@ -13,6 +13,7 @@ import {
   setGlobalIcon,
 } from '../services/BrowserActionService';
 import ContextMenuEvents from '../services/ContextMenuEvents';
+import TabEvents from '../services/TabEvents';
 import ContextualIdentitiesEvents from '../services/ContextualIdentitiesEvents';
 import {
   detectPartitionedCookieSupport,
@@ -177,7 +178,10 @@ async function init(): Promise<void> {
   store.subscribe(
     onSliceChange(store, (s) => s.setup, () => {
       ContextMenuEvents.applySetupState();
-      void applySetupBadge(isSetupPending(store.getState()));
+      const pending = isSetupPending(store.getState());
+      void applySetupBadge(pending).then(() =>
+        pending ? undefined : TabEvents.refreshAllTabs(),
+      );
     }),
   );
 
@@ -197,7 +201,8 @@ async function init(): Promise<void> {
 
   // The badge does not survive a browser restart.
   if (isSetupPending(store.getState())) {
-    await applySetupBadge(true);
+    // Not awaited: it takes one call per tab, and every event waits on init.
+    void applySetupBadge(true);
   }
 
   if (browser.contextualIdentities) {

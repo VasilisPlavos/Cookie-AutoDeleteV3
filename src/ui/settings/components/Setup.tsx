@@ -12,19 +12,33 @@ interface Props {
   cache: CacheMap;
 }
 
-const onComplete = (keep: string[]) =>
-  completeSetupFromPage(keep, () => window.location.reload());
-
 const Setup: React.FunctionComponent<Props> = ({ cache }) => {
   const [choosing, setChoosing] = React.useState(false);
+  const [failed, setFailed] = React.useState(false);
+
+  const onComplete = (keep: string[]) => {
+    setFailed(false);
+    completeSetupFromPage(keep, () => window.location.reload()).catch(() =>
+      setFailed(true),
+    );
+  };
+
+  const error = failed && (
+    <div className="alert alert-danger" role="alert">
+      {browser.i18n.getMessage('setupSaveError')}
+    </div>
+  );
 
   if (choosing) {
     return (
-      <SetupPicker
-        cache={cache}
-        onBack={() => setChoosing(false)}
-        onKeep={onComplete}
-      />
+      <div>
+        <SetupPicker
+          cache={cache}
+          onBack={() => setChoosing(false)}
+          onKeep={onComplete}
+        />
+        {error}
+      </div>
     );
   }
 
@@ -56,6 +70,7 @@ const Setup: React.FunctionComponent<Props> = ({ cache }) => {
       {option('setupChooseTitle', 'setupChooseDescription', () =>
         setChoosing(true),
       )}
+      {error}
     </div>
   );
 };

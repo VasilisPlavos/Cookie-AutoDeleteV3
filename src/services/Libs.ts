@@ -1005,6 +1005,5 @@ export const validateExpressionDomain = (input: string): string => {
   return '';
 };
 
-// Optional chaining: state stored before setup existed has no slice.
 export const isSetupPending = (state: State): boolean =>
-  state.setup?.pending === true;
+  state.setup.pending === true;

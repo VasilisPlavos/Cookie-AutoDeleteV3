@@ -12,7 +12,7 @@ const knownDomainOf = (host: string): string | undefined =>
   KNOWN_DOMAINS.find((d) => host === d || host.endsWith(`.${d}`));
 
 const expressionsFor = (domain: string): string[] =>
-  ipaddr.isValid(domain.replace(/^\[|\]$/g, '')) || !domain.includes('.')
+  ipaddr.isValid(domain) || !domain.includes('.')
     ? [domain]
     : [domain, `*.${domain}`];
 
@@ -25,7 +25,11 @@ export function buildPickerRows(
   const unseenDomains = (hosts: string[]): string[] => {
     const domains: string[] = [];
     for (const host of hosts) {
-      const bare = host.replace(/^\./, '');
+      // Cleanup matches hosts without "www.", as getHostname returns them.
+      const bare = host
+        .replace(/^\./, '')
+        .replace(/^www[a-z0-9]?\./, '')
+        .replace(/^\[|\]$/g, '');
       if (!bare) continue;
       const domain = knownDomainOf(bare) || extractMainDomain(bare);
       if (seen.has(domain)) continue;
@@ -48,7 +52,13 @@ export function buildPickerRows(
   };
 }
 
-// A partitioned cookie is kept or cleaned according to its top-level site.
+// The wildcard also covers the bare domain, so ticking both is redundant.
+export function defaultSelection(rows: string[]): string[] {
+  return rows.filter((row) => !rows.includes(`*.${row}`));
+}
+
+// A partitioned cookie is listed under its top-level site. A cross-site one is
+// kept only if its own domain is whitelisted too.
 export function toPickerInput(
   cookies: browser.cookies.Cookie[],
   tabs: browser.tabs.Tab[],

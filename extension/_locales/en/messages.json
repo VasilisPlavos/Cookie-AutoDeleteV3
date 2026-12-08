@@ -1281,8 +1281,12 @@
     "message": "Could not read your cookies. Reload this page to try again.",
     "description": "Could not read your cookies. Reload this page to try again."
   },
+  "setupSaveError": {
+    "message": "Could not save your choice. Reload this page and try again.",
+    "description": "Could not save your choice. Reload this page and try again."
+  },
   "setupWildcardNote": {
-    "message": "example.com keeps only that exact address. *.example.com also keeps its subdomains, such as www.example.com or mail.example.com.",
+    "message": "example.com keeps that address and www.example.com. *.example.com also keeps every other subdomain, such as mail.example.com.",
     "description": "Difference between a domain and its wildcard"
   }
 }

@@ -105,7 +105,6 @@ export const completeSetup = (payload: { keep: string[] }) => (
   dispatch: Dispatch<ReduxAction>,
   getState: GetState,
 ): void => {
-  if (!isSetupPending(getState())) return;
   payload.keep.forEach((expression) => {
     // Every "Keep ..." option on, whatever the list defaults say.
     const entry = {
@@ -124,6 +123,8 @@ export const completeSetup = (payload: { keep: string[] }) => (
       addExpression(entry)(dispatch, getState);
     }
   });
+  // A leftover setup page still adds its sites, but changes nothing else.
+  if (!isSetupPending(getState())) return;
   dispatch({ type: ReduxConstants.FINISH_SETUP });
   dispatch(updateSetting({ name: SettingID.ACTIVE_MODE, value: true }));
 };
