@@ -90,6 +90,9 @@ const SetupPicker: React.FunctionComponent<Props> = ({
       </button>
       <h2>{browser.i18n.getMessage('setupChooseTitle')}</h2>
       <p>{browser.i18n.getMessage('setupChooseDescription')}</p>
+      <div className="alert alert-info">
+        {browser.i18n.getMessage('setupWildcardNote')}
+      </div>
 
       {failed && (
         <div className="alert alert-danger" role="alert">

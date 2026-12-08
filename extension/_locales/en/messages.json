@@ -1280,5 +1280,9 @@
   "setupReadError": {
     "message": "Could not read your cookies. Reload this page to try again.",
     "description": "Could not read your cookies. Reload this page to try again."
+  },
+  "setupWildcardNote": {
+    "message": "example.com keeps only that exact address. *.example.com also keeps its subdomains, such as www.example.com or mail.example.com.",
+    "description": "Difference between a domain and its wildcard"
   }
 }
