@@ -4,18 +4,18 @@
  */
 import * as React from 'react';
 import { connect } from 'react-redux';
-import { Dispatch } from 'redux';
 
-import { completeSetupUI } from '../../../redux/Actions';
-import { ReduxAction } from '../../../typings/ReduxConstants';
+import { completeSetupFromPage } from '../../../services/SetupService';
 import SetupPicker from './SetupPicker';
 
 interface Props {
   cache: CacheMap;
-  onComplete: (keep: string[]) => void;
 }
 
-const Setup: React.FunctionComponent<Props> = ({ cache, onComplete }) => {
+const onComplete = (keep: string[]) =>
+  completeSetupFromPage(keep, () => window.location.reload());
+
+const Setup: React.FunctionComponent<Props> = ({ cache }) => {
   const [choosing, setChoosing] = React.useState(false);
 
   if (choosing) {
@@ -62,10 +62,4 @@ const Setup: React.FunctionComponent<Props> = ({ cache, onComplete }) => {
 
 const mapStateToProps = (state: State) => ({ cache: state.cache });
 
-const mapDispatchToProps = (dispatch: Dispatch<ReduxAction>) => ({
-  onComplete(keep: string[]) {
-    dispatch(completeSetupUI({ keep }));
-  },
-});
-
-export default connect(mapStateToProps, mapDispatchToProps)(Setup);
+export default connect(mapStateToProps)(Setup);

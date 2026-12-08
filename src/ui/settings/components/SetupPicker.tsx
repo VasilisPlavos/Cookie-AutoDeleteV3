@@ -4,11 +4,15 @@
  */
 import * as React from 'react';
 
-import { returnOptionalCookieAPIAttributes } from '../../../services/Libs';
+import {
+  addPartitionKeyForRead,
+  returnOptionalCookieAPIAttributes,
+} from '../../../services/Libs';
 import {
   buildPickerRows,
   PickerRow,
   toExpressions,
+  toPickerInput,
 } from '../../../services/SetupService';
 
 const MAX_SEARCH_RESULTS = 50;
@@ -36,13 +40,14 @@ const SetupPicker: React.FunctionComponent<Props> = ({
   React.useEffect(() => {
     const load = async () => {
       const cookies = await browser.cookies.getAll(
-        returnOptionalCookieAPIAttributes({ cache }, {}),
+        addPartitionKeyForRead(
+          cache,
+          returnOptionalCookieAPIAttributes({ cache }, {}),
+        ),
       );
       const tabs = await browser.tabs.query({ windowType: 'normal' });
-      const found = buildPickerRows(
-        cookies.map((cookie) => cookie.domain),
-        tabs.map((tab) => tab.url || ''),
-      );
+      const { cookieDomains, tabUrls } = toPickerInput(cookies, tabs);
+      const found = buildPickerRows(cookieDomains, tabUrls);
       setSelected(
         new Set(found.open.concat(found.known).map((row) => row.label)),
       );

@@ -177,3 +177,31 @@ describe('completeSetup', () => {
     expect(store.getState().setup.pending).toBe(false);
   });
 });
+
+describe('completeSetup with an existing greylist entry', () => {
+  it('moves a kept site to the whitelist', () => {
+    const store: Store<State, ReduxAction> = createStore({
+      ...initialState,
+      setup: { pending: true, reopenOnStartup: false },
+      lists: {
+        default: [
+          {
+            expression: '*.a.com',
+            id: '1',
+            listType: ListType.GREY,
+            storeId: 'default',
+          },
+        ],
+      },
+    });
+
+    store.dispatch<any>(Actions.completeSetup({ keep: ['*.a.com'] }));
+
+    expect(store.getState().lists.default).toEqual([
+      expect.objectContaining({
+        expression: '*.a.com',
+        listType: ListType.WHITE,
+      }),
+    ]);
+  });
+});

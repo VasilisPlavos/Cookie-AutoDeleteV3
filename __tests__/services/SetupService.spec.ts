@@ -7,6 +7,8 @@ import { initialState } from '../../src/redux/State';
 import { returnMatchedExpressionObject } from '../../src/services/Libs';
 import {
   buildPickerRows,
+  completeSetupFromPage,
+  toPickerInput,
   toExpressions,
 } from '../../src/services/SetupService';
 
@@ -93,5 +95,48 @@ describe('toExpressions', () => {
         expect.objectContaining({ expression: '*.github.com' }),
       );
     }
+  });
+});
+
+describe('toPickerInput', () => {
+  const cookie = (domain: string, topLevelSite?: string) =>
+    ({
+      domain,
+      partitionKey: topLevelSite ? { topLevelSite } : undefined,
+    } as any);
+
+  it('lists a partitioned cookie under the site that cleanup judges it by', () => {
+    expect(
+      toPickerInput(
+        [cookie('.widget.com', 'https://shop.example'), cookie('.a.com')],
+        [],
+      ).cookieDomains,
+    ).toEqual(['shop.example', '.a.com']);
+  });
+
+  it('leaves private tabs out', () => {
+    expect(
+      toPickerInput(
+        [],
+        [
+          { url: 'https://secret.com/', incognito: true } as browser.tabs.Tab,
+          { url: 'https://a.com/', incognito: false } as browser.tabs.Tab,
+        ],
+      ).tabUrls,
+    ).toEqual(['https://a.com/']);
+  });
+});
+
+describe('completeSetupFromPage', () => {
+  it('reloads the page only after the background has applied the choice', async () => {
+    const calls: string[] = [];
+    global.browser.runtime.sendMessage.mockImplementation(async (m: any) => {
+      await Promise.resolve();
+      calls.push(`${m.action.type} ${m.action.payload.keep}`);
+    });
+
+    await completeSetupFromPage(['*.a.com'], () => calls.push('reload'));
+
+    expect(calls).toEqual(['COMPLETE_SETUP *.a.com', 'reload']);
   });
 });

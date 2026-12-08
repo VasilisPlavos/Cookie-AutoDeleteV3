@@ -31,7 +31,6 @@ import {
   ADD_EXPRESSION,
   CLEAR_ACTIVITY_LOG,
   CLEAR_EXPRESSIONS,
-  COMPLETE_SETUP,
   COOKIE_CLEANUP,
   INCREMENT_COOKIE_DELETED_COUNTER,
   ReduxAction,
@@ -51,13 +50,6 @@ import { initialState } from './State';
 export const addExpressionUI = (payload: Expression): ADD_EXPRESSION => ({
   payload,
   type: ReduxConstants.ADD_EXPRESSION,
-});
-
-export const completeSetupUI = (payload: {
-  keep: string[];
-}): COMPLETE_SETUP => ({
-  payload,
-  type: ReduxConstants.COMPLETE_SETUP,
 });
 
 export const clearExpressionsUI = (
@@ -114,13 +106,20 @@ export const completeSetup = (payload: { keep: string[] }) => (
   getState: GetState,
 ): void => {
   if (!isSetupPending(getState())) return;
-  payload.keep.forEach((expression) =>
-    addExpression({
-      expression,
-      listType: ListType.WHITE,
-      storeId: 'default',
-    })(dispatch, getState),
-  );
+  payload.keep.forEach((expression) => {
+    const entry = { expression, listType: ListType.WHITE, storeId: 'default' };
+    const existing = getState().lists.default?.find(
+      (e) => e.expression === expression,
+    );
+    if (existing) {
+      updateExpression({ ...existing, listType: ListType.WHITE })(
+        dispatch,
+        getState,
+      );
+    } else {
+      addExpression(entry)(dispatch, getState);
+    }
+  });
   dispatch({ type: ReduxConstants.FINISH_SETUP });
   dispatch(updateSetting({ name: SettingID.ACTIVE_MODE, value: true }));
 };
