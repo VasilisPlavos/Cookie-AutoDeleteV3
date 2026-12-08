@@ -81,6 +81,11 @@ export async function completeSetupFromPage(
   reload();
 }
 
+export function filterRows(rows: PickerRow[], query: string): PickerRow[] {
+  const needle = query.trim().toLowerCase();
+  return rows.filter((row) => row.label.toLowerCase().includes(needle));
+}
+
 export function toExpressions(rows: PickerRow[]): string[] {
   const expressions = rows
     .reduce<string[]>((all, row) => all.concat(row.domains), [])

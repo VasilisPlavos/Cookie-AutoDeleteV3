@@ -10,12 +10,11 @@ import {
 } from '../../../services/Libs';
 import {
   buildPickerRows,
+  filterRows,
   PickerRow,
   toExpressions,
   toPickerInput,
 } from '../../../services/SetupService';
-
-const MAX_SEARCH_RESULTS = 50;
 
 interface Props {
   cache: CacheMap;
@@ -87,17 +86,6 @@ const SetupPicker: React.FunctionComponent<Props> = ({
       </fieldset>
     );
 
-  const needle = query.trim().toLowerCase();
-  const searchResults = rows
-    ? rows.other
-        .filter(
-          (row) =>
-            !selected.has(row.label) &&
-            needle !== '' &&
-            row.label.includes(needle),
-        )
-        .slice(0, MAX_SEARCH_RESULTS)
-    : [];
   const all = rows ? rows.open.concat(rows.known, rows.other) : [];
 
   return (
@@ -129,8 +117,9 @@ const SetupPicker: React.FunctionComponent<Props> = ({
               value={query}
               onChange={(e) => setQuery(e.target.value)}
             />
-            {rows.other.filter((row) => selected.has(row.label)).map(checkbox)}
-            {searchResults.map(checkbox)}
+            <div style={{ maxHeight: '20rem', overflowY: 'auto' }}>
+              {filterRows(rows.other, query).map(checkbox)}
+            </div>
           </fieldset>
         </div>
       )}

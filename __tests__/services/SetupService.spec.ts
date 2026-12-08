@@ -8,6 +8,7 @@ import { returnMatchedExpressionObject } from '../../src/services/Libs';
 import {
   buildPickerRows,
   completeSetupFromPage,
+  filterRows,
   toPickerInput,
   toExpressions,
 } from '../../src/services/SetupService';
@@ -138,5 +139,20 @@ describe('completeSetupFromPage', () => {
     await completeSetupFromPage(['*.a.com'], () => calls.push('reload'));
 
     expect(calls).toEqual(['COMPLETE_SETUP *.a.com', 'reload']);
+  });
+});
+
+describe('filterRows', () => {
+  const rows = [
+    { label: 'a-shop.com', domains: ['a-shop.com'] },
+    { label: 'news.org', domains: ['news.org'] },
+  ];
+
+  it('shows every row until something is typed', () => {
+    expect(filterRows(rows, '  ')).toEqual(rows);
+  });
+
+  it('narrows by label, ignoring case and surrounding spaces', () => {
+    expect(filterRows(rows, ' SHOP ')).toEqual([rows[0]]);
   });
 });
