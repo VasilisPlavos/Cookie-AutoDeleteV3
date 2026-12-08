@@ -21,6 +21,7 @@ import {
 } from '../services/Libs';
 import { ReduxConstants } from '../typings/ReduxConstants';
 import { flushSave, getStore, ready } from './lifecycle';
+import { reopenSetupOnStartup } from './setupReopen';
 import { runStartupCleanup } from './startupCleanup';
 import { openWhatsNewOnUpdate } from './whatsNew';
 
@@ -64,6 +65,7 @@ browser.alarms.onAlarm.addListener(async (alarm) => {
 browser.runtime.onStartup.addListener(async () => {
   await ready();
   const store = getStore();
+  await reopenSetupOnStartup(store);
   await runStartupCleanup(store);
   await checkIfProtected(store.getState());
 });

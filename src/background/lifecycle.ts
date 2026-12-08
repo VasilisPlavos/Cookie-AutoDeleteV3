@@ -8,11 +8,17 @@ import { Store } from 'redux';
 import { validateSettings } from '../redux/Actions';
 import createStore from '../redux/Store';
 import {
+  applySetupBadge,
   checkIfProtected,
   setGlobalIcon,
 } from '../services/BrowserActionService';
+import ContextMenuEvents from '../services/ContextMenuEvents';
 import ContextualIdentitiesEvents from '../services/ContextualIdentitiesEvents';
-import { detectPartitionedCookieSupport, getSetting } from '../services/Libs';
+import {
+  detectPartitionedCookieSupport,
+  getSetting,
+  isSetupPending,
+} from '../services/Libs';
 import { detectBrowser } from '../services/BrowserDetect';
 import SettingService from '../services/SettingService';
 import StoreUser from '../services/StoreUser';
@@ -168,6 +174,12 @@ async function init(): Promise<void> {
     }),
   );
   store.subscribe(saveSubscriber);
+  store.subscribe(
+    onSliceChange(store, (s) => s.setup, () => {
+      ContextMenuEvents.applySetupState();
+      void applySetupBadge(isSetupPending(store.getState()));
+    }),
+  );
 
   // Decided here rather than in onInstalled, which other events can beat.
   // Dispatched after saveSubscriber so that it persists.
@@ -182,6 +194,11 @@ async function init(): Promise<void> {
   );
 
   await checkIfProtected(store.getState());
+
+  // The badge does not survive a browser restart.
+  if (isSetupPending(store.getState())) {
+    await applySetupBadge(true);
+  }
 
   if (browser.contextualIdentities) {
     await ContextualIdentitiesEvents.init();

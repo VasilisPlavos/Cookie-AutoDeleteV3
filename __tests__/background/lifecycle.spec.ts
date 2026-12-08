@@ -8,6 +8,7 @@ import { when } from 'jest-when';
 
 // Mock heavy services so the test only focuses on lifecycle logic
 jest.mock('../../src/services/BrowserActionService', () => ({
+  applySetupBadge: jest.fn().mockResolvedValue(undefined),
   setGlobalIcon: jest.fn().mockResolvedValue(undefined),
   resetAllTabIcons: jest.fn().mockResolvedValue(undefined),
   checkIfProtected: jest.fn().mockResolvedValue(undefined),

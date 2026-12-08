@@ -15,7 +15,12 @@
 import StoreUser from './StoreUser';
 import ContextualIdentitiesEvents from './ContextualIdentitiesEvents';
 import { validateSettings } from '../redux/Actions';
-import { cadLog, siteDataToBrowser, SITEDATATYPES } from './Libs';
+import {
+  cadLog,
+  isSetupPending,
+  siteDataToBrowser,
+  SITEDATATYPES,
+} from './Libs';
 import { checkIfProtected, resetAllTabIcons } from './BrowserActionService';
 import ContextMenuEvents from './ContextMenuEvents';
 import { ReduxConstants } from '../typings/ReduxConstants';
@@ -43,7 +48,10 @@ export default class SettingService extends StoreUser {
     }
 
     // BrowsingData Settings Check
-    for (const siteData of SITEDATATYPES) {
+    const wipeOnEnable = isSetupPending(StoreUser.store.getState())
+      ? []
+      : SITEDATATYPES;
+    for (const siteData of wipeOnEnable) {
       const sd = `${siteDataToBrowser(siteData)}Cleanup`;
       if (
         (previous[sd] === undefined || !previous[sd].value) &&
