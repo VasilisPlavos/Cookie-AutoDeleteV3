@@ -1526,6 +1526,28 @@ describe('Library Functions', () => {
       );
       expect(results).toEqual(undefined);
     });
+    it.each([
+      browserName.Chrome,
+      browserName.EdgeChromium,
+      browserName.Opera,
+    ])('uses the normal lists for the private store on %s', (name) => {
+      const results = returnMatchedExpressionObject(
+        { ...state, cache: { browserDetect: name } },
+        '1',
+        'expression.com',
+      );
+      expect(results).toEqual(
+        expect.objectContaining({ expression: '*.expression.com' }),
+      );
+    });
+    it('keeps the private list for Firefox private windows', () => {
+      const results = returnMatchedExpressionObject(
+        { ...state, cache: { browserDetect: browserName.Firefox } },
+        'firefox-private',
+        'expression.com',
+      );
+      expect(results).toEqual(undefined);
+    });
   });
 
   describe('returnOptionalCookieAPIAttributes()', () => {

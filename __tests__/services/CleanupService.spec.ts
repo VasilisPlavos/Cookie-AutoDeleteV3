@@ -918,20 +918,7 @@ describe('CleanupService', () => {
         expect(removedOrigins()).not.toContain('https://keep.com');
       });
 
-      it('judges an InPrivate cookie on Edge by the private list', async () => {
-        const privateState: State = {
-          ...edgeState,
-          lists: {
-            private: [
-              {
-                expression: 'example.com',
-                id: 'edge-2',
-                listType: ListType.WHITE,
-                storeId: 'private',
-              },
-            ],
-          },
-        };
+      it('judges an InPrivate cookie on Edge by the normal lists', async () => {
         when(global.browser.extension.isAllowedIncognitoAccess)
           .calledWith()
           .mockResolvedValue(true as never);
@@ -944,12 +931,33 @@ describe('CleanupService', () => {
             { ...keepCookie, storeId: '1' },
             { ...exampleCookie, storeId: '1' },
           ] as never);
-        await cleanCookiesOperation(privateState, cleanupProperties);
+        await cleanCookiesOperation(edgeState, cleanupProperties);
         expect(global.browser.cookies.remove).toHaveBeenCalledWith(
-          expect.objectContaining({ url: 'https://keep.com/', storeId: '1' }),
+          expect.objectContaining({ url: 'https://example.com/', storeId: '1' }),
         );
         expect(global.browser.cookies.remove).not.toHaveBeenCalledWith(
-          expect.objectContaining({ url: expect.stringContaining('example.com') }),
+          expect.objectContaining({ url: expect.stringContaining('keep.com') }),
+        );
+      });
+
+      it('protects an open tab only in its own window', async () => {
+        when(global.browser.extension.isAllowedIncognitoAccess)
+          .calledWith()
+          .mockResolvedValue(true as never);
+        when(global.browser.tabs.query)
+          .calledWith(expect.any(Object))
+          .mockResolvedValue([
+            { incognito: false, url: 'https://example.com/page' },
+          ] as never);
+        when(global.browser.cookies.getAll)
+          .calledWith({ storeId: '1' })
+          .mockResolvedValue([{ ...exampleCookie, storeId: '1' }] as never);
+        await cleanCookiesOperation(edgeState, cleanupProperties);
+        expect(global.browser.cookies.remove).toHaveBeenCalledWith(
+          expect.objectContaining({ url: 'https://example.com/', storeId: '1' }),
+        );
+        expect(global.browser.cookies.remove).not.toHaveBeenCalledWith(
+          expect.objectContaining({ url: 'https://example.com/', storeId: '0' }),
         );
       });
 

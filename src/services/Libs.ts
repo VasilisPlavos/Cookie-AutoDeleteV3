@@ -792,11 +792,11 @@ export const returnMatchedExpressionObject = (
   cookieStoreId: string,
   hostname: string,
 ): Expression | undefined => {
-  return getMatchedExpressions(
-    state.lists,
-    getStoreId(state, cookieStoreId),
-    hostname,
-  )[0];
+  const listId =
+    isChromium(state.cache) && cookieStoreId === '1'
+      ? 'default'
+      : getStoreId(state, cookieStoreId);
+  return getMatchedExpressions(state.lists, listId, hostname)[0];
 };
 
 /**
