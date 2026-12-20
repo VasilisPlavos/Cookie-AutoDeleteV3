@@ -26,7 +26,7 @@ import {
   getHostname,
   getSetting,
   isAnIP,
-  isChrome,
+  isChromium,
   isFirefoxNotAndroid,
   isSetupPending,
   localFileToRegex,
@@ -69,7 +69,7 @@ class App extends Component<PopupAppComponentProps, InitialState> {
     document.documentElement.style.fontSize = `${
       (this.props.state.settings[SettingID.SIZE_POPUP].value as number) || 16
     }px`;
-    if (isChrome(this.props.state.cache)) {
+    if (isChromium(this.props.state.cache)) {
       // Chrome requires min width otherwise the layout is messed up
       document.documentElement.style.minWidth = `${
         430 +

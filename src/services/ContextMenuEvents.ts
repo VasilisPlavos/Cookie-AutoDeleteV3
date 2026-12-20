@@ -25,7 +25,7 @@ import {
   cadLog,
   getHostname,
   getSetting,
-  isChrome,
+  isChromium,
   isSetupPending,
   isFirefoxNotAndroid,
   localFileToRegex,
@@ -133,7 +133,7 @@ export default class ContextMenuEvents extends StoreUser {
     // Plugin Data is a no-op on Chromium, so show it on Firefox only.
     const menuState = StoreUser.store.getState();
     const menuSiteData = SITEDATATYPES.filter((sd) => {
-      if (sd === SiteDataType.FILESYSTEMS) return isChrome(menuState.cache);
+      if (sd === SiteDataType.FILESYSTEMS) return isChromium(menuState.cache);
       if (sd === SiteDataType.PLUGINDATA)
         return isFirefoxNotAndroid(menuState.cache);
       return true;

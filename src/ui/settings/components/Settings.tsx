@@ -18,7 +18,7 @@ import { resetSettings, updateSetting } from '../../../redux/Actions';
 import { knownSettingKeys } from '../../../redux/State';
 import {
   cadLog,
-  isChrome,
+  isChromium,
   isFirefox,
   isFirefoxNotAndroid,
 } from '../../../services/Libs';
@@ -400,7 +400,7 @@ class Settings extends React.Component<SettingProps> {
           </div>
         </fieldset>
         <hr />
-        {(isFirefoxNotAndroid(cache) || isChrome(cache)) && (
+        {(isFirefoxNotAndroid(cache) || isChromium(cache)) && (
           <fieldset>
             <legend>
               {browser.i18n.getMessage('settingGroupOtherBrowsing')}
@@ -434,7 +434,7 @@ class Settings extends React.Component<SettingProps> {
               )}
             </div>
             {((isFirefoxNotAndroid(cache) && ffVersion >= 78) ||
-              isChrome(cache)) && (
+              isChromium(cache)) && (
               <div className="form-group">
                 <CheckboxSetting
                   text={browser.i18n.getMessage('cacheCleanupText')}
@@ -447,7 +447,7 @@ class Settings extends React.Component<SettingProps> {
                 />
               </div>
             )}
-            {isChrome(cache) && (
+            {isChromium(cache) && (
               <div className="form-group">
                 <CheckboxSetting
                   text={browser.i18n.getMessage('fileSystemsCleanupText')}
@@ -461,7 +461,7 @@ class Settings extends React.Component<SettingProps> {
               </div>
             )}
             {((isFirefoxNotAndroid(cache) && ffVersion >= 77) ||
-              isChrome(cache)) && (
+              isChromium(cache)) && (
               <div className="form-group">
                 <CheckboxSetting
                   text={browser.i18n.getMessage('indexedDBCleanupText')}
@@ -475,7 +475,7 @@ class Settings extends React.Component<SettingProps> {
               </div>
             )}
             {((isFirefoxNotAndroid(cache) && ffVersion >= 58) ||
-              isChrome(cache)) && (
+              isChromium(cache)) && (
               <div className="form-group">
                 <CheckboxSetting
                   text={browser.i18n.getMessage('localStorageCleanupText')}
@@ -502,7 +502,7 @@ class Settings extends React.Component<SettingProps> {
               </div>
             )}
             {((isFirefoxNotAndroid(cache) && ffVersion >= 77) ||
-              isChrome(cache)) && (
+              isChromium(cache)) && (
               <div className="form-group">
                 <CheckboxSetting
                   text={browser.i18n.getMessage('serviceWorkersCleanupText')}
@@ -517,7 +517,7 @@ class Settings extends React.Component<SettingProps> {
             )}
           </fieldset>
         )}
-        {(isFirefoxNotAndroid(cache) || isChrome(cache)) && <hr />}
+        {(isFirefoxNotAndroid(cache) || isChromium(cache)) && <hr />}
         <fieldset>
           <legend>{browser.i18n.getMessage('settingGroupExtension')}</legend>
           {isFirefoxNotAndroid(cache) && (
@@ -657,7 +657,7 @@ class Settings extends React.Component<SettingProps> {
             />
             <SettingsTooltip hrefURL={'#size-of-setting'} />
           </div>
-          {(isFirefoxNotAndroid(cache) || isChrome(cache)) && (
+          {(isFirefoxNotAndroid(cache) || isChromium(cache)) && (
             <div className="form-group">
               <CheckboxSetting
                 text={browser.i18n.getMessage('enableContextMenus')}
@@ -668,7 +668,7 @@ class Settings extends React.Component<SettingProps> {
               <SettingsTooltip hrefURL={'#enable-context-menus'} />
             </div>
           )}
-          {(isFirefoxNotAndroid(cache) || isChrome(cache)) && (
+          {(isFirefoxNotAndroid(cache) || isChromium(cache)) && (
             <div className="form-group">
               <CheckboxSetting
                 text={browser.i18n.getMessage(SettingID.DEBUG_MODE)}
@@ -684,11 +684,11 @@ class Settings extends React.Component<SettingProps> {
                     <b>
                       {(isFirefox(cache) &&
                         'about:devtools-toolbox?type=extension&id=') ||
-                        (isChrome(cache) && `chrome://extensions/?id=`)}
+                        (isChromium(cache) && `chrome://extensions/?id=`)}
                       {encodeURIComponent(browser.runtime.id)}
                     </b>
                   </pre>
-                  {isChrome(cache) && (
+                  {isChromium(cache) && (
                     <p>{browser.i18n.getMessage('chromeDebugMode')}</p>
                   )}
                   <p>

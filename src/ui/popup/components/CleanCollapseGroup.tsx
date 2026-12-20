@@ -18,7 +18,7 @@ import { Dispatch } from 'redux';
 import { cookieCleanupUI } from '../../../redux/Actions';
 import { clearCookiesForThisDomain } from '../../../services/CleanupService';
 import { ReduxAction } from '../../../typings/ReduxConstants';
-import { isChrome, isFirefoxNotAndroid } from '../../../services/Libs';
+import { isChromium, isFirefoxNotAndroid } from '../../../services/Libs';
 import CleanDataButton from './CleanDataButton';
 
 interface DispatchProps {
@@ -97,7 +97,7 @@ const CleanCollapseGroup: React.FunctionComponent<CleanCollapseComponentProps> =
             siteData={SiteDataType.LOCALSTORAGE}
             hostname={hostname}
           />
-          {isChrome(state.cache) && (
+          {isChromium(state.cache) && (
             <CleanDataButton
               altColor
               siteData={SiteDataType.FILESYSTEMS}

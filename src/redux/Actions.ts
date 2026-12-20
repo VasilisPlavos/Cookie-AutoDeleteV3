@@ -19,7 +19,7 @@ import {
   getContainerExpressionDefault,
   getSetting,
   getStoreId,
-  isChrome,
+  isChromium,
   isFirefoxAndroid,
   isSetupPending,
   showNotification,
@@ -307,7 +307,7 @@ export const validateSettings: ActionCreator<ThunkAction<
   }
 
   // Disable unusable setting in Chrome
-  if (isChrome(cache)) {
+  if (isChromium(cache)) {
     disableSettingIfTrue(settings[SettingID.CONTEXTUAL_IDENTITIES]);
   }
   // Disable unusable setting in Firefox Android

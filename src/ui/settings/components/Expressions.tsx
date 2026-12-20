@@ -23,6 +23,7 @@ import {
   cadLog,
   getMatchedExpressions,
   getSetting,
+  isChromiumName,
   validateExpressionDomain,
 } from '../../../services/Libs';
 import { ReduxAction } from '../../../typings/ReduxConstants';
@@ -311,18 +312,7 @@ class Expressions extends React.Component<ExpressionProps> {
         containers.add(c.cookieStoreId),
       );
     }
-    containers.add(
-      ((browser) => {
-        switch (browser) {
-          case browserName.Chrome:
-          case browserName.Opera:
-            return '0';
-          case browserName.Firefox:
-          default:
-            return 'firefox-default';
-        }
-      })(bName),
-    );
+    containers.add(isChromiumName(bName) ? '0' : 'firefox-default');
     containers.forEach((id) => {
       [ListType.GREY, ListType.WHITE].forEach((lt) => {
         onNewExpression({

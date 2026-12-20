@@ -19,7 +19,7 @@ import { Dispatch } from 'redux';
 import { updateExpressionUI } from '../../redux/Actions';
 import {
   addPartitionKeyForRead,
-  isChrome,
+  isChromium,
   isFirefox,
   isFirefoxNotAndroid,
   returnOptionalCookieAPIAttributes,
@@ -78,7 +78,7 @@ class ExpressionOptions extends React.Component<ExpressionOptionsProps> {
   }
   /** Converts an expression default storeId to the defaults of the browser */
   public toPublicStoreId(storeId: string) {
-    if (storeId === 'default' && isChrome(this.props.state.cache)) {
+    if (storeId === 'default' && isChromium(this.props.state.cache)) {
       return '0';
     }
     if (storeId === 'default' && isFirefox(this.props.state.cache)) {
@@ -302,20 +302,20 @@ class ExpressionOptions extends React.Component<ExpressionOptionsProps> {
         {!expression.expression.startsWith('file:') &&
           ((isFirefoxNotAndroid(state.cache) &&
             ffVersion >= 78) ||
-            isChrome(state.cache)) &&
+            isChromium(state.cache)) &&
           this.createSiteDataCheckbox(SiteDataType.CACHE)}
         {!expression.expression.startsWith('file:') &&
-          isChrome(state.cache) &&
+          isChromium(state.cache) &&
           this.createSiteDataCheckbox(SiteDataType.FILESYSTEMS)}
         {!expression.expression.startsWith('file:') &&
           ((isFirefoxNotAndroid(state.cache) &&
             ffVersion >= 77) ||
-            isChrome(state.cache)) &&
+            isChromium(state.cache)) &&
           this.createSiteDataCheckbox(SiteDataType.INDEXEDDB)}
         {!expression.expression.startsWith('file:') &&
           ((isFirefoxNotAndroid(state.cache) &&
             ffVersion >= 58) ||
-            isChrome(state.cache)) &&
+            isChromium(state.cache)) &&
           this.createSiteDataCheckbox(SiteDataType.LOCALSTORAGE)}
         {!expression.expression.startsWith('file:') &&
           isFirefoxNotAndroid(state.cache) &&
@@ -324,7 +324,7 @@ class ExpressionOptions extends React.Component<ExpressionOptionsProps> {
         {!expression.expression.startsWith('file:') &&
           ((isFirefoxNotAndroid(state.cache) &&
             ffVersion >= 77) ||
-            isChrome(state.cache)) &&
+            isChromium(state.cache)) &&
           this.createSiteDataCheckbox(SiteDataType.SERVICEWORKERS)}
         <div className={'checkbox'}>
           <label htmlFor={keyCookiePolicy} style={{ marginRight: '5px' }}>
@@ -348,7 +348,7 @@ class ExpressionOptions extends React.Component<ExpressionOptionsProps> {
                 expression already has firstPartyOnly set (e.g. imported/synced from
                 Chrome), still render the matching option so the controlled <select>
                 isn't left in an inconsistent state and the user can turn it off. */}
-            {(isChrome(state.cache) ||
+            {(isChromium(state.cache) ||
               cookiePolicyFromExpression(expression) === 'firstPartyOnly') && (
               <option value={'firstPartyOnly'}>
                 {browser.i18n.getMessage(

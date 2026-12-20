@@ -499,12 +499,11 @@ export const getStoreId = (state: State, storeId: string): string => {
     (!getSetting(state, SettingID.CONTEXTUAL_IDENTITIES) &&
       storeId !== 'firefox-private' &&
       isFirefox(state.cache)) ||
-    (isChrome(state.cache) && storeId === '0') ||
-    (state.cache.browserDetect === browserName.Opera && storeId === '0')
+    (isChromium(state.cache) && storeId === '0')
   ) {
     return 'default';
   }
-  if (isChrome(state.cache) && storeId === '1') {
+  if (isChromium(state.cache) && storeId === '1') {
     return 'private';
   }
 
@@ -554,15 +553,16 @@ export const isAWebpage = (URL: string | undefined): boolean => {
 };
 
 /**
- * Test if browser is Chrome
- * @param cache Cache containing browserDetect
+ * Brave and Vivaldi are detected as Chrome.
  */
-export const isChrome = (cache: CacheMap): boolean => {
-  return (
-    Object.prototype.hasOwnProperty.call(cache, 'browserDetect') &&
-    cache.browserDetect === browserName.Chrome
-  );
-};
+export const isChromiumName = (name: browserName): boolean =>
+  name === browserName.Chrome ||
+  name === browserName.EdgeChromium ||
+  name === browserName.Opera;
+
+export const isChromium = (cache: CacheMap): boolean =>
+  Object.prototype.hasOwnProperty.call(cache, 'browserDetect') &&
+  isChromiumName(cache.browserDetect);
 
 /**
  * Test if browser is Firefox (Desktop or Mobile/Android)
@@ -748,7 +748,7 @@ export const prepareCleanupDomains = (
     }
   }
 
-  if (bName === browserName.Chrome || bName === browserName.Opera) {
+  if (isChromiumName(bName)) {
     const origins: string[] = [];
     for (const d of domains) {
       origins.push(`http://${d}`);
