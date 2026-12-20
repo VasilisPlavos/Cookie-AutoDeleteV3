@@ -136,7 +136,7 @@ export const decideCoreSettingsImport = (
 };
 
 export const singleLine = (value: string): string =>
-  value.replace(/[\r\n]/g, '');
+  value.replace(/^[\r\n]+|[\r\n]+$/g, '').replace(/[\r\n]+/g, ' ');
 
 export const isCommitKey = (key: string, isComposing: boolean): boolean =>
   key === 'Enter' && !isComposing;

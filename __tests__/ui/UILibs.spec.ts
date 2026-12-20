@@ -253,8 +253,11 @@ describe('decideCoreSettingsImport', () => {
 });
 
 describe('singleLine', () => {
-  it('removes line breaks', () => {
-    expect(singleLine('*.a.com\r\nb')).toBe('*.a.comb');
+  it('drops leading and trailing line breaks', () => {
+    expect(singleLine('\r\na.com\n\n')).toBe('a.com');
+  });
+  it('turns inner line breaks into one space', () => {
+    expect(singleLine('a.com\r\n\nb.com')).toBe('a.com b.com');
   });
 });
 
