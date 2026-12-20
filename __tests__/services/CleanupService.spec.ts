@@ -1277,6 +1277,24 @@ describe('CleanupService', () => {
         .mockReturnValue('0');
     });
 
+    it('reads the Incognito store for an Incognito tab on Chromium', async () => {
+      const edge = {
+        ...initialState,
+        cache: { browserDetect: browserName.EdgeChromium },
+      };
+      when(global.browser.cookies.getAll)
+        .calledWith(expect.any(Object))
+        .mockResolvedValue([] as never);
+      await clearCookiesForThisDomain(edge, {
+        ...googleTab,
+        cookieStoreId: undefined,
+        incognito: true,
+      });
+      expect(global.browser.cookies.getAll).toHaveBeenCalledWith(
+        expect.objectContaining({ domain: 'google.com', storeId: '1' }),
+      );
+    });
+
     it('should clean all cookies for active tab domain and show notification.', async () => {
       when(global.browser.cookies.getAll)
         .calledWith({ domain: 'google.com', storeId: 'firefox-default' })
