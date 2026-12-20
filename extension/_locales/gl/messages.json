@@ -322,7 +322,7 @@
     "description": "A timestamp will be appended to the filename on export."
   },
   "extensionDescription": {
-    "message": "Controle as cookies! Borre automaticamente as cookies non desexadas das lapelas pechadas e conserve as que queira. (Fork V3)",
+    "message": "Controle as cookies! Borre automaticamente as cookies non desexadas das lapelas pechadas e conserve as que queira.",
     "description": "Control your cookies! Automatically delete unwanted cookies from your closed tabs while keeping the ones you want."
   },
   "extensionName": {

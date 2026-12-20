@@ -326,7 +326,7 @@
     "description": "A timestamp will be appended to the filename on export."
   },
   "extensionDescription": {
-    "message": "Çerezlerinizi kontrol edin! Kapatılan sekmelerdeki istenmeyen çerezleri otomatik silin, istediklerinizi saklayın. (V3 fork)",
+    "message": "Çerezlerinizi kontrol edin! Kapatılan sekmelerdeki istenmeyen çerezleri otomatik silin, istediklerinizi saklayın.",
     "description": "Control your cookies! Automatically delete unwanted cookies from your closed tabs while keeping the ones you want."
   },
   "extensionName": {

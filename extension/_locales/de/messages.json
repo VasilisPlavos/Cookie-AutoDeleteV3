@@ -326,7 +326,7 @@
     "description": "A timestamp will be appended to the filename on export."
   },
   "extensionDescription": {
-    "message": "Ihre Cookies im Griff! Löschen Sie unerwünschte Cookies geschlossener Tabs automatisch und behalten Sie die gewünschten. (V3 fork)",
+    "message": "Ihre Cookies im Griff! Löschen Sie unerwünschte Cookies geschlossener Tabs automatisch und behalten Sie die gewünschten.",
     "description": "Control your cookies! Automatically delete unwanted cookies from your closed tabs while keeping the ones you want."
   },
   "extensionName": {

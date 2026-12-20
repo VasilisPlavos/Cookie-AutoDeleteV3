@@ -326,7 +326,7 @@
     "description": "A timestamp will be appended to the filename on export."
   },
   "extensionDescription": {
-    "message": "Kontroller informasjonskapslene dine! Slett uønskede fra lukkede faner automatisk, og behold dem du vil ha. (V3 fork)",
+    "message": "Kontroller informasjonskapslene dine! Slett uønskede fra lukkede faner automatisk, og behold dem du vil ha.",
     "description": "Control your cookies! Automatically delete unwanted cookies from your closed tabs while keeping the ones you want."
   },
   "extensionName": {
