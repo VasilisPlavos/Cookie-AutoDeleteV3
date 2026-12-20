@@ -4,7 +4,8 @@
       "version": "1.5.1",
       "notes": [
         "Fixed Edge ignoring your White and Grey lists, which signed you out of sites you wanted to keep.",
-        "Cache, LocalStorage, IndexedDB and other site data cleanup now works on Edge and Opera, and its settings are visible there."
+        "Cache, LocalStorage, IndexedDB and other site data cleanup now works on Edge and Opera, and its settings are visible there.",
+        "Fixed closing an Incognito or InPrivate tab clearing the site data (such as LocalStorage) of your normal windows, which could sign you out of sites you wanted to keep."
       ]
     },
     {

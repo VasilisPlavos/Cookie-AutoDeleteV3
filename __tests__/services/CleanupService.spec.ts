@@ -953,6 +953,52 @@ describe('CleanupService', () => {
         );
       });
 
+      it('cleans an InPrivate cookie on Edge without touching site data', async () => {
+        when(global.browser.extension.isAllowedIncognitoAccess)
+          .calledWith()
+          .mockResolvedValue(true as never);
+        when(global.browser.cookies.getAll)
+          .calledWith({ storeId: '0' })
+          .mockResolvedValue([] as never);
+        when(global.browser.cookies.getAll)
+          .calledWith({ storeId: '1' })
+          .mockResolvedValue([{ ...exampleCookie, storeId: '1' }] as never);
+        await cleanCookiesOperation(edgeState, cleanupProperties);
+        expect(global.browser.cookies.remove).toHaveBeenCalledWith(
+          expect.objectContaining({ url: 'https://example.com/', storeId: '1' }),
+        );
+        expect(global.browser.browsingData.remove).not.toHaveBeenCalled();
+      });
+
+      it('still cleans site data for a Firefox private cookie', async () => {
+        when(global.browser.extension.isAllowedIncognitoAccess)
+          .calledWith()
+          .mockResolvedValue(true as never);
+        when(global.browser.cookies.getAll)
+          .calledWith({ storeId: '0' })
+          .mockResolvedValue([] as never);
+        when(global.browser.cookies.getAll)
+          .calledWith({ storeId: 'firefox-private' })
+          .mockResolvedValue([
+            { ...exampleCookie, storeId: 'firefox-private' },
+          ] as never);
+        await cleanCookiesOperation(
+          {
+            ...edgeState,
+            cache: {
+              browserDetect: browserName.Firefox,
+              browserVersion: '77',
+              platformOs: 'desktop',
+            },
+          },
+          cleanupProperties,
+        );
+        expect(global.browser.browsingData.remove).toHaveBeenCalledWith(
+          { hostnames: expect.arrayContaining(['example.com']) },
+          { localStorage: true },
+        );
+      });
+
       it('keeps the data of a site open in an Edge tab', async () => {
         when(global.browser.tabs.query)
           .calledWith(expect.any(Object))
