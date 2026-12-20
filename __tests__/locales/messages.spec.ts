@@ -55,3 +55,20 @@ describe.each(locales)('%s', (locale) => {
     );
   });
 });
+
+const CLEANUP_LABELS = [
+  'cache',
+  'indexedDB',
+  'localStorage',
+  'pluginData',
+  'serviceWorkers',
+  'fileSystems',
+].map((type) => `${type}CleanupText`);
+
+describe.each(['en', ...locales])('%s cleanup options', (locale) => {
+  it('have distinct labels', () => {
+    const messages = read(locale);
+    const labels = CLEANUP_LABELS.map((key) => messages[key].message);
+    expect(new Set(labels).size).toBe(labels.length);
+  });
+});
