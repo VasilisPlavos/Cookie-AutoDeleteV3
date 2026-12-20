@@ -139,6 +139,8 @@
 }
 .form-control:focus { border-color: var(--color-accent); outline: none; box-shadow: 0 0 0 3px var(--color-accent-soft); }
 .form-control-plaintext { width: 100%; padding: 6px 0; background: transparent; border: 1px solid transparent; color: var(--color-text); }
+.expressionText { overflow-wrap: anywhere; white-space: pre-wrap; padding: 0 5px; }
+.expressionInput { margin: 0; resize: none; overflow: hidden; overflow-wrap: anywhere; }
 .form-control.is-invalid { border-color: var(--color-danger); }
 .invalid-feedback { display: block; color: var(--color-danger); font-size: 0.8rem; margin-top: 2px; }
 

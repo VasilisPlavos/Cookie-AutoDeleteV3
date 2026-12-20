@@ -426,7 +426,7 @@
     }
   },
   "indexedDBCleanupText": {
-    "message": "快取清理開啟 (Firefox 78+, Chrome 74+)",
+    "message": "開啟 IndexedDB 清理 (Firefox 77+, Chrome 74+)",
     "description": "Enable IndexedDB Cleanup (Firefox 77+, Chrome 74+). Found in CAD Settings."
   },
   "indexedDBText": {

@@ -19,7 +19,9 @@ import {
   appendDynamicTimestamp,
   decideCoreSettingsImport,
   downloadObjectAsJSON,
+  isCommitKey,
   partitionSettingsByKnownKeys,
+  singleLine,
 } from '../../src/ui/UILibs';
 
 describe('appendDynamicTimestamp', () => {
@@ -247,5 +249,26 @@ describe('decideCoreSettingsImport', () => {
       dropped: ['unknownSetting'],
       isError: false,
     });
+  });
+});
+
+describe('singleLine', () => {
+  it('drops leading and trailing line breaks', () => {
+    expect(singleLine('\r\na.com\n\n')).toBe('a.com');
+  });
+  it('turns inner line breaks into one space', () => {
+    expect(singleLine('a.com\r\n\nb.com')).toBe('a.com b.com');
+  });
+});
+
+describe('isCommitKey', () => {
+  it('commits on Enter', () => {
+    expect(isCommitKey('Enter', false)).toBe(true);
+  });
+  it('ignores the Enter that ends an IME composition', () => {
+    expect(isCommitKey('Enter', true)).toBe(false);
+  });
+  it('ignores other keys', () => {
+    expect(isCommitKey('a', false)).toBe(false);
   });
 });
