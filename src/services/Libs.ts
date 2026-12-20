@@ -189,7 +189,8 @@ export const getAllCookiesForDomain = async (
   if (tab.url.startsWith('about:') || tab.url.startsWith('chrome:')) return;
   const debug = getSetting(state, SettingID.DEBUG_MODE) as boolean;
   const partialTabInfo = createPartialTabInfo(tab);
-  const { cookieStoreId, url } = tab;
+  const { url } = tab;
+  const cookieStoreId = getTabCookieStoreId(state.cache, tab);
   const hostname = getHostname(url);
   if (hostname === '') {
     cadLog(
@@ -563,6 +564,16 @@ export const isChromiumName = (name: browserName): boolean =>
 export const isChromium = (cache: CacheMap): boolean =>
   Object.prototype.hasOwnProperty.call(cache, 'browserDetect') &&
   isChromiumName(cache.browserDetect);
+
+/**
+ * Chromium tabs carry no cookieStoreId: an Incognito tab needs '1', or the
+ * cookies API falls back to the normal windows' store.
+ */
+export const getTabCookieStoreId = (
+  cache: CacheMap,
+  tab: browser.tabs.Tab,
+): string | undefined =>
+  tab.cookieStoreId ?? (isChromium(cache) && tab.incognito ? '1' : undefined);
 
 /**
  * Test if browser is Firefox (Desktop or Mobile/Android)

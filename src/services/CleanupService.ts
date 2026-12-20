@@ -20,6 +20,7 @@ import {
   extractMainDomain,
   getHostname,
   getSetting,
+  getTabCookieStoreId,
   isAWebpage,
   isChromium,
   isChromiumName,
@@ -450,11 +451,7 @@ export const clearCookiesForThisDomain = async (
 ): Promise<boolean> => {
   if (isSetupPending(state)) return false;
   const hostname = getHostname(tab.url);
-  // Chromium tabs carry no cookieStoreId: without '1' an Incognito tab would
-  // read, and then remove, the normal windows' cookies.
-  const storeId =
-    tab.cookieStoreId ??
-    (isChromium(state.cache) && tab.incognito ? '1' : undefined);
+  const storeId = getTabCookieStoreId(state.cache, tab);
   const getCookies = await browser.cookies.getAll(
     addPartitionKeyForRead(
       state.cache,

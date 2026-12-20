@@ -30,6 +30,7 @@ import {
   getSearchResults,
   getSetting,
   getStoreId,
+  getTabCookieStoreId,
   globExpressionToRegExp,
   isAnIP,
   isAWebpage,
@@ -462,6 +463,31 @@ describe('Library Functions', () => {
     });
   });
 
+  describe('getTabCookieStoreId()', () => {
+    const tab = { cookieStoreId: undefined, incognito: true } as never;
+    it.each([browserName.Chrome, browserName.EdgeChromium, browserName.Opera])(
+      'is the Incognito store for an Incognito tab on %s',
+      (name) => {
+        expect(getTabCookieStoreId({ browserDetect: name }, tab)).toBe('1');
+      },
+    );
+    it('is undefined for a normal Chromium tab', () => {
+      expect(
+        getTabCookieStoreId({ browserDetect: browserName.Chrome }, {
+          incognito: false,
+        } as never),
+      ).toBeUndefined();
+    });
+    it("keeps the tab's own store on Firefox", () => {
+      expect(
+        getTabCookieStoreId({ browserDetect: browserName.Firefox }, {
+          cookieStoreId: 'firefox-private',
+          incognito: true,
+        } as never),
+      ).toBe('firefox-private');
+    });
+  });
+
   describe('getAllCookiesForDomain()', () => {
     beforeAll(() => {
       when(global.browser.cookies.getAll)
@@ -543,6 +569,21 @@ describe('Library Functions', () => {
         browserDetect: browserName.Firefox,
       },
     };
+
+    it('counts the Incognito store for an Incognito tab on Edge', async () => {
+      when(global.browser.cookies.getAll)
+        .calledWith({ domain: 'example.com', storeId: '1' })
+        .mockResolvedValue([{ ...testCookie, storeId: '1' }] as never);
+      const result = await getAllCookiesForDomain(
+        { ...initialState, cache: { browserDetect: browserName.EdgeChromium } },
+        { ...sampleTab, cookieStoreId: undefined, incognito: true },
+      );
+      expect(global.browser.cookies.getAll).toHaveBeenCalledWith({
+        domain: 'example.com',
+        storeId: '1',
+      });
+      expect(result).toHaveLength(1);
+    });
 
     it('should do nothing if url is an internal page', async () => {
       const result = await getAllCookiesForDomain(chromeState, {
