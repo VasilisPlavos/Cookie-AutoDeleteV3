@@ -34,13 +34,23 @@ const lastAnswer = (entries) => {
   return null;
 };
 
+// A message sent while the agent is working is logged as a queued_command, not as a user entry.
+const typedText = (entry) => {
+  if (entry.isSidechain || entry.isMeta) return null;
+  if (entry.type === 'user') return textOf(entry.message.content);
+  const { attachment } = entry;
+  if (attachment?.type === 'queued_command' && typeof attachment.prompt === 'string') {
+    return attachment.prompt;
+  }
+  return null;
+};
+
 const userTurns = (entries) =>
   entries
-    .filter((entry) => entry.type === 'user' && !entry.isSidechain && !entry.isMeta)
-    .map((entry) => textOf(entry.message.content))
+    .map(typedText)
     .filter(
       (text) =>
-        text.trim() && !text.startsWith('<') && !text.startsWith('Base directory'),
+        text?.trim() && !text.startsWith('<') && !text.startsWith('Base directory'),
     )
     .slice(1);
 

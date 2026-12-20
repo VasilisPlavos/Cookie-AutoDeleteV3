@@ -162,7 +162,8 @@ left behind by a change to the English text. It is run by hand, from time to tim
 
 `/github-issues-ranker` (`.claude/skills/github-issues-ranker/`) goes through the open
 issues, proposes what to work on, and runs the chosen ones in parallel through herdr. It is
-run by hand.
+run by hand. PRs opened through it put their release note in the PR description instead of
+`ReleaseNotes.json`, and the release PR collects them.
 
 ### Domain docs
 

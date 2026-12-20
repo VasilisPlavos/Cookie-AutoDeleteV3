@@ -20,6 +20,10 @@ const user = (content, extra = {}) => ({
   message: { content },
   ...extra,
 });
+const queued = (prompt) => ({
+  type: 'attachment',
+  attachment: { type: 'queued_command', prompt },
+});
 const jsonl = (entries) => entries.map((entry) => JSON.stringify(entry)).join('\n');
 
 describe('parseTranscript', () => {
@@ -82,6 +86,24 @@ describe('userTurns', () => {
   it('accepts content as a string or as a list of blocks', () => {
     const entries = [user('brief'), user([text('from blocks'), { type: 'image' }])];
     expect(userTurns(entries)).toEqual(['from blocks']);
+  });
+
+  it('includes what was typed while the agent was working', () => {
+    const entries = [
+      user('brief'),
+      queued('stop and report first'),
+      user('typed when idle'),
+    ];
+    expect(userTurns(entries)).toEqual(['stop and report first', 'typed when idle']);
+  });
+
+  it('skips queued task notifications and prompts that are not text', () => {
+    const entries = [
+      user('brief'),
+      queued('<task-notification>done</task-notification>'),
+      queued([text('block prompt')]),
+    ];
+    expect(userTurns(entries)).toEqual([]);
   });
 });
 

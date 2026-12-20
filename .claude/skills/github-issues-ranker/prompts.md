@@ -6,9 +6,9 @@ Fill in `<DECISIONS>` (absolute path of the decisions file), `<N>` (issue number
 
 > The maintainer approved the decision for issue #<N>. Read the section for #<N> in `<DECISIONS>` and implement only that, here, on branch `<branch>`. Do not brainstorm, write a new plan, ask the maintainer or run your own final review.
 >
-> Git: commit on this branch, push it and open the PR. The PR description says `Closes #<N>` or `Refs #<N>`, as the decision says, and has a `## Release note` section with one user-facing line (leave the section out when nothing changes for users). Never merge, never push to `main`, never comment on or close an issue, never bump the version or edit `ReleaseNotes.json`.
+> Git: commit on this branch, push it and open the PR. The PR description says `Closes #<N>` or `Refs #<N>`, as the decision says, and has a `## Release note` section with one user-facing line (leave the section out when nothing changes for users). Never merge, never push to `main`, never comment on or close an issue, never bump the version or edit `ReleaseNotes.json` (this overrides the release-notes rule in `AGENTS.md`).
 >
-> Environment: `node_modules` here is a junction to the main checkout's, so do not run `npm install` or `npm ci`. Use no fixed ports and a temporary browser profile per run. Run `npm run test:e2e` only when the change touches cleanup, one run at a time, guarded by `mkdir %TEMP%\cad-e2e.lock` (`rmdir` when done).
+> Environment: `node_modules` here is a junction to the main checkout's, so do not run `npm install` or `npm ci`. Use no fixed ports and a temporary browser profile per run. Never kill a process you did not start, and do not run `tools/perf`. Run `npm run test:e2e` only when the change touches cleanup, one run at a time: in PowerShell take the lock with `New-Item -ItemType Directory "$env:TEMP\cad-e2e.lock"` (it fails while someone holds it: wait and retry) and release it with `Remove-Item "$env:TEMP\cad-e2e.lock"`.
 >
 > Stop and report if you cannot reproduce the problem, a decision is needed, a new dependency or manifest permission is needed, or the change goes beyond the issue. If you fix something outside the issue anyway, say so.
 >

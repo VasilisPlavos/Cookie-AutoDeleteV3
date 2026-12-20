@@ -45,16 +45,16 @@ Git and GitHub
 - Branches start from `origin/main`. Nobody merges or pushes to `main` unless the maintainer asks.
 - Workers commit, push their own branch and open the PR. The PR says `Closes #N` or `Refs #N`, as the decisions file says: `Refs` when the issue should stay open after the merge.
 - Workers never comment on or close issues. Only you do, after the maintainer approved the text.
-- Each PR puts its release note line under `## Release note` in the description and leaves `src/ui/settings/ReleaseNotes.json` alone. The release PR collects the lines. Only a release PR bumps the version.
+- Each PR puts its release note line under `## Release note` in the description (no section when nothing changes for users) and leaves `src/ui/settings/ReleaseNotes.json` alone. This overrides the "every PR edits the release notes" rule in `AGENTS.md`, which would make parallel PRs conflict. The release PR reads the `## Release note` of each PR merged since the last release (`gh release list`, `gh pr list --state merged --json number,body,mergedAt`). Only a release PR bumps the version.
 
 Worktrees
 - One per PR, created through the `herdr` skill below `~/.herdr/worktrees`.
-- `node_modules` is a junction to the main checkout's. Never `npm install` or `npm ci` in a worktree. A worker that needs a dependency stops and reports.
+- Right after creating a worktree, and before starting the worker, make its `node_modules` a junction to the main checkout's (PowerShell: `New-Item -ItemType Junction -Path "$wt\node_modules" -Target "$repo\node_modules"`). Never `npm install` or `npm ci` in a worktree. A worker that needs a dependency stops and reports.
 
 Ports and browsers
 - No fixed ports: local servers bind `127.0.0.1` port 0. Do not run `tools/perf`.
 - Every browser run uses its own temporary profile. Nobody kills a process they did not start.
-- `npm run test:e2e` opens visible windows: one at a time, guarded by `mkdir %TEMP%\cad-e2e.lock` before and `rmdir` after. Headless runs with `channel: 'chromium'` or `'msedge'` need no lock.
+- `npm run test:e2e` opens visible windows: one at a time. In PowerShell take the lock with `New-Item -ItemType Directory "$env:TEMP\cad-e2e.lock"` (it fails while someone holds it: wait and retry) and release it with `Remove-Item "$env:TEMP\cad-e2e.lock"`. Headless runs with `channel: 'chromium'` or `'msedge'` need no lock.
 
 Workers
 - At most 4 agents at once besides you, started with `--permission-mode auto`.
