@@ -158,6 +158,12 @@ Issues and PRDs are tracked in this repo's GitHub Issues, using the `gh` CLI. Se
 `/check-translations` (`.claude/skills/check-translations/`) reports translations
 left behind by a change to the English text. It is run by hand, from time to time.
 
+### Open issues
+
+`/github-issues-ranker` (`.claude/skills/github-issues-ranker/`) goes through the open
+issues, proposes what to work on, and runs the chosen ones in parallel through herdr. It is
+run by hand.
+
 ### Domain docs
 
 Single-context layout — one `CONTEXT.md` and `docs/adr/` at the repo root. See
