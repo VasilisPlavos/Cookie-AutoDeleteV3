@@ -1,7 +1,14 @@
 {
   "releases": [
     {
-      "version": "1.4.0",
+      "version": "1.5.1",
+      "notes": [
+        "Fixed Edge ignoring your White and Grey lists, which signed you out of sites you wanted to keep.",
+        "Cache, LocalStorage, IndexedDB and other site data cleanup now works on Edge and Opera, and its settings are visible there."
+      ]
+    },
+    {
+      "version": "1.5.0",
       "notes": [
         "New installs now ask whether to clean everything or first choose which sites stay signed in. Nothing is deleted until you choose."
       ]
