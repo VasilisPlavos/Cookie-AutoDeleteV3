@@ -463,6 +463,7 @@ export default class ContextMenuEvents extends StoreUser {
             StoreUser.store.getState(),
             siteData,
             hostname,
+            tab.incognito === true,
           );
           break;
         default:

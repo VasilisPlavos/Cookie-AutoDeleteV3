@@ -1413,6 +1413,33 @@ describe('CleanupService', () => {
         { fileSystems: true },
       );
     });
+
+    it.each([browserName.Chrome, browserName.Firefox])(
+      'never clears site data from a private tab on %s',
+      async (name) => {
+        const privateState = {
+          ...initialState,
+          cache: { browserDetect: name, browserVersion: '120' },
+        };
+        expect(
+          await clearSiteDataForThisDomain(
+            privateState,
+            'All',
+            'example.com',
+            true,
+          ),
+        ).toBe(false);
+        expect(
+          await clearSiteDataForThisDomain(
+            privateState,
+            SiteDataType.LOCALSTORAGE,
+            'example.com',
+            true,
+          ),
+        ).toBe(false);
+        expect(global.browser.browsingData.remove).not.toHaveBeenCalled();
+      },
+    );
   });
 
   describe('filterSiteData()', () => {

@@ -266,6 +266,22 @@ describe('ContextMenuEvents', () => {
         expect.any(Object),
         'All',
         expect.any(String),
+        false,
+      );
+    });
+    it('Clear Site Data from a private tab is passed on as private', () => {
+      ContextMenuEvents.onContextMenuClicked(
+        {
+          ...defaultOnClickData,
+          menuItemId: `${ContextMenuEvents.MenuID.MANUAL_CLEAN_SITEDATA}LocalStorage`,
+        },
+        { ...sampleTab, incognito: true },
+      );
+      expect(spyCleanupService.clearSiteDataForThisDomain).toHaveBeenCalledWith(
+        expect.any(Object),
+        'LocalStorage',
+        expect.any(String),
+        true,
       );
     });
     it('Clear Site Data For This Domain was clicked, but hostname was blank', () => {
@@ -292,6 +308,7 @@ describe('ContextMenuEvents', () => {
         expect.any(Object),
         'Cache',
         expect.any(String),
+        false,
       );
     });
     it('Trigger Clear Cookies For This Domain', () => {
@@ -316,6 +333,7 @@ describe('ContextMenuEvents', () => {
         expect.any(Object),
         'IndexedDB',
         expect.any(String),
+        false,
       );
     });
     it('Trigger Clear LocalStorage For This Domain', () => {
@@ -330,6 +348,7 @@ describe('ContextMenuEvents', () => {
         expect.any(Object),
         'LocalStorage',
         expect.any(String),
+        false,
       );
     });
     it('Trigger Clear Plugin Data For This Domain', () => {
@@ -344,6 +363,7 @@ describe('ContextMenuEvents', () => {
         expect.any(Object),
         'PluginData',
         expect.any(String),
+        false,
       );
     });
     it('Trigger Clear File System For This Domain', () => {
@@ -358,6 +378,7 @@ describe('ContextMenuEvents', () => {
         expect.any(Object),
         'FileSystems',
         expect.any(String),
+        false,
       );
     });
     it('Trigger Clear Service Workers For This Domain', () => {
@@ -372,6 +393,7 @@ describe('ContextMenuEvents', () => {
         expect.any(Object),
         'ServiceWorkers',
         expect.any(String),
+        false,
       );
     });
     it('Unknown Site Data Type was pass in.  Extreme case.', () => {

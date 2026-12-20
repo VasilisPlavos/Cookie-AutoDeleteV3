@@ -523,8 +523,12 @@ export const clearSiteDataForThisDomain = async (
   state: State,
   siteData: SiteDataType | 'All',
   hostname: string,
+  fromPrivateTab = false,
 ): Promise<boolean> => {
-  if (isSetupPending(state) || hostname.trim() === '') return false;
+  // browsingData.remove isn't scoped to the private window's cookie store:
+  // it would clear the site's data in the normal windows instead.
+  if (fromPrivateTab || isSetupPending(state) || hostname.trim() === '')
+    return false;
   const debug = getSetting(state, SettingID.DEBUG_MODE) as boolean;
   cadLog(
     {
