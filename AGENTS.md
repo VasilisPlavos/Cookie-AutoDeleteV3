@@ -153,6 +153,11 @@ regression). Only the last one should block a release.
 Issues and PRDs are tracked in this repo's GitHub Issues, using the `gh` CLI. See
 `docs/agents/issue-tracker.md`.
 
+### Translations
+
+`/check-translations` (`.claude/skills/check-translations/`) reports translations
+left behind by a change to the English text. It is run by hand, from time to time.
+
 ### Domain docs
 
 Single-context layout — one `CONTEXT.md` and `docs/adr/` at the repo root. See
