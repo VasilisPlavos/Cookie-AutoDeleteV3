@@ -5,7 +5,6 @@
  */
 import 'webextension-polyfill';
 
-import { validateSettings } from '../redux/Actions';
 import { reduxWebextActions } from '../redux/Store';
 import { checkIfProtected } from '../services/BrowserActionService';
 import AlarmScheduler from '../services/AlarmScheduler';
@@ -14,16 +13,14 @@ import CookieEvents from '../services/CookieEvents';
 import TabEvents from '../services/TabEvents';
 import {
   cadLog,
-  convertVersionToNumber,
   eventListenerActions,
   extractMainDomain,
   getSetting,
 } from '../services/Libs';
-import { ReduxConstants } from '../typings/ReduxConstants';
 import { flushSave, getStore, ready } from './lifecycle';
 import { reopenSetupOnStartup } from './setupReopen';
 import { runStartupCleanup } from './startupCleanup';
-import { openWhatsNewOnUpdate } from './whatsNew';
+import { handleExtensionUpdate } from './update';
 
 // --- Tabs ---
 
@@ -80,61 +77,7 @@ browser.runtime.onInstalled.addListener(async (details) => {
       await browser.runtime.openOptionsPage();
       break;
     case 'update':
-      store.dispatch<any>(validateSettings());
-      if (convertVersionToNumber(details.previousVersion) < 350) {
-        if (store.getState().settings[SettingID.CLEANUP_LOCALSTORAGE_OLD]) {
-          store.dispatch({
-            type: ReduxConstants.UPDATE_SETTING,
-            payload: {
-              name: SettingID.CLEANUP_LOCALSTORAGE,
-              value: store.getState().settings[SettingID.CLEANUP_LOCALSTORAGE_OLD].value as boolean,
-            },
-          });
-        }
-        Object.values(store.getState().lists).forEach((list) => {
-          list.forEach((exp) => {
-            if (exp.cleanLocalStorage && !exp.cleanSiteData) {
-              store.dispatch({
-                type: ReduxConstants.UPDATE_EXPRESSION,
-                payload: {
-                  ...exp,
-                  cleanSiteData: [SiteDataType.LOCALSTORAGE],
-                },
-              });
-            }
-          });
-        });
-        for (const lt of [ListType.GREY, ListType.WHITE]) {
-          if (
-            getSetting(
-              store.getState(),
-              `${lt.toLowerCase()}CleanLocalstorage` as SettingID,
-            )
-          ) {
-            const containers = new Set<string>(Object.keys(store.getState().lists));
-            containers.add('default');
-            if (getSetting(store.getState(), SettingID.CONTEXTUAL_IDENTITIES)) {
-              const cios = await browser.contextualIdentities.query({});
-              cios.forEach((c) => containers.add(c.cookieStoreId));
-            }
-            containers.forEach((list) => {
-              store.dispatch({
-                type: ReduxConstants.ADD_EXPRESSION,
-                payload: {
-                  expression: `_Default:${lt}`,
-                  cleanSiteData: [SiteDataType.LOCALSTORAGE],
-                  listType: lt,
-                  storeId: list,
-                },
-              });
-            });
-          }
-        }
-      }
-      if (convertVersionToNumber(details.previousVersion) < 300) {
-        store.dispatch({ type: ReduxConstants.RESET_COOKIE_DELETED_COUNTER });
-      }
-      await openWhatsNewOnUpdate(store.getState());
+      await handleExtensionUpdate(store);
       break;
     default:
       break;
