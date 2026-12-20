@@ -956,7 +956,7 @@ export const sleep = (ms: number): Promise<any> => {
 export const throwErrorNotification = (e: Error, duration: number): void => {
   const nid = `CAD-notification-failed-${shortid.generate()}`;
   browser.notifications.create(nid, {
-    iconUrl: browser.runtime.getURL('icons/icon_red_48.png'),
+    iconUrl: browser.runtime.getURL('icons/icon_48_red.png'),
     message: e.message,
     title: browser.i18n.getMessage('errorText'),
     type: 'basic',
