@@ -326,7 +326,7 @@
     "description": "A timestamp will be appended to the filename on export."
   },
   "extensionDescription": {
-    "message": "Prendi il controllo dei tuoi cookie! Elimina automaticamente i cookie inutilizzati dalle schede chiuse e mantieni solo quelli che vuoi.",
+    "message": "Controlla i tuoi cookie! Elimina automaticamente quelli indesiderati dalle schede chiuse e conserva quelli che vuoi. (V3 fork)",
     "description": "Control your cookies! Automatically delete unwanted cookies from your closed tabs while keeping the ones you want."
   },
   "extensionName": {

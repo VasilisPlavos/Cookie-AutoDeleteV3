@@ -15,19 +15,6 @@ const blocks = (p: Record<string, { content: string }> = {}) =>
   Object.entries(p)
     .map(([n, v]) => [n.toLowerCase(), v.content])
     .sort();
-// Over Chrome's 132-character limit before this test existed.
-const LONG_DESCRIPTION = [
-  'bg',
-  'de',
-  'fi',
-  'fr',
-  'it',
-  'nl',
-  'no',
-  'pt_PT',
-  'tr',
-];
-
 // Existing translations that write the product name out instead of $CAD$.
 const OMITS_CAD = ['cs', 'pt_BR', 'vi'];
 const unique = (names: string[]) => String([...new Set(names)].sort());
@@ -63,9 +50,8 @@ describe.each(locales)('%s', (locale) => {
   });
   it('fits the store limits', () => {
     expect(messages.extensionName.message.length).toBeLessThanOrEqual(75);
-    if (!LONG_DESCRIPTION.includes(locale))
-      expect(messages.extensionDescription.message.length).toBeLessThanOrEqual(
-        132,
-      );
+    expect(messages.extensionDescription.message.length).toBeLessThanOrEqual(
+      132,
+    );
   });
 });
