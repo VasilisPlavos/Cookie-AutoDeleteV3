@@ -70,7 +70,7 @@ class App extends Component<PopupAppComponentProps, InitialState> {
       (this.props.state.settings[SettingID.SIZE_POPUP].value as number) || 16
     }px`;
     if (isChromium(this.props.state.cache)) {
-      // Chrome requires min width otherwise the layout is messed up
+      // Chromium browsers require a min width, otherwise the layout is messed up
       document.documentElement.style.minWidth = `${
         430 +
         (((this.props.state.settings[SettingID.SIZE_POPUP].value as number) ||

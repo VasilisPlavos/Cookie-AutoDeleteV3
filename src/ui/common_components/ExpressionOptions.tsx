@@ -344,9 +344,9 @@ class ExpressionOptions extends React.Component<ExpressionOptionsProps> {
                 }Text`,
               )}
             </option>
-            {/* Non-Chrome browsers can't newly opt into First-party-only, but if an
+            {/* Non-Chromium browsers can't newly opt into First-party-only, but if an
                 expression already has firstPartyOnly set (e.g. imported/synced from
-                Chrome), still render the matching option so the controlled <select>
+                a Chromium browser), still render the matching option so the controlled <select>
                 isn't left in an inconsistent state and the user can turn it off. */}
             {(isChromium(state.cache) ||
               cookiePolicyFromExpression(expression) === 'firstPartyOnly') && (

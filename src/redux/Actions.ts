@@ -306,7 +306,7 @@ export const validateSettings: ActionCreator<ThunkAction<
     }
   }
 
-  // Disable unusable setting in Chrome
+  // Disable unusable setting in Chromium browsers
   if (isChromium(cache)) {
     disableSettingIfTrue(settings[SettingID.CONTEXTUAL_IDENTITIES]);
   }
