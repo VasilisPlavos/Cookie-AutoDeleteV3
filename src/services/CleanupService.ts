@@ -20,6 +20,7 @@ import {
   extractMainDomain,
   getHostname,
   getSetting,
+  getTabCookieStoreId,
   isAWebpage,
   isChromium,
   isChromiumName,
@@ -450,12 +451,13 @@ export const clearCookiesForThisDomain = async (
 ): Promise<boolean> => {
   if (isSetupPending(state)) return false;
   const hostname = getHostname(tab.url);
+  const storeId = getTabCookieStoreId(state.cache, tab);
   const getCookies = await browser.cookies.getAll(
     addPartitionKeyForRead(
       state.cache,
       returnOptionalCookieAPIAttributes(state, {
         domain: hostname,
-        storeId: tab.cookieStoreId,
+        storeId,
       }),
     ),
   );
@@ -523,8 +525,12 @@ export const clearSiteDataForThisDomain = async (
   state: State,
   siteData: SiteDataType | 'All',
   hostname: string,
+  fromPrivateTab = false,
 ): Promise<boolean> => {
-  if (isSetupPending(state) || hostname.trim() === '') return false;
+  // browsingData.remove isn't scoped to the private window's cookie store:
+  // it would clear the site's data in the normal windows instead.
+  if (fromPrivateTab || isSetupPending(state) || hostname.trim() === '')
+    return false;
   const debug = getSetting(state, SettingID.DEBUG_MODE) as boolean;
   cadLog(
     {
@@ -1118,18 +1124,17 @@ export const cleanCookiesOperation = async (
       );
     });
 
-    // Chromium's browsingData.remove can't target the Incognito store: its
-    // origins would clear the normal windows' data. Incognito data dies with
-    // the last Incognito window anyway.
-    if (isChromium(state.cache) && id === '1') continue;
+    // browsingData.remove isn't scoped to a cookie store here, so a private
+    // store's hostnames or origins would clear the normal windows' data.
+    // Private data dies with the last private window anyway.
+    if (storesIdsToScrub.includes(id)) continue;
 
     // Handle all other browsingData cleanups.
     const storeResults = await otherBrowsingDataCleanup(
       state,
       isSafeToCleanObjects,
     );
-    // Don't store domains for private browsing data
-    if (storesIdsToScrub.includes(id) || !storeResults) continue;
+    if (!storeResults) continue;
     for (const sd of SITEDATATYPES) {
       if ((storeResults[sd] || []).length > 0) {
         cachedResults.siteDataCleaned = true;

@@ -41,7 +41,12 @@ const cleanSiteDataUI = async (
   tab?: browser.tabs.Tab,
 ): Promise<boolean> => {
   if (!hostname) return false;
-  let result = await clearSiteDataForThisDomain(state, siteData, hostname);
+  let result = await clearSiteDataForThisDomain(
+    state,
+    siteData,
+    hostname,
+    tab?.incognito === true,
+  );
   if (siteData === 'All') {
     if (!tab) return false;
     const cookieSuccess = await clearCookiesForThisDomain(state, tab);

@@ -918,20 +918,7 @@ describe('CleanupService', () => {
         expect(removedOrigins()).not.toContain('https://keep.com');
       });
 
-      it('judges an InPrivate cookie on Edge by the private list', async () => {
-        const privateState: State = {
-          ...edgeState,
-          lists: {
-            private: [
-              {
-                expression: 'example.com',
-                id: 'edge-2',
-                listType: ListType.WHITE,
-                storeId: 'private',
-              },
-            ],
-          },
-        };
+      it('judges an InPrivate cookie on Edge by the normal lists', async () => {
         when(global.browser.extension.isAllowedIncognitoAccess)
           .calledWith()
           .mockResolvedValue(true as never);
@@ -944,12 +931,33 @@ describe('CleanupService', () => {
             { ...keepCookie, storeId: '1' },
             { ...exampleCookie, storeId: '1' },
           ] as never);
-        await cleanCookiesOperation(privateState, cleanupProperties);
+        await cleanCookiesOperation(edgeState, cleanupProperties);
         expect(global.browser.cookies.remove).toHaveBeenCalledWith(
-          expect.objectContaining({ url: 'https://keep.com/', storeId: '1' }),
+          expect.objectContaining({ url: 'https://example.com/', storeId: '1' }),
         );
         expect(global.browser.cookies.remove).not.toHaveBeenCalledWith(
-          expect.objectContaining({ url: expect.stringContaining('example.com') }),
+          expect.objectContaining({ url: expect.stringContaining('keep.com') }),
+        );
+      });
+
+      it('protects an open tab only in its own window', async () => {
+        when(global.browser.extension.isAllowedIncognitoAccess)
+          .calledWith()
+          .mockResolvedValue(true as never);
+        when(global.browser.tabs.query)
+          .calledWith(expect.any(Object))
+          .mockResolvedValue([
+            { incognito: false, url: 'https://example.com/page' },
+          ] as never);
+        when(global.browser.cookies.getAll)
+          .calledWith({ storeId: '1' })
+          .mockResolvedValue([{ ...exampleCookie, storeId: '1' }] as never);
+        await cleanCookiesOperation(edgeState, cleanupProperties);
+        expect(global.browser.cookies.remove).toHaveBeenCalledWith(
+          expect.objectContaining({ url: 'https://example.com/', storeId: '1' }),
+        );
+        expect(global.browser.cookies.remove).not.toHaveBeenCalledWith(
+          expect.objectContaining({ url: 'https://example.com/', storeId: '0' }),
         );
       });
 
@@ -970,7 +978,7 @@ describe('CleanupService', () => {
         expect(global.browser.browsingData.remove).not.toHaveBeenCalled();
       });
 
-      it('still cleans site data for a Firefox private cookie', async () => {
+      it('cleans a Firefox private cookie without touching site data', async () => {
         when(global.browser.extension.isAllowedIncognitoAccess)
           .calledWith()
           .mockResolvedValue(true as never);
@@ -993,10 +1001,13 @@ describe('CleanupService', () => {
           },
           cleanupProperties,
         );
-        expect(global.browser.browsingData.remove).toHaveBeenCalledWith(
-          { hostnames: expect.arrayContaining(['example.com']) },
-          { localStorage: true },
+        expect(global.browser.cookies.remove).toHaveBeenCalledWith(
+          expect.objectContaining({
+            url: 'https://example.com/',
+            storeId: 'firefox-private',
+          }),
         );
+        expect(global.browser.browsingData.remove).not.toHaveBeenCalled();
       });
 
       it('keeps the data of a site open in an Edge tab', async () => {
@@ -1266,6 +1277,24 @@ describe('CleanupService', () => {
         .mockReturnValue('0');
     });
 
+    it('reads the Incognito store for an Incognito tab on Chromium', async () => {
+      const edge = {
+        ...initialState,
+        cache: { browserDetect: browserName.EdgeChromium },
+      };
+      when(global.browser.cookies.getAll)
+        .calledWith(expect.any(Object))
+        .mockResolvedValue([] as never);
+      await clearCookiesForThisDomain(edge, {
+        ...googleTab,
+        cookieStoreId: undefined,
+        incognito: true,
+      });
+      expect(global.browser.cookies.getAll).toHaveBeenCalledWith(
+        expect.objectContaining({ domain: 'google.com', storeId: '1' }),
+      );
+    });
+
     it('should clean all cookies for active tab domain and show notification.', async () => {
       when(global.browser.cookies.getAll)
         .calledWith({ domain: 'google.com', storeId: 'firefox-default' })
@@ -1402,6 +1431,33 @@ describe('CleanupService', () => {
         { fileSystems: true },
       );
     });
+
+    it.each([browserName.Chrome, browserName.Firefox])(
+      'never clears site data from a private tab on %s',
+      async (name) => {
+        const privateState = {
+          ...initialState,
+          cache: { browserDetect: name, browserVersion: '120' },
+        };
+        expect(
+          await clearSiteDataForThisDomain(
+            privateState,
+            'All',
+            'example.com',
+            true,
+          ),
+        ).toBe(false);
+        expect(
+          await clearSiteDataForThisDomain(
+            privateState,
+            SiteDataType.LOCALSTORAGE,
+            'example.com',
+            true,
+          ),
+        ).toBe(false);
+        expect(global.browser.browsingData.remove).not.toHaveBeenCalled();
+      },
+    );
   });
 
   describe('filterSiteData()', () => {

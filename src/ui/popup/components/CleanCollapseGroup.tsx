@@ -40,6 +40,7 @@ type CleanCollapseComponentProps = DispatchProps & OwnProps & StateProps;
 const CleanCollapseGroup: React.FunctionComponent<CleanCollapseComponentProps> =
   (props) => {
     const { hostname, tab, state, onCookieCleanup, open } = props;
+    const siteDataButtons = tab?.incognito !== true;
     return (
       <div
         className={`row justify-content-center collapse cad-band-bordered${
@@ -74,11 +75,13 @@ const CleanCollapseGroup: React.FunctionComponent<CleanCollapseComponentProps> =
             {browser.i18n.getMessage('cleanupActionsBypass')}
           </button>
           <CleanDataButton siteData="All" hostname={hostname} tab={tab} />
-          <CleanDataButton
-            altColor
-            siteData={SiteDataType.CACHE}
-            hostname={hostname}
-          />
+          {siteDataButtons && (
+            <CleanDataButton
+              altColor
+              siteData={SiteDataType.CACHE}
+              hostname={hostname}
+            />
+          )}
           <CleanDataButton
             onClick={async () => {
               return await clearCookiesForThisDomain(state, tab);
@@ -88,33 +91,39 @@ const CleanCollapseGroup: React.FunctionComponent<CleanCollapseComponentProps> =
             ])}
             text={browser.i18n.getMessage('manualCleanSiteDataCookies')}
           />
-          <CleanDataButton
-            altColor
-            siteData={SiteDataType.INDEXEDDB}
-            hostname={hostname}
-          />
-          <CleanDataButton
-            siteData={SiteDataType.LOCALSTORAGE}
-            hostname={hostname}
-          />
-          {isChromium(state.cache) && (
+          {siteDataButtons && (
+            <CleanDataButton
+              altColor
+              siteData={SiteDataType.INDEXEDDB}
+              hostname={hostname}
+            />
+          )}
+          {siteDataButtons && (
+            <CleanDataButton
+              siteData={SiteDataType.LOCALSTORAGE}
+              hostname={hostname}
+            />
+          )}
+          {siteDataButtons && isChromium(state.cache) && (
             <CleanDataButton
               altColor
               siteData={SiteDataType.FILESYSTEMS}
               hostname={hostname}
             />
           )}
-          {isFirefoxNotAndroid(state.cache) && (
+          {siteDataButtons && isFirefoxNotAndroid(state.cache) && (
             <CleanDataButton
               altColor
               siteData={SiteDataType.PLUGINDATA}
               hostname={hostname}
             />
           )}
-          <CleanDataButton
-            siteData={SiteDataType.SERVICEWORKERS}
-            hostname={hostname}
-          />
+          {siteDataButtons && (
+            <CleanDataButton
+              siteData={SiteDataType.SERVICEWORKERS}
+              hostname={hostname}
+            />
+          )}
         </div>
       </div>
     );
