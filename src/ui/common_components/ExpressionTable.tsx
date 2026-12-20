@@ -17,6 +17,7 @@ import { Dispatch } from 'redux';
 import { removeExpressionUI, updateExpressionUI } from '../../redux/Actions';
 import { validateExpressionDomain } from '../../services/Libs';
 import { ReduxAction } from '../../typings/ReduxConstants';
+import { isCommitKey, singleLine } from '../UILibs';
 import ExpressionOptions from './ExpressionOptions';
 import IconButton from './IconButton';
 
@@ -42,7 +43,7 @@ interface DispatchProps {
 type ExpressionTableProps = DispatchProps & OwnProps;
 
 class ExpressionTable extends Component<ExpressionTableProps, EmptyState> {
-  private editInput: HTMLInputElement | undefined | null;
+  private editInput: HTMLTextAreaElement | undefined | null;
   constructor(props: ExpressionTableProps) {
     super(props);
     this.state = new EmptyState();
@@ -65,6 +66,15 @@ class ExpressionTable extends Component<ExpressionTableProps, EmptyState> {
     ) {
       this.editInput.focus();
     }
+    this.fitEditInput();
+  }
+
+  public fitEditInput() {
+    const input = this.editInput;
+    if (!input) return;
+    input.style.height = 'auto';
+    const borders = input.offsetHeight - input.clientHeight;
+    input.style.height = `${input.scrollHeight + borders}px`;
   }
 
   public moveCaretToEnd(e: any) {
@@ -163,31 +173,32 @@ class ExpressionTable extends Component<ExpressionTableProps, EmptyState> {
               </td>
               {editMode && id === expression.id ? (
                 <td className="editableExpression">
-                  <input
+                  <textarea
                     ref={(c) => {
                       this.editInput = c;
                     }}
-                    className="form-control"
+                    className="form-control expressionInput"
+                    rows={1}
                     value={expressionInput}
                     onFocus={this.moveCaretToEnd}
                     onChange={(e) =>
                       this.setState({
-                        expressionInput: e.target.value,
+                        expressionInput: singleLine(e.target.value),
                       })
                     }
-                    onKeyUp={(e) => {
-                      if (e.key.toLowerCase().includes('enter')) {
+                    onKeyDown={(e) => {
+                      if (isCommitKey(e.key, e.nativeEvent.isComposing)) {
+                        e.preventDefault();
                         this.commitEdit();
-                      } else if (e.key.toLowerCase().includes('escape')) {
+                      }
+                    }}
+                    onKeyUp={(e) => {
+                      if (e.key === 'Escape') {
                         this.clearEdit();
                       }
                     }}
-                    type="url"
                     autoFocus={true}
-                    style={{
-                      margin: 0,
-                    }}
-                    formNoValidate={true}
+                    spellCheck={false}
                   />
                   <div className="invalid-feedback">{invalid}</div>
                   <IconButton
@@ -219,21 +230,9 @@ class ExpressionTable extends Component<ExpressionTableProps, EmptyState> {
                 </td>
               ) : (
                 <td>
-                  <textarea
-                    className="form-control form-control-plaintext"
-                    readOnly={true}
-                    rows={1}
-                    style={{
-                      margin: 0,
-                      overflowX: 'scroll',
-                      paddingLeft: '5px',
-                      paddingRight: '5px',
-                      resize: 'none',
-                      whiteSpace: 'nowrap',
-                    }}
-                  >
+                  <div className="form-control-plaintext expressionText">
                     {expression.expression}
-                  </textarea>
+                  </div>
 
                   <IconButton
                     title={browser.i18n.getMessage('editExpressionText')}
