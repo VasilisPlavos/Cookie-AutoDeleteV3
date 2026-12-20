@@ -816,7 +816,7 @@
     "description": "Cookies were deleted!  Used in Notification Title."
   },
   "notificationTitleSiteData": {
-    "message": "Ενεργοποιήθηκε η αφαίρεση δεδομένων ιστοτόπου!",
+    "message": "Έγινε αφαίρεση δεδομένων ιστοτόπου!",
     "description": "Site Data Removal Triggered!  Used in Notification Title."
   },
   "notifyCookieCleanupDelayText": {
@@ -860,7 +860,7 @@
     "description": "How do Expressions work?"
   },
   "reasonCADSiteDataCookie": {
-    "message": "Εκκαθάριση για την ενεργοποίηση του καθαρισμού δεδομένων ιστοτόπου για το $hostname$.",
+    "message": "Εκκαθάριση ώστε να καθαριστούν και τα δεδομένα ιστοτόπου για το $hostname$.",
     "description": "Clean to trigger Site Data cleaning for $hostname$. Found in Activity Log Detailed Entries.",
     "placeholders": {
       "hostname": {
@@ -870,7 +870,7 @@
     }
   },
   "reasonCADSiteDataCookieRestart": {
-    "message": "Εκκαθάριση για την ενεργοποίηση του καθαρισμού δεδομένων ιστοτόπου για το $hostname$ κατά την επανεκκίνηση.",
+    "message": "Εκκαθάριση ώστε να καθαριστούν και τα δεδομένα ιστοτόπου για το $hostname$ κατά την επανεκκίνηση.",
     "description": "Clean to trigger Site Data cleaning for $hostname$ on restart. Found in Activity Log Detailed Entries.",
     "placeholders": {
       "hostname": {

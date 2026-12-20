@@ -1230,7 +1230,7 @@
     "description": "Whitelist"
   },
   "setupRequiredText": {
-    "message": "Eine Auswahl ist erforderlich. Cookie AutoDelete räumt nichts auf, bis du dich entschieden hast.",
+    "message": "Eine Auswahl ist erforderlich. Cookie AutoDelete räumt nichts auf, bis Sie sich entschieden haben.",
     "description": "A choice is required. Cookie AutoDelete will not clean anything until you choose."
   },
   "setupCleanAllTitle": {
@@ -1238,7 +1238,7 @@
     "description": "Clean everything"
   },
   "setupCleanAllDescription": {
-    "message": "Sobald du einen Tab schließt, werden die Cookies aller nicht geöffneten Websites gelöscht. Du wirst aus deinen Konten abgemeldet.",
+    "message": "Sobald Sie einen Tab schließen, werden die Cookies aller nicht geöffneten Websites gelöscht. Sie werden aus Ihren Konten abgemeldet.",
     "description": "As soon as you close a tab, cookies are deleted for every site that is not open. You will be signed out of your accounts."
   },
   "setupChooseTitle": {
@@ -1246,7 +1246,7 @@
     "description": "Choose what to keep first"
   },
   "setupChooseDescription": {
-    "message": "Wähle die Websites aus, bei denen du angemeldet bleiben möchtest. Alles andere wird wie bei \"Alles aufräumen\" bereinigt.",
+    "message": "Wählen Sie die Websites aus, bei denen Sie angemeldet bleiben möchten. Alles andere wird wie bei \"Alles aufräumen\" bereinigt.",
     "description": "Pick the sites you want to stay signed in to. Everything else is cleaned as in \"Clean everything\"."
   },
   "setupBackText": {
@@ -1274,7 +1274,7 @@
     "description": "Cookies of all other sites will be deleted."
   },
   "setupPendingText": {
-    "message": "Die Einrichtung ist nicht abgeschlossen. Es werden keine Cookies gelöscht, bis du dich entschieden hast.",
+    "message": "Die Einrichtung ist nicht abgeschlossen. Es werden keine Cookies gelöscht, bis Sie sich entschieden haben.",
     "description": "Setup is not finished. No cookies are deleted until you choose."
   },
   "setupFinishText": {
@@ -1282,11 +1282,11 @@
     "description": "Finish setup"
   },
   "setupReadError": {
-    "message": "Deine Cookies konnten nicht gelesen werden. Lade diese Seite neu, um es erneut zu versuchen.",
+    "message": "Ihre Cookies konnten nicht gelesen werden. Laden Sie diese Seite neu, um es erneut zu versuchen.",
     "description": "Could not read your cookies. Reload this page to try again."
   },
   "setupSaveError": {
-    "message": "Deine Auswahl konnte nicht gespeichert werden. Lade diese Seite neu und versuche es erneut.",
+    "message": "Ihre Auswahl konnte nicht gespeichert werden. Laden Sie diese Seite neu und versuchen Sie es erneut.",
     "description": "Could not save your choice. Reload this page and try again."
   },
   "setupWildcardNote": {

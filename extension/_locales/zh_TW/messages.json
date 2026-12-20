@@ -570,11 +570,11 @@
     "description": "List Type"
   },
   "localStorageCleanupText": {
-    "message": "開啟 LocalStorage 清理 (Firefox 58+, Chrome 74+)",
+    "message": "開啟本機存放區清理 (Firefox 58+, Chrome 74+)",
     "description": "Enable LocalStorage Cleanup (Firefox 58+, Chrome 74+). Found in CAD Settings."
   },
   "localStorageText": {
-    "message": "LocalStorage",
+    "message": "本機存放區",
     "description": "LocalStorage. Primarily used in notifications."
   },
   "manualActionNotification": {
@@ -676,11 +676,11 @@
     }
   },
   "manualCleanSiteDataLocalStorage": {
-    "message": "清理此網域的 LocalStorage",
+    "message": "清理此網域的本機存放區",
     "description": "Clean LocalStorage for this domain. Found in Popup clean dropdown menu."
   },
   "manualCleanSiteDataLocalStorageDomain": {
-    "message": "清除 $domain$ 的所有 LocalStorage",
+    "message": "清除 $domain$ 的所有本機存放區",
     "description": "Clear all LocalStorage for $domain$. Found in Popup clean dropdown menu as mouseover.",
     "placeholders": {
       "domain": {

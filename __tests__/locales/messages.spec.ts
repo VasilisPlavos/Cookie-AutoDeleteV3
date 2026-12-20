@@ -28,22 +28,35 @@ const LONG_DESCRIPTION = [
   'tr',
 ];
 
+// Existing translations that write the product name out instead of $CAD$.
+const OMITS_CAD = ['cs', 'pt_BR', 'vi'];
+const unique = (names: string[]) => String([...new Set(names)].sort());
+
 describe.each(locales)('%s', (locale) => {
   const messages = read(locale);
   it('has every English key', () =>
     expect(Object.keys(en).filter((key) => !messages[key])).toEqual([]));
+  it('has no empty message', () =>
+    expect(
+      Object.keys(messages).filter((key) => !messages[key].message.trim()),
+    ).toEqual([]));
   it('keeps the placeholders', () => {
     const broken = Object.keys(en).filter((key) => {
       if (!messages[key]) return false;
       const { message, placeholders } = messages[key];
       const defined = blocks(placeholders).map(([n]) => n);
+      const used = named(message);
+      const expected = named(en[key].message);
+      const usesThem =
+        key === 'settingsText' && OMITS_CAD.includes(locale)
+          ? used.every((n) => expected.includes(n))
+          : unique(used) === unique(expected);
       return !(
         String(positional(message)) === String(positional(en[key].message)) &&
         JSON.stringify(blocks(placeholders)) ===
           JSON.stringify(blocks(en[key].placeholders)) &&
-        named(message).every(
-          (n) => named(en[key].message).includes(n) && defined.includes(n),
-        )
+        used.every((n) => defined.includes(n)) &&
+        usesThem
       );
     });
     expect(broken).toEqual([]);

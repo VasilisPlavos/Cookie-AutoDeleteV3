@@ -1230,7 +1230,7 @@
     "description": "Whitelist"
   },
   "setupRequiredText": {
-    "message": "Je moet een keuze maken. Cookie AutoDelete wist niets totdat je kiest.",
+    "message": "U moet een keuze maken. Cookie AutoDelete wist niets totdat u kiest.",
     "description": "A choice is required. Cookie AutoDelete will not clean anything until you choose."
   },
   "setupCleanAllTitle": {
@@ -1238,15 +1238,15 @@
     "description": "Clean everything"
   },
   "setupCleanAllDescription": {
-    "message": "Zodra je een tabblad sluit, worden de cookies verwijderd van elke site die niet openstaat. Je wordt uitgelogd bij je accounts.",
+    "message": "Zodra u een tabblad sluit, worden de cookies verwijderd van elke site die niet openstaat. U wordt uitgelogd bij uw accounts.",
     "description": "As soon as you close a tab, cookies are deleted for every site that is not open. You will be signed out of your accounts."
   },
   "setupChooseTitle": {
-    "message": "Kies eerst wat je behoudt",
+    "message": "Kies eerst wat u behoudt",
     "description": "Choose what to keep first"
   },
   "setupChooseDescription": {
-    "message": "Kies de sites waarop je ingelogd wilt blijven. Al het andere wordt opgeschoond zoals bij \"Alles opschonen\".",
+    "message": "Kies de sites waarop u ingelogd wilt blijven. Al het andere wordt opgeschoond zoals bij \"Alles opschonen\".",
     "description": "Pick the sites you want to stay signed in to. Everything else is cleaned as in \"Clean everything\"."
   },
   "setupBackText": {
@@ -1274,19 +1274,19 @@
     "description": "Cookies of all other sites will be deleted."
   },
   "setupPendingText": {
-    "message": "De installatie is niet voltooid. Er worden geen cookies verwijderd totdat je kiest.",
+    "message": "De configuratie is niet voltooid. Er worden geen cookies verwijderd totdat u kiest.",
     "description": "Setup is not finished. No cookies are deleted until you choose."
   },
   "setupFinishText": {
-    "message": "Installatie voltooien",
+    "message": "Configuratie voltooien",
     "description": "Finish setup"
   },
   "setupReadError": {
-    "message": "Je cookies konden niet worden gelezen. Laad deze pagina opnieuw en probeer het nog eens.",
+    "message": "Uw cookies konden niet worden gelezen. Laad deze pagina opnieuw en probeer het nog eens.",
     "description": "Could not read your cookies. Reload this page to try again."
   },
   "setupSaveError": {
-    "message": "Je keuze kon niet worden opgeslagen. Laad deze pagina opnieuw en probeer het nog eens.",
+    "message": "Uw keuze kon niet worden opgeslagen. Laad deze pagina opnieuw en probeer het nog eens.",
     "description": "Could not save your choice. Reload this page and try again."
   },
   "setupWildcardNote": {
