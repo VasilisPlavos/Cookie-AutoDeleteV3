@@ -21,7 +21,8 @@ import {
   getHostname,
   getSetting,
   isAWebpage,
-  isChrome,
+  isChromium,
+  isChromiumName,
   isFirefoxNotAndroid,
   isSetupPending,
   prepareCleanupDomains,
@@ -535,7 +536,7 @@ export const clearSiteDataForThisDomain = async (
   if (siteData === 'All') {
     const siteDataAll: string[] = [];
     for (const sd of SITEDATATYPES) {
-      if (sd === SiteDataType.FILESYSTEMS && !isChrome(state.cache)) continue;
+      if (sd === SiteDataType.FILESYSTEMS && !isChromium(state.cache)) continue;
       await removeSiteData(
         state,
         sd,
@@ -579,16 +580,7 @@ export const removeSiteData = async (
   debug: boolean,
   manual = false,
 ): Promise<boolean> => {
-  const listName = ((b: browserName) => {
-    switch (b) {
-      case browserName.Chrome:
-      case browserName.Opera:
-        return 'origins';
-      case browserName.Firefox:
-      default:
-        return 'hostnames';
-    }
-  })(bName);
+  const listName = isChromiumName(bName) ? 'origins' : 'hostnames';
   const sd = siteDataToBrowser(siteData);
   cadLog(
     {
@@ -686,13 +678,13 @@ export const otherBrowsingDataCleanup = async (
   state: State,
   isSafeToCleanObjects: CleanReasonObject[],
 ): Promise<ActivityLog['browsingDataCleanup']> => {
-  const chrome = isChrome(state.cache);
+  const chromium = isChromium(state.cache);
   const debug = getSetting(state, SettingID.DEBUG_MODE) as boolean;
   const browsingDataResult: ActivityLog['browsingDataCleanup'] = {};
   const ffVersion = Number.parseInt(state.cache.browserVersion);
   if (
     getSetting(state, SettingID.CLEANUP_CACHE) &&
-    ((isFirefoxNotAndroid(state.cache) && ffVersion >= 78) || chrome)
+    ((isFirefoxNotAndroid(state.cache) && ffVersion >= 78) || chromium)
   ) {
     browsingDataResult[SiteDataType.CACHE] = await cleanSiteData(
       state,
@@ -704,7 +696,7 @@ export const otherBrowsingDataCleanup = async (
   }
   if (
     getSetting(state, SettingID.CLEANUP_INDEXEDDB) &&
-    ((isFirefoxNotAndroid(state.cache) && ffVersion >= 77) || chrome)
+    ((isFirefoxNotAndroid(state.cache) && ffVersion >= 77) || chromium)
   ) {
     browsingDataResult[SiteDataType.INDEXEDDB] = await cleanSiteData(
       state,
@@ -716,7 +708,7 @@ export const otherBrowsingDataCleanup = async (
   }
   if (
     getSetting(state, SettingID.CLEANUP_LOCALSTORAGE) &&
-    ((isFirefoxNotAndroid(state.cache) && ffVersion >= 58) || chrome)
+    ((isFirefoxNotAndroid(state.cache) && ffVersion >= 58) || chromium)
   ) {
     browsingDataResult[SiteDataType.LOCALSTORAGE] = await cleanSiteData(
       state,
@@ -728,7 +720,7 @@ export const otherBrowsingDataCleanup = async (
   }
   if (
     getSetting(state, SettingID.CLEANUP_PLUGINDATA) &&
-    ((isFirefoxNotAndroid(state.cache) && ffVersion >= 78) || chrome)
+    ((isFirefoxNotAndroid(state.cache) && ffVersion >= 78) || chromium)
   ) {
     browsingDataResult[SiteDataType.PLUGINDATA] = await cleanSiteData(
       state,
@@ -740,7 +732,7 @@ export const otherBrowsingDataCleanup = async (
   }
   if (
     getSetting(state, SettingID.CLEANUP_SERVICEWORKERS) &&
-    ((isFirefoxNotAndroid(state.cache) && ffVersion >= 77) || chrome)
+    ((isFirefoxNotAndroid(state.cache) && ffVersion >= 77) || chromium)
   ) {
     browsingDataResult[SiteDataType.SERVICEWORKERS] = await cleanSiteData(
       state,
@@ -750,7 +742,7 @@ export const otherBrowsingDataCleanup = async (
       debug,
     );
   }
-  if (getSetting(state, SettingID.CLEANUP_FILESYSTEMS) && chrome) {
+  if (getSetting(state, SettingID.CLEANUP_FILESYSTEMS) && chromium) {
     browsingDataResult[SiteDataType.FILESYSTEMS] = await cleanSiteData(
       state,
       SiteDataType.FILESYSTEMS,
@@ -967,24 +959,20 @@ export const cleanCookiesOperation = async (
   const cookieStoreIds = new Set<string>();
 
   // Manually add default containers.
-  switch (state.cache.browserDetect || (browserDetect() as browserName)) {
-    case browserName.Firefox:
-      cookieStoreIds.add('default');
-      cookieStoreIds.add('firefox-default');
-      if (await browser.extension.isAllowedIncognitoAccess()) {
-        cookieStoreIds.add('firefox-private');
-        cookieStoreIds.add('private');
-      }
-      break;
-    case browserName.Chrome:
-    case browserName.Opera:
-      cookieStoreIds.add('0');
-      if (await browser.extension.isAllowedIncognitoAccess()) {
-        cookieStoreIds.add('1');
-      }
-      break;
-    default:
-      break;
+  const detected =
+    state.cache.browserDetect || (browserDetect() as browserName);
+  if (detected === browserName.Firefox) {
+    cookieStoreIds.add('default');
+    cookieStoreIds.add('firefox-default');
+    if (await browser.extension.isAllowedIncognitoAccess()) {
+      cookieStoreIds.add('firefox-private');
+      cookieStoreIds.add('private');
+    }
+  } else if (isChromiumName(detected)) {
+    cookieStoreIds.add('0');
+    if (await browser.extension.isAllowedIncognitoAccess()) {
+      cookieStoreIds.add('1');
+    }
   }
 
   // Store cookieStoreIds from the contextualIdentities API
@@ -1129,6 +1117,11 @@ export const cleanCookiesOperation = async (
           : obj.cookie.hostname,
       );
     });
+
+    // Chromium's browsingData.remove can't target the Incognito store: its
+    // origins would clear the normal windows' data. Incognito data dies with
+    // the last Incognito window anyway.
+    if (isChromium(state.cache) && id === '1') continue;
 
     // Handle all other browsingData cleanups.
     const storeResults = await otherBrowsingDataCleanup(

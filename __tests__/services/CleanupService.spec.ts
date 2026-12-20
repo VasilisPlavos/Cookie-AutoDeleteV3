@@ -833,6 +833,185 @@ describe('CleanupService', () => {
         });
       });
     });
+
+    describe('via Edge', () => {
+      const edgeState: State = {
+        ...sampleState,
+        cache: { browserDetect: browserName.EdgeChromium },
+        lists: {
+          default: [
+            {
+              expression: 'keep.com',
+              id: 'edge-1',
+              listType: ListType.WHITE,
+              storeId: 'default',
+            },
+          ],
+        },
+        settings: {
+          ...sampleState.settings,
+          [SettingID.CLEANUP_LOCALSTORAGE]: {
+            name: SettingID.CLEANUP_LOCALSTORAGE,
+            value: true,
+          },
+        },
+      };
+      const keepCookie = {
+        ...mockCookie,
+        domain: 'keep.com',
+        hostname: 'keep.com',
+        mainDomain: 'keep.com',
+        storeId: '0',
+      };
+      const exampleCookie = {
+        ...mockCookie,
+        domain: 'example.com',
+        hostname: 'example.com',
+        mainDomain: 'example.com',
+        storeId: '0',
+      };
+
+      beforeEach(() => {
+        when(global.browser.tabs.query)
+          .calledWith(expect.any(Object))
+          .mockResolvedValue([] as never);
+        when(global.browser.extension.isAllowedIncognitoAccess)
+          .calledWith()
+          .mockResolvedValue(false as never);
+        when(global.browser.cookies.getAllCookieStores)
+          .calledWith()
+          .mockResolvedValue([{ id: '0' }] as never);
+        when(global.browser.cookies.getAll)
+          .calledWith({ storeId: '0' })
+          .mockResolvedValue([keepCookie, exampleCookie] as never);
+        when(global.browser.cookies.remove)
+          .calledWith(expect.any(Object))
+          .mockResolvedValue({} as never);
+        when(global.browser.browsingData.remove)
+          .calledWith(expect.any(Object), expect.any(Object))
+          .mockResolvedValue(undefined as never);
+      });
+
+      it('keeps a whitelisted cookie on Edge', async () => {
+        await cleanCookiesOperation(edgeState, cleanupProperties);
+        expect(global.browser.cookies.remove).toHaveBeenCalledWith(
+          expect.objectContaining({ name: exampleCookie.name, storeId: '0' }),
+        );
+        expect(global.browser.cookies.remove).not.toHaveBeenCalledWith(
+          expect.objectContaining({ url: expect.stringContaining('keep.com') }),
+        );
+      });
+
+      const removedOrigins = (): string[] =>
+        (global.browser.browsingData.remove as jest.Mock).mock.calls.reduce(
+          (acc: string[], c: unknown[]) =>
+            acc.concat((c[0] as { origins?: string[] }).origins || []),
+          [] as string[],
+        );
+
+      it('cleans site data on Edge using origins', async () => {
+        await cleanCookiesOperation(edgeState, cleanupProperties);
+        expect(global.browser.browsingData.remove).toHaveBeenCalledWith(
+          { origins: expect.arrayContaining(['https://example.com']) },
+          { localStorage: true },
+        );
+        expect(removedOrigins()).not.toContain('https://keep.com');
+      });
+
+      it('judges an InPrivate cookie on Edge by the private list', async () => {
+        const privateState: State = {
+          ...edgeState,
+          lists: {
+            private: [
+              {
+                expression: 'example.com',
+                id: 'edge-2',
+                listType: ListType.WHITE,
+                storeId: 'private',
+              },
+            ],
+          },
+        };
+        when(global.browser.extension.isAllowedIncognitoAccess)
+          .calledWith()
+          .mockResolvedValue(true as never);
+        when(global.browser.cookies.getAll)
+          .calledWith({ storeId: '0' })
+          .mockResolvedValue([] as never);
+        when(global.browser.cookies.getAll)
+          .calledWith({ storeId: '1' })
+          .mockResolvedValue([
+            { ...keepCookie, storeId: '1' },
+            { ...exampleCookie, storeId: '1' },
+          ] as never);
+        await cleanCookiesOperation(privateState, cleanupProperties);
+        expect(global.browser.cookies.remove).toHaveBeenCalledWith(
+          expect.objectContaining({ url: 'https://keep.com/', storeId: '1' }),
+        );
+        expect(global.browser.cookies.remove).not.toHaveBeenCalledWith(
+          expect.objectContaining({ url: expect.stringContaining('example.com') }),
+        );
+      });
+
+      it('cleans an InPrivate cookie on Edge without touching site data', async () => {
+        when(global.browser.extension.isAllowedIncognitoAccess)
+          .calledWith()
+          .mockResolvedValue(true as never);
+        when(global.browser.cookies.getAll)
+          .calledWith({ storeId: '0' })
+          .mockResolvedValue([] as never);
+        when(global.browser.cookies.getAll)
+          .calledWith({ storeId: '1' })
+          .mockResolvedValue([{ ...exampleCookie, storeId: '1' }] as never);
+        await cleanCookiesOperation(edgeState, cleanupProperties);
+        expect(global.browser.cookies.remove).toHaveBeenCalledWith(
+          expect.objectContaining({ url: 'https://example.com/', storeId: '1' }),
+        );
+        expect(global.browser.browsingData.remove).not.toHaveBeenCalled();
+      });
+
+      it('still cleans site data for a Firefox private cookie', async () => {
+        when(global.browser.extension.isAllowedIncognitoAccess)
+          .calledWith()
+          .mockResolvedValue(true as never);
+        when(global.browser.cookies.getAll)
+          .calledWith({ storeId: '0' })
+          .mockResolvedValue([] as never);
+        when(global.browser.cookies.getAll)
+          .calledWith({ storeId: 'firefox-private' })
+          .mockResolvedValue([
+            { ...exampleCookie, storeId: 'firefox-private' },
+          ] as never);
+        await cleanCookiesOperation(
+          {
+            ...edgeState,
+            cache: {
+              browserDetect: browserName.Firefox,
+              browserVersion: '77',
+              platformOs: 'desktop',
+            },
+          },
+          cleanupProperties,
+        );
+        expect(global.browser.browsingData.remove).toHaveBeenCalledWith(
+          { hostnames: expect.arrayContaining(['example.com']) },
+          { localStorage: true },
+        );
+      });
+
+      it('keeps the data of a site open in an Edge tab', async () => {
+        when(global.browser.tabs.query)
+          .calledWith(expect.any(Object))
+          .mockResolvedValue([
+            { incognito: false, url: 'https://example.com/page' },
+          ] as never);
+        await cleanCookiesOperation(edgeState, cleanupProperties);
+        expect(global.browser.cookies.remove).not.toHaveBeenCalledWith(
+          expect.objectContaining({ url: expect.stringContaining('example.com') }),
+        );
+        expect(removedOrigins()).not.toContain('https://example.com');
+      });
+    });
   });
 
   describe('cleanCookiesOperation() with domainsToClean registry', () => {

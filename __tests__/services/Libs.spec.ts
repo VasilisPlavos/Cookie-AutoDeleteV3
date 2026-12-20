@@ -33,7 +33,8 @@ import {
   globExpressionToRegExp,
   isAnIP,
   isAWebpage,
-  isChrome,
+  isChromium,
+  isChromiumName,
   isFirefox,
   isFirefoxAndroid,
   isFirefoxNotAndroid,
@@ -1151,15 +1152,32 @@ describe('Library Functions', () => {
     });
   });
 
-  describe('isChrome()', () => {
-    it('should return false if browserDetect is undefined', () => {
-      expect(isChrome({})).toBe(false);
+  describe('isChromium()', () => {
+    describe.each([
+      browserName.Chrome,
+      browserName.EdgeChromium,
+      browserName.Opera,
+    ])('on %s', (name) => {
+      const state = { ...initialState, cache: { browserDetect: name } };
+      it('is Chromium', () => {
+        expect(isChromium(state.cache)).toBe(true);
+        expect(isChromiumName(name)).toBe(true);
+      });
+      it('maps the built-in cookie stores', () => {
+        expect(getStoreId(state, '0')).toEqual('default');
+        expect(getStoreId(state, '1')).toEqual('private');
+      });
+      it('builds origins for site data', () => {
+        expect(prepareCleanupDomains('example.com', name)).toContain(
+          'https://example.com',
+        );
+      });
     });
-    it('should return false if browserDetect is not Chrome', () => {
-      expect(isChrome({ browserDetect: browserName.Unknown })).toBe(false);
-    });
-    it('should return true if browserDetect is Chrome', () => {
-      expect(isChrome({ browserDetect: browserName.Chrome })).toBe(true);
+    it('is not Chromium on Firefox, Unknown or an empty cache', () => {
+      expect(isChromium({ browserDetect: browserName.Firefox })).toBe(false);
+      expect(isChromium({ browserDetect: browserName.Unknown })).toBe(false);
+      expect(isChromium({})).toBe(false);
+      expect(isChromiumName(browserName.Firefox)).toBe(false);
     });
   });
 
