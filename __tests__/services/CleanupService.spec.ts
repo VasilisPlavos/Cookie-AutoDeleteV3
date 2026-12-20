@@ -978,7 +978,7 @@ describe('CleanupService', () => {
         expect(global.browser.browsingData.remove).not.toHaveBeenCalled();
       });
 
-      it('still cleans site data for a Firefox private cookie', async () => {
+      it('cleans a Firefox private cookie without touching site data', async () => {
         when(global.browser.extension.isAllowedIncognitoAccess)
           .calledWith()
           .mockResolvedValue(true as never);
@@ -1001,10 +1001,13 @@ describe('CleanupService', () => {
           },
           cleanupProperties,
         );
-        expect(global.browser.browsingData.remove).toHaveBeenCalledWith(
-          { hostnames: expect.arrayContaining(['example.com']) },
-          { localStorage: true },
+        expect(global.browser.cookies.remove).toHaveBeenCalledWith(
+          expect.objectContaining({
+            url: 'https://example.com/',
+            storeId: 'firefox-private',
+          }),
         );
+        expect(global.browser.browsingData.remove).not.toHaveBeenCalled();
       });
 
       it('keeps the data of a site open in an Edge tab', async () => {

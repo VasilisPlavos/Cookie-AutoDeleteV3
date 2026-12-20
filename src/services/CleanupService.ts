@@ -1118,18 +1118,17 @@ export const cleanCookiesOperation = async (
       );
     });
 
-    // Chromium's browsingData.remove can't target the Incognito store: its
-    // origins would clear the normal windows' data. Incognito data dies with
-    // the last Incognito window anyway.
-    if (isChromium(state.cache) && id === '1') continue;
+    // browsingData.remove isn't scoped to a cookie store here, so a private
+    // store's hostnames or origins would clear the normal windows' data.
+    // Private data dies with the last private window anyway.
+    if (storesIdsToScrub.includes(id)) continue;
 
     // Handle all other browsingData cleanups.
     const storeResults = await otherBrowsingDataCleanup(
       state,
       isSafeToCleanObjects,
     );
-    // Don't store domains for private browsing data
-    if (storesIdsToScrub.includes(id) || !storeResults) continue;
+    if (!storeResults) continue;
     for (const sd of SITEDATATYPES) {
       if ((storeResults[sd] || []).length > 0) {
         cachedResults.siteDataCleaned = true;
