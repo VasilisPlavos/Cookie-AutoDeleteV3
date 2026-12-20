@@ -1,6 +1,19 @@
 {
   "releases": [
     {
+      "version": "1.6.0",
+      "notes": [
+        "Incognito and InPrivate windows now follow the same White and Grey lists as normal windows.",
+        "Cleaning in a private window no longer clears the site data of your normal windows.",
+        "The deleted cookies counter is no longer reset when the extension updates.",
+        "New toolbar and extension icons.",
+        "Long expressions now wrap instead of being cut off, and the edit field grows as you type.",
+        "Editing an expression now removes spaces at its start and end, which could stop it from matching.",
+        "Filled in missing translations in all 30 languages and shortened the extension description.",
+        "Fixed the Traditional Chinese label of the IndexedDB cleanup option, which read like the cache option."
+      ]
+    },
+    {
       "version": "1.5.1",
       "notes": [
         "Fixed Edge ignoring your White and Grey lists, which signed you out of sites you wanted to keep.",
