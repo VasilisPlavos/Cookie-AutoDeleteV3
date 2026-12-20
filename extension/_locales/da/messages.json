@@ -75,6 +75,14 @@
     "message": "Mellemlager",
     "description": "Cache. Primarily used in notifications."
   },
+  "fileSystemsText": {
+    "message": "Filsystem",
+    "description": "File System. Primarily used in notifications and the activity log."
+  },
+  "fileSystemsCleanupText": {
+    "message": "Aktiver sletning af filsystem (Chrome 74+)",
+    "description": "Enable File System Cleanup (Chrome 74+). Found in CAD Settings."
+  },
   "chromeDebugMode": {
     "message": "Ujistěte se, že je \"Vývojářský režim\" povolen, poté klikněte na 'stránku pozadí' pod kontrolou zobrazení.",
     "description": "Ensure 'Developer Mode' is enabled, then click on 'background page' under Inspect View. This is shown if debug mode is enabled."
@@ -175,6 +183,10 @@
     "message": "Bidrag",
     "description": "Contribute"
   },
+  "contributorsPageText": {
+    "message": "Bidragyderside",
+    "description": "Link text on the About page pointing to the GitHub contributors graph for the project."
+  },
   "contributorsText": {
     "message": "Bidragydere",
     "description": "Contributors"
@@ -253,6 +265,10 @@
     "message": "Skift for at deaktivere automatisk sletning (manuel tilstand)",
     "description": "Toggle to disable automatic cleanup (manual mode)"
   },
+  "disableNewVersionPopup": {
+    "message": "Deaktiver pop op, når en ny version udgives",
+    "description": "Disable Popup when New Version is Released"
+  },
   "documentationText": {
     "message": "Dokumentation",
     "description": "Documentation"
@@ -260,6 +276,10 @@
   "domainExpressionsText": {
     "message": "Domæneudtryk",
     "description": "Domain Expression"
+  },
+  "domainPlaceholderText": {
+    "message": "example.com, subdomain.example.com, *.example.com, /(^|.)example\\.com/",
+    "description": "Domain Expression Example. For this one we'll keep the string as is.  Kept for historical purposes."
   },
   "dropdownAdditionalCleaningOptions": {
     "message": "Skift dropdown for yderligere sletningshandlinger",
@@ -324,6 +344,10 @@
   "filterText": {
     "message": "Filter",
     "description": "Filter"
+  },
+  "firefoxBuildText": {
+    "message": "Mozilla Firefox-build",
+    "description": "Link text on the About page pointing to the Firefox build on GitHub Releases."
   },
   "greyListWordText": {
     "message": "Gråliste",
@@ -465,6 +489,26 @@
     "message": "Behold alle cookies indtil genstart",
     "description": "Keep All Cookies until restart. Found in Expression Options. For Greylist entries."
   },
+  "cookiesToKeepText": {
+    "message": "Cookies der skal beholdes",
+    "description": "Label for the cookie-keeping policy dropdown. Found in Expression Options."
+  },
+  "keepFirstPartyOnlyText": {
+    "message": "Kun førstepartscookies",
+    "description": "Keep only first-party cookies; delete cross-site partitioned (CHIPS) cookies. For Whitelist entries. Found in Expression Options."
+  },
+  "keepFirstPartyOnlyGreyText": {
+    "message": "Kun førstepartscookies indtil genstart",
+    "description": "Greylist variant of keepFirstPartyOnlyText. Found in Expression Options."
+  },
+  "keepSelectedCookiesText": {
+    "message": "Behold valgte cookies…",
+    "description": "Keep only the individually selected cookie names. For Whitelist entries. Found in Expression Options."
+  },
+  "keepSelectedCookiesGreyText": {
+    "message": "Behold valgte cookies indtil genstart…",
+    "description": "Greylist variant of keepSelectedCookiesText. Found in Expression Options."
+  },
   "keepCacheText": {
     "message": "Behold mellemlager",
     "description": "Keep Cache. Found in Expression Options. For Whitelist entries."
@@ -500,6 +544,14 @@
   "keepPluginDataGreyText": {
     "message": "Behold plugin-data indtil genstart",
     "description": "Keep Plugin Data until restart. Found in Expression Options. For Greylist entries."
+  },
+  "keepFileSystemsText": {
+    "message": "Behold filsystem",
+    "description": "Keep File System. Found in Expression Options. For Whitelist entries."
+  },
+  "keepFileSystemsGreyText": {
+    "message": "Behold filsystem indtil genstart",
+    "description": "Keep File System until restart. Found in Expression Options. For Greylist entries."
   },
   "keepServiceWorkersText": {
     "message": "Behold tjenestearbejdere",
@@ -648,6 +700,20 @@
       "domain": {
         "content": "$1",
         "example": "example.com"
+      }
+    }
+  },
+  "manualCleanSiteDataFileSystems": {
+    "message": "Slet filsystem for dette domæne",
+    "description": "Clean File System for this domain. Found in Popup clean dropdown menu."
+  },
+  "manualCleanSiteDataFileSystemsDomain": {
+    "message": "Slet hele filsystemet for $domain$",
+    "description": "Clear all File System for $domain$. Found in Popup clean dropdown menu as mouseover.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "google.com"
       }
     }
   },
@@ -807,6 +873,16 @@
       }
     }
   },
+  "reasonCADSiteDataCookieRestart": {
+    "message": "Slet for at udløse sletning af netstedsdata for $hostname$ ved genstart.",
+    "description": "Clean to trigger Site Data cleaning for $hostname$ on restart. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "hostname": {
+        "content": "$1",
+        "placeholder": "example.com"
+      }
+    }
+  },
   "reasonCleanCookieExpired": {
     "message": "Delvis slet pga. udløbne cookies fra $hostname$.",
     "description": "Partial clean because of expired cookies from $hostname$. Found in Activity Log Detailed Entries.",
@@ -858,6 +934,34 @@
       "hostname": {
         "content": "$1",
         "example": "sub.google.com"
+      }
+    }
+  },
+  "reasonCleanPartitionedThirdParty": {
+    "message": "Slet pga. $cookieDomain$ er en partitioneret (CHIPS) tredjepartscookie gemt under $partition$, men ikke selv er på hvidlisten",
+    "description": "Clean because $cookieDomain$ is a third-party partitioned (CHIPS) cookie stored under $partition$ but is not itself whitelisted. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "cookieDomain": {
+        "content": "$1",
+        "example": ".doubleclick.net"
+      },
+      "partition": {
+        "content": "$2",
+        "example": "youtube.com"
+      }
+    }
+  },
+  "reasonCleanFirstPartyOnly": {
+    "message": "Slet pga. $partition$ kun beholder førstepartscookies ($cookieDomain$ er en partitioneret cookie på tværs af websteder)",
+    "description": "Clean because the partition site is set to keep first-party cookies only. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "cookieDomain": {
+        "content": "$1",
+        "example": "youtube.com"
+      },
+      "partition": {
+        "content": "$2",
+        "example": "x.com"
       }
     }
   },
@@ -1124,5 +1228,69 @@
   "whiteListWordText": {
     "message": "Hvidliste",
     "description": "Whitelist"
+  },
+  "setupRequiredText": {
+    "message": "Du skal træffe et valg. Cookie AutoDelete sletter intet, før du har valgt.",
+    "description": "A choice is required. Cookie AutoDelete will not clean anything until you choose."
+  },
+  "setupCleanAllTitle": {
+    "message": "Slet alt",
+    "description": "Clean everything"
+  },
+  "setupCleanAllDescription": {
+    "message": "Så snart du lukker et faneblad, slettes cookies for alle websteder, der ikke er åbne. Du bliver logget ud af dine konti.",
+    "description": "As soon as you close a tab, cookies are deleted for every site that is not open. You will be signed out of your accounts."
+  },
+  "setupChooseTitle": {
+    "message": "Vælg først, hvad der skal beholdes",
+    "description": "Choose what to keep first"
+  },
+  "setupChooseDescription": {
+    "message": "Vælg de websteder, du vil forblive logget ind på. Alt andet slettes som i \"Slet alt\".",
+    "description": "Pick the sites you want to stay signed in to. Everything else is cleaned as in \"Clean everything\"."
+  },
+  "setupBackText": {
+    "message": "Tilbage",
+    "description": "Back"
+  },
+  "setupOpenNowText": {
+    "message": "Åbne nu",
+    "description": "Open now"
+  },
+  "setupKnownText": {
+    "message": "Kendte tjenester fundet",
+    "description": "Known services found"
+  },
+  "setupSearchText": {
+    "message": "Søg efter andre websteder",
+    "description": "Search other sites"
+  },
+  "setupKeepButton": {
+    "message": "Behold de valgte websteder og begynd at slette",
+    "description": "Keep the selected sites and start cleaning"
+  },
+  "setupDeleteNote": {
+    "message": "Cookies for alle andre websteder slettes.",
+    "description": "Cookies of all other sites will be deleted."
+  },
+  "setupPendingText": {
+    "message": "Opsætningen er ikke færdig. Ingen cookies slettes, før du har valgt.",
+    "description": "Setup is not finished. No cookies are deleted until you choose."
+  },
+  "setupFinishText": {
+    "message": "Færdiggør opsætningen",
+    "description": "Finish setup"
+  },
+  "setupReadError": {
+    "message": "Dine cookies kunne ikke læses. Genindlæs siden for at prøve igen.",
+    "description": "Could not read your cookies. Reload this page to try again."
+  },
+  "setupSaveError": {
+    "message": "Dit valg kunne ikke gemmes. Genindlæs siden, og prøv igen.",
+    "description": "Could not save your choice. Reload this page and try again."
+  },
+  "setupWildcardNote": {
+    "message": "example.com beholder den adresse og www.example.com. *.example.com beholder også alle andre underdomæner, såsom mail.example.com.",
+    "description": "Difference between a domain and its wildcard"
   }
 }

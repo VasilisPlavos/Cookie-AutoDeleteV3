@@ -75,6 +75,14 @@
     "message": "缓存",
     "description": "Cache. Primarily used in notifications."
   },
+  "fileSystemsText": {
+    "message": "文件系统",
+    "description": "File System. Primarily used in notifications and the activity log."
+  },
+  "fileSystemsCleanupText": {
+    "message": "启用文件系统清理 (Chrome 74+)",
+    "description": "Enable File System Cleanup (Chrome 74+). Found in CAD Settings."
+  },
   "chromeDebugMode": {
     "message": "确保“开发模式”已启用，然后点击查看下的“背景页面”。",
     "description": "Ensure 'Developer Mode' is enabled, then click on 'background page' under Inspect View. This is shown if debug mode is enabled."
@@ -175,6 +183,10 @@
     "message": "贡献",
     "description": "Contribute"
   },
+  "contributorsPageText": {
+    "message": "贡献者页面",
+    "description": "Link text on the About page pointing to the GitHub contributors graph for the project."
+  },
   "contributorsText": {
     "message": "贡献者",
     "description": "Contributors"
@@ -253,6 +265,10 @@
     "message": "切换来禁用自动清理（手动模式）",
     "description": "Toggle to disable automatic cleanup (manual mode)"
   },
+  "disableNewVersionPopup": {
+    "message": "发布新版本时不显示弹窗",
+    "description": "Disable Popup when New Version is Released"
+  },
   "documentationText": {
     "message": "文档",
     "description": "Documentation"
@@ -260,6 +276,10 @@
   "domainExpressionsText": {
     "message": "域名表达式",
     "description": "Domain Expression"
+  },
+  "domainPlaceholderText": {
+    "message": "example.com, subdomain.example.com, *.example.com, /(^|.)example\\.com/",
+    "description": "Domain Expression Example. For this one we'll keep the string as is.  Kept for historical purposes."
   },
   "dropdownAdditionalCleaningOptions": {
     "message": "切换额外的清理操作下拉列表",
@@ -324,6 +344,10 @@
   "filterText": {
     "message": "过滤",
     "description": "Filter"
+  },
+  "firefoxBuildText": {
+    "message": "Mozilla Firefox 版本",
+    "description": "Link text on the About page pointing to the Firefox build on GitHub Releases."
   },
   "greyListWordText": {
     "message": "灰名单",
@@ -465,6 +489,26 @@
     "message": "保留所有 Cookie 直到重启",
     "description": "Keep All Cookies until restart. Found in Expression Options. For Greylist entries."
   },
+  "cookiesToKeepText": {
+    "message": "要保留的 Cookie",
+    "description": "Label for the cookie-keeping policy dropdown. Found in Expression Options."
+  },
+  "keepFirstPartyOnlyText": {
+    "message": "仅第一方 Cookie",
+    "description": "Keep only first-party cookies; delete cross-site partitioned (CHIPS) cookies. For Whitelist entries. Found in Expression Options."
+  },
+  "keepFirstPartyOnlyGreyText": {
+    "message": "仅保留第一方 Cookie 直到重启",
+    "description": "Greylist variant of keepFirstPartyOnlyText. Found in Expression Options."
+  },
+  "keepSelectedCookiesText": {
+    "message": "保留选定的 Cookie…",
+    "description": "Keep only the individually selected cookie names. For Whitelist entries. Found in Expression Options."
+  },
+  "keepSelectedCookiesGreyText": {
+    "message": "保留选定的 Cookie 直到重启…",
+    "description": "Greylist variant of keepSelectedCookiesText. Found in Expression Options."
+  },
   "keepCacheText": {
     "message": "保留缓存",
     "description": "Keep Cache. Found in Expression Options. For Whitelist entries."
@@ -500,6 +544,14 @@
   "keepPluginDataGreyText": {
     "message": "保留插件数据直到重启",
     "description": "Keep Plugin Data until restart. Found in Expression Options. For Greylist entries."
+  },
+  "keepFileSystemsText": {
+    "message": "保留文件系统",
+    "description": "Keep File System. Found in Expression Options. For Whitelist entries."
+  },
+  "keepFileSystemsGreyText": {
+    "message": "保留文件系统直到重启",
+    "description": "Keep File System until restart. Found in Expression Options. For Greylist entries."
   },
   "keepServiceWorkersText": {
     "message": "保留 Service Worker",
@@ -648,6 +700,20 @@
       "domain": {
         "content": "$1",
         "example": "example.com"
+      }
+    }
+  },
+  "manualCleanSiteDataFileSystems": {
+    "message": "清理此域名的文件系统",
+    "description": "Clean File System for this domain. Found in Popup clean dropdown menu."
+  },
+  "manualCleanSiteDataFileSystemsDomain": {
+    "message": "清除 $domain$ 的所有文件系统",
+    "description": "Clear all File System for $domain$. Found in Popup clean dropdown menu as mouseover.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "google.com"
       }
     }
   },
@@ -827,6 +893,16 @@
       }
     }
   },
+  "reasonCleanCookieExpiredRestart": {
+    "message": "由于 $hostname$ 的过期 Cookie，重启时进行部分清理。",
+    "description": "Partial clean because of expired cookies from $hostname$ on restart. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "hostname": {
+        "content": "$1",
+        "placeholder": "sub.domain.com"
+      }
+    }
+  },
   "reasonCleanCookieName": {
     "message": "因为在 $listType$ 设置了 $matchedExpression$ 从而只清理了一部分",
     "description": "Partial clean because of matched $matchedExpression$ in the $listType$. Used in cleanup logs.",
@@ -858,6 +934,34 @@
       "hostname": {
         "content": "$1",
         "example": "sub.google.com"
+      }
+    }
+  },
+  "reasonCleanPartitionedThirdParty": {
+    "message": "清理，因为 $cookieDomain$ 是存储在 $partition$ 下的第三方分区 (CHIPS) Cookie，且其本身不在白名单中",
+    "description": "Clean because $cookieDomain$ is a third-party partitioned (CHIPS) cookie stored under $partition$ but is not itself whitelisted. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "cookieDomain": {
+        "content": "$1",
+        "example": ".doubleclick.net"
+      },
+      "partition": {
+        "content": "$2",
+        "example": "youtube.com"
+      }
+    }
+  },
+  "reasonCleanFirstPartyOnly": {
+    "message": "清理，因为 $partition$ 仅保留第一方 Cookie（$cookieDomain$ 是跨站分区 Cookie）",
+    "description": "Clean because the partition site is set to keep first-party cookies only. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "cookieDomain": {
+        "content": "$1",
+        "example": "youtube.com"
+      },
+      "partition": {
+        "content": "$2",
+        "example": "x.com"
       }
     }
   },
@@ -1124,5 +1228,69 @@
   "whiteListWordText": {
     "message": "白名单",
     "description": "Whitelist"
+  },
+  "setupRequiredText": {
+    "message": "需要做出选择。在您选择之前，Cookie AutoDelete 不会清理任何内容。",
+    "description": "A choice is required. Cookie AutoDelete will not clean anything until you choose."
+  },
+  "setupCleanAllTitle": {
+    "message": "清理全部",
+    "description": "Clean everything"
+  },
+  "setupCleanAllDescription": {
+    "message": "一旦关闭标签页，所有未打开网站的 Cookie 都会被删除。您将退出自己的账户。",
+    "description": "As soon as you close a tab, cookies are deleted for every site that is not open. You will be signed out of your accounts."
+  },
+  "setupChooseTitle": {
+    "message": "先选择要保留的内容",
+    "description": "Choose what to keep first"
+  },
+  "setupChooseDescription": {
+    "message": "选择您希望保持登录状态的网站。其余内容按“清理全部”的方式清理。",
+    "description": "Pick the sites you want to stay signed in to. Everything else is cleaned as in \"Clean everything\"."
+  },
+  "setupBackText": {
+    "message": "返回",
+    "description": "Back"
+  },
+  "setupOpenNowText": {
+    "message": "当前已打开",
+    "description": "Open now"
+  },
+  "setupKnownText": {
+    "message": "发现的常见服务",
+    "description": "Known services found"
+  },
+  "setupSearchText": {
+    "message": "搜索其他网站",
+    "description": "Search other sites"
+  },
+  "setupKeepButton": {
+    "message": "保留所选网站并开始清理",
+    "description": "Keep the selected sites and start cleaning"
+  },
+  "setupDeleteNote": {
+    "message": "所有其他网站的 Cookie 将被删除。",
+    "description": "Cookies of all other sites will be deleted."
+  },
+  "setupPendingText": {
+    "message": "设置尚未完成。在您选择之前不会删除任何 Cookie。",
+    "description": "Setup is not finished. No cookies are deleted until you choose."
+  },
+  "setupFinishText": {
+    "message": "完成设置",
+    "description": "Finish setup"
+  },
+  "setupReadError": {
+    "message": "无法读取您的 Cookie。请重新加载此页面后重试。",
+    "description": "Could not read your cookies. Reload this page to try again."
+  },
+  "setupSaveError": {
+    "message": "无法保存您的选择。请重新加载此页面后重试。",
+    "description": "Could not save your choice. Reload this page and try again."
+  },
+  "setupWildcardNote": {
+    "message": "example.com 保留该地址和 www.example.com。*.example.com 还会保留其他所有子域名，例如 mail.example.com。",
+    "description": "Difference between a domain and its wildcard"
   }
 }

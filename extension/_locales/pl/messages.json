@@ -75,6 +75,14 @@
     "message": "Pamięć podręczna",
     "description": "Cache. Primarily used in notifications."
   },
+  "fileSystemsText": {
+    "message": "System plików",
+    "description": "File System. Primarily used in notifications and the activity log."
+  },
+  "fileSystemsCleanupText": {
+    "message": "Włącz czyszczenie systemu plików (Chrome 74+)",
+    "description": "Enable File System Cleanup (Chrome 74+). Found in CAD Settings."
+  },
   "chromeDebugMode": {
     "message": "Upewnij się, że 'Tryb programisty' jest włączony, następnie kliknij na 'strona w tle' pod 'Zobacz widoki'.",
     "description": "Ensure 'Developer Mode' is enabled, then click on 'background page' under Inspect View. This is shown if debug mode is enabled."
@@ -175,6 +183,10 @@
     "message": "Wspomóż",
     "description": "Contribute"
   },
+  "contributorsPageText": {
+    "message": "Strona współtwórców",
+    "description": "Link text on the About page pointing to the GitHub contributors graph for the project."
+  },
   "contributorsText": {
     "message": "Współtwórcy",
     "description": "Contributors"
@@ -253,6 +265,10 @@
     "message": "Przełącz by wyłączyć automatyczne czyszczenie (tryb ręczny)",
     "description": "Toggle to disable automatic cleanup (manual mode)"
   },
+  "disableNewVersionPopup": {
+    "message": "Wyłącz okienko po wydaniu nowej wersji",
+    "description": "Disable Popup when New Version is Released"
+  },
   "documentationText": {
     "message": "Dokumentacja",
     "description": "Documentation"
@@ -260,6 +276,10 @@
   "domainExpressionsText": {
     "message": "Formuła domeny",
     "description": "Domain Expression"
+  },
+  "domainPlaceholderText": {
+    "message": "example.com, subdomain.example.com, *.example.com, /(^|.)example\\.com/",
+    "description": "Domain Expression Example. For this one we'll keep the string as is.  Kept for historical purposes."
   },
   "dropdownAdditionalCleaningOptions": {
     "message": "Pokaż listę dodatkowych akcji czyszczenia",
@@ -324,6 +344,10 @@
   "filterText": {
     "message": "Filtr",
     "description": "Filter"
+  },
+  "firefoxBuildText": {
+    "message": "Wersja dla Mozilla Firefox",
+    "description": "Link text on the About page pointing to the Firefox build on GitHub Releases."
   },
   "greyListWordText": {
     "message": "Szara lista",
@@ -465,6 +489,26 @@
     "message": "Zachowaj wszystkie ciasteczka do restartu",
     "description": "Keep All Cookies until restart. Found in Expression Options. For Greylist entries."
   },
+  "cookiesToKeepText": {
+    "message": "Ciasteczka do zachowania",
+    "description": "Label for the cookie-keeping policy dropdown. Found in Expression Options."
+  },
+  "keepFirstPartyOnlyText": {
+    "message": "Tylko ciasteczka własne",
+    "description": "Keep only first-party cookies; delete cross-site partitioned (CHIPS) cookies. For Whitelist entries. Found in Expression Options."
+  },
+  "keepFirstPartyOnlyGreyText": {
+    "message": "Tylko ciasteczka własne do restartu",
+    "description": "Greylist variant of keepFirstPartyOnlyText. Found in Expression Options."
+  },
+  "keepSelectedCookiesText": {
+    "message": "Zachowaj wybrane ciasteczka…",
+    "description": "Keep only the individually selected cookie names. For Whitelist entries. Found in Expression Options."
+  },
+  "keepSelectedCookiesGreyText": {
+    "message": "Zachowaj wybrane ciasteczka do restartu…",
+    "description": "Greylist variant of keepSelectedCookiesText. Found in Expression Options."
+  },
   "keepCacheText": {
     "message": "Zachowaj pamięć podręczną",
     "description": "Keep Cache. Found in Expression Options. For Whitelist entries."
@@ -500,6 +544,14 @@
   "keepPluginDataGreyText": {
     "message": "Zachowaj dane wtyczek do restartu",
     "description": "Keep Plugin Data until restart. Found in Expression Options. For Greylist entries."
+  },
+  "keepFileSystemsText": {
+    "message": "Zachowaj system plików",
+    "description": "Keep File System. Found in Expression Options. For Whitelist entries."
+  },
+  "keepFileSystemsGreyText": {
+    "message": "Zachowaj system plików do restartu",
+    "description": "Keep File System until restart. Found in Expression Options. For Greylist entries."
   },
   "keepServiceWorkersText": {
     "message": "Zachowaj Service Workers",
@@ -648,6 +700,20 @@
       "domain": {
         "content": "$1",
         "example": "example.com"
+      }
+    }
+  },
+  "manualCleanSiteDataFileSystems": {
+    "message": "Wyczyść system plików tej domeny",
+    "description": "Clean File System for this domain. Found in Popup clean dropdown menu."
+  },
+  "manualCleanSiteDataFileSystemsDomain": {
+    "message": "Usuń cały system plików dla $domain$",
+    "description": "Clear all File System for $domain$. Found in Popup clean dropdown menu as mouseover.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "google.com"
       }
     }
   },
@@ -827,6 +893,16 @@
       }
     }
   },
+  "reasonCleanCookieExpiredRestart": {
+    "message": "Częściowe czyszczenie przy restarcie z powodu wygasłych ciasteczek z $hostname$.",
+    "description": "Partial clean because of expired cookies from $hostname$ on restart. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "hostname": {
+        "content": "$1",
+        "placeholder": "sub.domain.com"
+      }
+    }
+  },
   "reasonCleanCookieName": {
     "message": "Częściowo wyczyszczone z powodu obecności $matchedExpression$ na $listType$",
     "description": "Partial clean because of matched $matchedExpression$ in the $listType$. Used in cleanup logs.",
@@ -858,6 +934,34 @@
       "hostname": {
         "content": "$1",
         "example": "sub.google.com"
+      }
+    }
+  },
+  "reasonCleanPartitionedThirdParty": {
+    "message": "Czyszczenie, ponieważ $cookieDomain$ to partycjonowane (CHIPS) ciasteczko zewnętrzne zapisane pod $partition$, które samo nie jest na białej liście",
+    "description": "Clean because $cookieDomain$ is a third-party partitioned (CHIPS) cookie stored under $partition$ but is not itself whitelisted. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "cookieDomain": {
+        "content": "$1",
+        "example": ".doubleclick.net"
+      },
+      "partition": {
+        "content": "$2",
+        "example": "youtube.com"
+      }
+    }
+  },
+  "reasonCleanFirstPartyOnly": {
+    "message": "Czyszczenie, ponieważ $partition$ zachowuje tylko ciasteczka własne ($cookieDomain$ to międzywitrynowe ciasteczko partycjonowane)",
+    "description": "Clean because the partition site is set to keep first-party cookies only. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "cookieDomain": {
+        "content": "$1",
+        "example": "youtube.com"
+      },
+      "partition": {
+        "content": "$2",
+        "example": "x.com"
       }
     }
   },
@@ -1124,5 +1228,69 @@
   "whiteListWordText": {
     "message": "Biała lista",
     "description": "Whitelist"
+  },
+  "setupRequiredText": {
+    "message": "Wymagany jest wybór. Cookie AutoDelete niczego nie wyczyści, dopóki nie wybierzesz.",
+    "description": "A choice is required. Cookie AutoDelete will not clean anything until you choose."
+  },
+  "setupCleanAllTitle": {
+    "message": "Czyść wszystko",
+    "description": "Clean everything"
+  },
+  "setupCleanAllDescription": {
+    "message": "Gdy tylko zamkniesz kartę, usuwane są ciasteczka wszystkich stron, które nie są otwarte. Nastąpi wylogowanie z Twoich kont.",
+    "description": "As soon as you close a tab, cookies are deleted for every site that is not open. You will be signed out of your accounts."
+  },
+  "setupChooseTitle": {
+    "message": "Najpierw wybierz, co zachować",
+    "description": "Choose what to keep first"
+  },
+  "setupChooseDescription": {
+    "message": "Wybierz strony, na których chcesz pozostać zalogowany. Wszystko inne jest czyszczone tak jak w opcji „Czyść wszystko”.",
+    "description": "Pick the sites you want to stay signed in to. Everything else is cleaned as in \"Clean everything\"."
+  },
+  "setupBackText": {
+    "message": "Wstecz",
+    "description": "Back"
+  },
+  "setupOpenNowText": {
+    "message": "Otwarte teraz",
+    "description": "Open now"
+  },
+  "setupKnownText": {
+    "message": "Znalezione znane usługi",
+    "description": "Known services found"
+  },
+  "setupSearchText": {
+    "message": "Szukaj innych stron",
+    "description": "Search other sites"
+  },
+  "setupKeepButton": {
+    "message": "Zachowaj wybrane strony i rozpocznij czyszczenie",
+    "description": "Keep the selected sites and start cleaning"
+  },
+  "setupDeleteNote": {
+    "message": "Ciasteczka wszystkich pozostałych stron zostaną usunięte.",
+    "description": "Cookies of all other sites will be deleted."
+  },
+  "setupPendingText": {
+    "message": "Konfiguracja nie jest ukończona. Żadne ciasteczka nie są usuwane, dopóki nie wybierzesz.",
+    "description": "Setup is not finished. No cookies are deleted until you choose."
+  },
+  "setupFinishText": {
+    "message": "Dokończ konfigurację",
+    "description": "Finish setup"
+  },
+  "setupReadError": {
+    "message": "Nie udało się odczytać ciasteczek. Odśwież tę stronę i spróbuj ponownie.",
+    "description": "Could not read your cookies. Reload this page to try again."
+  },
+  "setupSaveError": {
+    "message": "Nie udało się zapisać wyboru. Odśwież tę stronę i spróbuj ponownie.",
+    "description": "Could not save your choice. Reload this page and try again."
+  },
+  "setupWildcardNote": {
+    "message": "example.com zachowuje ten adres oraz www.example.com. *.example.com zachowuje też wszystkie inne subdomeny, takie jak mail.example.com.",
+    "description": "Difference between a domain and its wildcard"
   }
 }

@@ -59,6 +59,10 @@
     "message": "Automatisk rengjøring aktivert",
     "description": "Auto-clean enabled"
   },
+  "browsingDataNoEmptyWarning": {
+    "message": "ADVARSEL: Eksisterende nettstedsdata blir IKKE ryddet når en type nylig aktiveres. Vi kan ikke rydde eksisterende data før domenet er besøkt minst én gang, heller ikke fra uønskede domener.",
+    "description": "WARNING:  Existing site data types will NOT be cleaned when newly enabled. We will NOT be able to clean any of the existing data until its domain has been visited at least once, including from unwanted domains. Found in CAD Settings"
+  },
   "browsingDataWarning": {
     "message": "ADVARSEL: Ved å aktivere noen av følgende alternativer for opprydding av nettstedet, vil ALLE eksisterende data for den typen bli slettet.",
     "description": "WARNING: Upon enabling any of the following site data cleanup options, ALL existing data for that type will be cleared. Found in CAD Settings"
@@ -70,6 +74,14 @@
   "cacheText": {
     "message": "Mellomlager",
     "description": "Cache. Primarily used in notifications."
+  },
+  "fileSystemsText": {
+    "message": "Filsystem",
+    "description": "File System. Primarily used in notifications and the activity log."
+  },
+  "fileSystemsCleanupText": {
+    "message": "Aktiver opprydding av filsystem (Chrome 74+)",
+    "description": "Enable File System Cleanup (Chrome 74+). Found in CAD Settings."
   },
   "chromeDebugMode": {
     "message": "Sjekk at 'Utvikler modus' er aktivert, og klikk deretter på 'bakgrunnssiden' under Inspeksjon.",
@@ -159,6 +171,10 @@
       }
     }
   },
+  "contextualIdentitiesAutoRemoveText": {
+    "message": "Aktiver automatisk fjerning av uttrykkslisten når beholderen fjernes.",
+    "description": "Enable Automatic Removal of Expression List when its Container is Removed. Only in Firefox."
+  },
   "contextualIdentitiesEnabledText": {
     "message": "Aktiver støtte for container og faner",
     "description": "Enable Support for Container Tabs. Currently only in Firefox."
@@ -166,6 +182,10 @@
   "contributeText": {
     "message": "Bidra",
     "description": "Contribute"
+  },
+  "contributorsPageText": {
+    "message": "Bidragsyterside",
+    "description": "Link text on the About page pointing to the GitHub contributors graph for the project."
   },
   "contributorsText": {
     "message": "Medvirkende",
@@ -182,6 +202,26 @@
   "cookieCleanupText": {
     "message": "Kjør opprydding nå, ekskluder domener fra åpne faner",
     "description": "Run cleanup now, exclude domains from open tabs. This is shown on mouseover on the button."
+  },
+  "copyDebugSettingText": {
+    "message": "Dine gjeldende innstillinger. Kopier og lim dem inn i GitHub-saken ved behov.",
+    "description": "Your current settings.  If necessary, copy and paste this into the GitHub Issue."
+  },
+  "copyDebugSystemText": {
+    "message": "Systeminformasjonen din. Kopier og lim inn i riktig del av GitHub-saken.",
+    "description": "Your System Info.  Copy and paste into the relevant section of the GitHub Issue."
+  },
+  "copyFailedText": {
+    "message": "Kopiering mislyktes. Prøv å merke og kopiere teksten manuelt.",
+    "description": "Copy failed.  Try manually selecting and copying the text.  Shown after a failed attempt to write text to clipboard."
+  },
+  "copySuccessText": {
+    "message": "Kopiert!",
+    "description": "Copied successfully!  Shows after a successful text copy to clipboard."
+  },
+  "copyToClipboardText": {
+    "message": "Kopier til utklippstavlen",
+    "description": "Copy to Clipboard.  Shown in a button to take action upon click."
   },
   "createDefaultExpressionOptionsText": {
     "message": "Opprette standard uttrykk alternativer",
@@ -205,6 +245,10 @@
     "message": "Aktiver feilsøkingsmodus (tilleggsutdata)",
     "description": "Enable Debug Mode (Additional Console Outputs). Found in CAD Settings."
   },
+  "debugTitle": {
+    "message": "Feilsøkingsinformasjon",
+    "description": "Debug Information.  Header shown on About page."
+  },
   "defaultText": {
     "message": "Standard",
     "description": "Default. Used in List of Expression in Firefox for Default / No Container."
@@ -221,6 +265,10 @@
     "message": "Trykk for å deaktivere automatisk opprydding (manuell modus)",
     "description": "Toggle to disable automatic cleanup (manual mode)"
   },
+  "disableNewVersionPopup": {
+    "message": "Deaktiver popup når en ny versjon slippes",
+    "description": "Disable Popup when New Version is Released"
+  },
   "documentationText": {
     "message": "Dokumentasjon",
     "description": "Documentation"
@@ -228,6 +276,10 @@
   "domainExpressionsText": {
     "message": "Domeneuttrykk",
     "description": "Domain Expression"
+  },
+  "domainPlaceholderText": {
+    "message": "example.com, subdomain.example.com, *.example.com, /(^|.)example\\.com/",
+    "description": "Domain Expression Example. For this one we'll keep the string as is.  Kept for historical purposes."
   },
   "dropdownAdditionalCleaningOptions": {
     "message": "Veksle dråpe for ytterligere rengjøringshandlinger",
@@ -274,7 +326,7 @@
     "description": "A timestamp will be appended to the filename on export."
   },
   "extensionDescription": {
-    "message": "Kontroller informasjonskapslene dine! Auto-Slett ubrukt informasjonskapsler fra de lukkede fanene dine automatisk mens du holder de du vil.",
+    "message": "Kontroller informasjonskapslene dine! Slett uønskede fra lukkede faner automatisk, og behold dem du vil ha.",
     "description": "Control your cookies! Automatically delete unwanted cookies from your closed tabs while keeping the ones you want."
   },
   "extensionName": {
@@ -292,6 +344,10 @@
   "filterText": {
     "message": "Filter",
     "description": "Filter"
+  },
+  "firefoxBuildText": {
+    "message": "Mozilla Firefox-versjon",
+    "description": "Link text on the About page pointing to the Firefox build on GitHub Releases."
   },
   "greyListWordText": {
     "message": "Gråliste",
@@ -315,6 +371,16 @@
     "message": "Importer kjerne innstillinger...",
     "description": "Import Core Settings... Found in CAD Settings."
   },
+  "importFileNotFound": {
+    "message": "Finner ikke filen: $filename$",
+    "description": "File not found: $filename$.  Found in List of Expressions and CAD Settings.",
+    "placeholders": {
+      "filename": {
+        "content": "$1",
+        "example": "filename.json"
+      }
+    }
+  },
   "importFileTypeInvalid": {
     "message": "Filen er ikke en type vi håndterer",
     "description": "File given is not a type we handle"
@@ -322,6 +388,20 @@
   "importFileValidationFailed": {
     "message": "Gitt feil validering",
     "description": "File given failed validation"
+  },
+  "importInvalidExpressions": {
+    "message": "Ugyldige uttrykk ble funnet ved import fra fil. De er listet nedenfor med årsak. Rett feilene i filen og prøv å importere på nytt.",
+    "description": "Detected invalid expression(s) from file import. They are noted below with its reason. Check and fix any errors in that file and try importing again. Found in List of Expressions when imported file as expressions that aren't valid."
+  },
+  "importListNotArray": {
+    "message": "$identifier$ er ikke formatert som en matriseliste.",
+    "description": "$identifier$ is not formatted as an array list.  Found in List of Expressions during import validation.",
+    "placeholders": {
+      "identifier": {
+        "content": "$1",
+        "example": "jsonObjectKey"
+      }
+    }
   },
   "importMissingKey": {
     "message": "Mangler identifikator",
@@ -331,6 +411,20 @@
     "message": "Importer uttrykk...",
     "description": "Import Expressions... Found in List of Expressions."
   },
+  "importValidExpressions": {
+    "message": "La til $num$ uttrykk fra importert fil: $filename$.",
+    "description": "Successfully added $num$ expression(s) from imported file: $filename$.  Found in List of Expressions after successful valid expressions from import.",
+    "placeholders": {
+      "num": {
+        "content": "$1",
+        "example": "5"
+      },
+      "filename": {
+        "content": "$2",
+        "example": "filename.json"
+      }
+    }
+  },
   "indexedDBCleanupText": {
     "message": "Aktiver IndekseredDB Opprydding (Firefox 77+, Chrome 74+)",
     "description": "Enable IndexedDB Cleanup (Firefox 77+, Chrome 74+). Found in CAD Settings."
@@ -339,6 +433,54 @@
     "message": "IndeksertDB",
     "description": "IndexedDB. Primarily used in notifications."
   },
+  "inputErrorComma": {
+    "message": "Komma er bare tillatt i regulære uttrykk.",
+    "description": "Commas are only allowed in Regular Expressions. Found in editing expression errors."
+  },
+  "inputErrorEmpty": {
+    "message": "Det reviderte uttrykket kan ikke være tomt!",
+    "description": "Revised expression cannot be empty!  Found in editing expression errors."
+  },
+  "inputErrorRegExp": {
+    "message": "Det regulære uttrykket er ikke gyldig. $RegexError$",
+    "description": "Regular Expression is not valid. <Error from new RegExp()>. Found in editing expression errors.",
+    "placeholders": {
+      "RegexError": {
+        "content": "$1",
+        "example": "SyntaxError:  unterminated character class."
+      }
+    }
+  },
+  "inputErrorSlashEndMissingStart": {
+    "message": "Sluttskråstrek funnet, men startskråstrek for regulært uttrykk mangler. Fjern sluttskråstreken for domener.",
+    "description": "End slash detected, but missing start slash for Regular Expression. Remove end slash for domains. Found in editing expression errors."
+  },
+  "inputErrorSlashStartMissingEnd": {
+    "message": "Startskråstrek funnet, men sluttskråstrek for regulært uttrykk mangler.",
+    "description": "Start slash detected, but missing end slash for Regular Expression. Found in editing expression errors."
+  },
+  "inputErrorSpace": {
+    "message": "Mellomrom er ikke tillatt i vertsnavn.",
+    "description": "Spaces are not allowed in hostnames. Found in editing expression errors."
+  },
+  "inputAddSuccess": {
+    "message": "La til $num$ uttrykk av typen $listType$ i den aktive listen.",
+    "description": "Successfully added $num$ expression(s) to $listType$ Type in the currently active list.  Found in List of Expressions after successful inputs.",
+    "placeholders": {
+      "num": {
+        "content": "$1",
+        "example": "5"
+      },
+      "listType": {
+        "content": "$2",
+        "example": "GreyList"
+      }
+    }
+  },
+  "invalidNewExpressions": {
+    "message": "Ugyldige nye uttrykk ble funnet. De er listet nedenfor med årsak og beholdt ovenfor for redigering.",
+    "description": "Detected invalid new expression(s). They are noted below with its reason and have been kept above for editing. Found in List of Expressions Settings Page."
+  },
   "keepAllCookiesText": {
     "message": "Behold alle informasjonskapsler",
     "description": "Keep All Cookies. Found in Expression Options. For Whitelist entries."
@@ -346,6 +488,26 @@
   "keepAllCookiesGreyText": {
     "message": "Behold alle informasjonskapsler til du starter",
     "description": "Keep All Cookies until restart. Found in Expression Options. For Greylist entries."
+  },
+  "cookiesToKeepText": {
+    "message": "Informasjonskapsler som beholdes",
+    "description": "Label for the cookie-keeping policy dropdown. Found in Expression Options."
+  },
+  "keepFirstPartyOnlyText": {
+    "message": "Bare førsteparts informasjonskapsler",
+    "description": "Keep only first-party cookies; delete cross-site partitioned (CHIPS) cookies. For Whitelist entries. Found in Expression Options."
+  },
+  "keepFirstPartyOnlyGreyText": {
+    "message": "Bare førsteparts informasjonskapsler til omstart",
+    "description": "Greylist variant of keepFirstPartyOnlyText. Found in Expression Options."
+  },
+  "keepSelectedCookiesText": {
+    "message": "Behold valgte informasjonskapsler…",
+    "description": "Keep only the individually selected cookie names. For Whitelist entries. Found in Expression Options."
+  },
+  "keepSelectedCookiesGreyText": {
+    "message": "Behold valgte informasjonskapsler til omstart…",
+    "description": "Greylist variant of keepSelectedCookiesText. Found in Expression Options."
   },
   "keepCacheText": {
     "message": "Behold mellomlager",
@@ -382,6 +544,14 @@
   "keepPluginDataGreyText": {
     "message": "Behold programtilleggdata til omstart",
     "description": "Keep Plugin Data until restart. Found in Expression Options. For Greylist entries."
+  },
+  "keepFileSystemsText": {
+    "message": "Behold filsystem",
+    "description": "Keep File System. Found in Expression Options. For Whitelist entries."
+  },
+  "keepFileSystemsGreyText": {
+    "message": "Behold filsystem til omstart",
+    "description": "Keep File System until restart. Found in Expression Options. For Greylist entries."
   },
   "keepServiceWorkersText": {
     "message": "Behold arbeidsarbeidere av tjenester",
@@ -533,6 +703,20 @@
       }
     }
   },
+  "manualCleanSiteDataFileSystems": {
+    "message": "Rydd filsystem for dette domenet",
+    "description": "Clean File System for this domain. Found in Popup clean dropdown menu."
+  },
+  "manualCleanSiteDataFileSystemsDomain": {
+    "message": "Slett hele filsystemet for $domain$",
+    "description": "Clear all File System for $domain$. Found in Popup clean dropdown menu as mouseover.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "google.com"
+      }
+    }
+  },
   "manualCleanSiteDataServiceWorkers": {
     "message": "Rengjør tjenestearbeidere for dette domenet",
     "description": "Clean Service Workers for this domain. Found in Popup clean dropdown menu."
@@ -592,6 +776,10 @@
   "noPrivateLogging": {
     "message": "Cleanup-logger vil ikke bli generert for faner i privat Browsing / Ininkognito / InPrivat.",
     "description": "Cleanup Logs will not be generated for tabs in Private Browsing / Incognito / InPrivate."
+  },
+  "noSearchExpressionsFound": {
+    "message": "Ingen uttrykk funnet fra søket over.",
+    "description": "No expressions found from search above.  Found in List of Expressions."
   },
   "noRulesText": {
     "message": "Ingen regler matchet dette domene.",
@@ -685,9 +873,29 @@
       }
     }
   },
+  "reasonCADSiteDataCookieRestart": {
+    "message": "Rydd for å utløse opprydding av nettstedsdata for $hostname$ ved omstart.",
+    "description": "Clean to trigger Site Data cleaning for $hostname$ on restart. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "hostname": {
+        "content": "$1",
+        "placeholder": "example.com"
+      }
+    }
+  },
   "reasonCleanCookieExpired": {
     "message": "Delvis rengjør informasjonskapsler fra $hostname$ som har utløpt",
     "description": "Partial clean because of expired cookies from $hostname$. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "hostname": {
+        "content": "$1",
+        "placeholder": "sub.domain.com"
+      }
+    }
+  },
+  "reasonCleanCookieExpiredRestart": {
+    "message": "Delvis opprydding ved omstart på grunn av utløpte informasjonskapsler fra $hostname$.",
+    "description": "Partial clean because of expired cookies from $hostname$ on restart. Found in Activity Log Detailed Entries.",
     "placeholders": {
       "hostname": {
         "content": "$1",
@@ -726,6 +934,34 @@
       "hostname": {
         "content": "$1",
         "example": "sub.google.com"
+      }
+    }
+  },
+  "reasonCleanPartitionedThirdParty": {
+    "message": "Rydd fordi $cookieDomain$ er en partisjonert (CHIPS) tredjeparts informasjonskapsel lagret under $partition$, men ikke selv er hvitelistet",
+    "description": "Clean because $cookieDomain$ is a third-party partitioned (CHIPS) cookie stored under $partition$ but is not itself whitelisted. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "cookieDomain": {
+        "content": "$1",
+        "example": ".doubleclick.net"
+      },
+      "partition": {
+        "content": "$2",
+        "example": "youtube.com"
+      }
+    }
+  },
+  "reasonCleanFirstPartyOnly": {
+    "message": "Rydd fordi $partition$ bare beholder førsteparts informasjonskapsler ($cookieDomain$ er en partisjonert informasjonskapsel på tvers av nettsteder)",
+    "description": "Clean because the partition site is set to keep first-party cookies only. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "cookieDomain": {
+        "content": "$1",
+        "example": "youtube.com"
+      },
+      "partition": {
+        "content": "$2",
+        "example": "x.com"
       }
     }
   },
@@ -899,6 +1135,10 @@
     "message": "Vis antall informasjonskapsler for det domenet over ikonet",
     "description": "Show Number of Cookies for that Domain over the Icon"
   },
+  "siteDataEmptyOnEnable": {
+    "message": "Rydd eksisterende data for nylig aktiverte typer nettlesingsdata",
+    "description": "Clean Existing Data for Newly Enabled Browsing Data Types"
+  },
   "siteDataText": {
     "message": "Side Data",
     "description": "Site Data. Found in Activity Log Summary and Notifications."
@@ -988,5 +1228,69 @@
   "whiteListWordText": {
     "message": "Hviteliste",
     "description": "Whitelist"
+  },
+  "setupRequiredText": {
+    "message": "Du må velge. Cookie AutoDelete rydder ingenting før du har valgt.",
+    "description": "A choice is required. Cookie AutoDelete will not clean anything until you choose."
+  },
+  "setupCleanAllTitle": {
+    "message": "Rydd alt",
+    "description": "Clean everything"
+  },
+  "setupCleanAllDescription": {
+    "message": "Så snart du lukker en fane, slettes informasjonskapsler for alle nettsteder som ikke er åpne. Du blir logget ut av kontoene dine.",
+    "description": "As soon as you close a tab, cookies are deleted for every site that is not open. You will be signed out of your accounts."
+  },
+  "setupChooseTitle": {
+    "message": "Velg først hva du vil beholde",
+    "description": "Choose what to keep first"
+  },
+  "setupChooseDescription": {
+    "message": "Velg nettstedene du vil forbli innlogget på. Alt annet ryddes som i «Rydd alt».",
+    "description": "Pick the sites you want to stay signed in to. Everything else is cleaned as in \"Clean everything\"."
+  },
+  "setupBackText": {
+    "message": "Tilbake",
+    "description": "Back"
+  },
+  "setupOpenNowText": {
+    "message": "Åpne nå",
+    "description": "Open now"
+  },
+  "setupKnownText": {
+    "message": "Kjente tjenester funnet",
+    "description": "Known services found"
+  },
+  "setupSearchText": {
+    "message": "Søk etter andre nettsteder",
+    "description": "Search other sites"
+  },
+  "setupKeepButton": {
+    "message": "Behold valgte nettsteder og begynn å rydde",
+    "description": "Keep the selected sites and start cleaning"
+  },
+  "setupDeleteNote": {
+    "message": "Informasjonskapsler for alle andre nettsteder blir slettet.",
+    "description": "Cookies of all other sites will be deleted."
+  },
+  "setupPendingText": {
+    "message": "Oppsettet er ikke fullført. Ingen informasjonskapsler slettes før du har valgt.",
+    "description": "Setup is not finished. No cookies are deleted until you choose."
+  },
+  "setupFinishText": {
+    "message": "Fullfør oppsettet",
+    "description": "Finish setup"
+  },
+  "setupReadError": {
+    "message": "Kunne ikke lese informasjonskapslene dine. Last siden på nytt og prøv igjen.",
+    "description": "Could not read your cookies. Reload this page to try again."
+  },
+  "setupSaveError": {
+    "message": "Kunne ikke lagre valget ditt. Last siden på nytt og prøv igjen.",
+    "description": "Could not save your choice. Reload this page and try again."
+  },
+  "setupWildcardNote": {
+    "message": "example.com beholder den adressen og www.example.com. *.example.com beholder også alle andre underdomener, som mail.example.com.",
+    "description": "Difference between a domain and its wildcard"
   }
 }

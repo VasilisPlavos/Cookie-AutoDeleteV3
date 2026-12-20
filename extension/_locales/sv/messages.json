@@ -59,6 +59,10 @@
     "message": "Automatisk borttagning aktiverad",
     "description": "Auto-clean enabled"
   },
+  "browsingDataNoEmptyWarning": {
+    "message": "VARNING: Befintlig webbplatsdata rensas INTE när en datatyp nyss aktiverats. Vi kan inte rensa befintlig data förrän domänen har besökts minst en gång, inte heller från oönskade domäner.",
+    "description": "WARNING:  Existing site data types will NOT be cleaned when newly enabled. We will NOT be able to clean any of the existing data until its domain has been visited at least once, including from unwanted domains. Found in CAD Settings"
+  },
   "browsingDataWarning": {
     "message": "VARNING: När du aktiverar någon av följande alternativ för rensning av data kommer alla befintliga data för den typen att rensas.",
     "description": "WARNING: Upon enabling any of the following site data cleanup options, ALL existing data for that type will be cleared. Found in CAD Settings"
@@ -70,6 +74,14 @@
   "cacheText": {
     "message": "Cache",
     "description": "Cache. Primarily used in notifications."
+  },
+  "fileSystemsText": {
+    "message": "Filsystem",
+    "description": "File System. Primarily used in notifications and the activity log."
+  },
+  "fileSystemsCleanupText": {
+    "message": "Aktivera rensning av filsystem (Chrome 74+)",
+    "description": "Enable File System Cleanup (Chrome 74+). Found in CAD Settings."
   },
   "chromeDebugMode": {
     "message": "Tillse att \"Utvecklarläge\" är aktiverat, klicka sedan på \"Bakgrundssida\" under Inspektionsvy.",
@@ -159,6 +171,10 @@
       }
     }
   },
+  "contextualIdentitiesAutoRemoveText": {
+    "message": "Aktivera automatisk borttagning av uttryckslistan när dess behållare tas bort.",
+    "description": "Enable Automatic Removal of Expression List when its Container is Removed. Only in Firefox."
+  },
   "contextualIdentitiesEnabledText": {
     "message": "Aktivera stöd för behållarflikar",
     "description": "Enable Support for Container Tabs. Currently only in Firefox."
@@ -166,6 +182,10 @@
   "contributeText": {
     "message": "Bidra",
     "description": "Contribute"
+  },
+  "contributorsPageText": {
+    "message": "Sidan för bidragsgivare",
+    "description": "Link text on the About page pointing to the GitHub contributors graph for the project."
   },
   "contributorsText": {
     "message": "Medhjälpare",
@@ -182,6 +202,26 @@
   "cookieCleanupText": {
     "message": "Kör rensning nu, undanta domäner från öppna flikar",
     "description": "Run cleanup now, exclude domains from open tabs. This is shown on mouseover on the button."
+  },
+  "copyDebugSettingText": {
+    "message": "Dina nuvarande inställningar. Kopiera och klistra in i GitHub-ärendet vid behov.",
+    "description": "Your current settings.  If necessary, copy and paste this into the GitHub Issue."
+  },
+  "copyDebugSystemText": {
+    "message": "Din systeminformation. Kopiera och klistra in i motsvarande avsnitt i GitHub-ärendet.",
+    "description": "Your System Info.  Copy and paste into the relevant section of the GitHub Issue."
+  },
+  "copyFailedText": {
+    "message": "Kopieringen misslyckades. Försök att markera och kopiera texten manuellt.",
+    "description": "Copy failed.  Try manually selecting and copying the text.  Shown after a failed attempt to write text to clipboard."
+  },
+  "copySuccessText": {
+    "message": "Kopierat!",
+    "description": "Copied successfully!  Shows after a successful text copy to clipboard."
+  },
+  "copyToClipboardText": {
+    "message": "Kopiera till urklipp",
+    "description": "Copy to Clipboard.  Shown in a button to take action upon click."
   },
   "createDefaultExpressionOptionsText": {
     "message": "Skapa standardalternativ för uttryck",
@@ -205,6 +245,10 @@
     "message": "Aktivera felsökningsläge (ytterligare konsolutdata)",
     "description": "Enable Debug Mode (Additional Console Outputs). Found in CAD Settings."
   },
+  "debugTitle": {
+    "message": "Felsökningsinformation",
+    "description": "Debug Information.  Header shown on About page."
+  },
   "defaultText": {
     "message": "Standard",
     "description": "Default. Used in List of Expression in Firefox for Default / No Container."
@@ -221,6 +265,10 @@
     "message": "Växla om du vill inaktivera automatisk rensning (manuellt läge)",
     "description": "Toggle to disable automatic cleanup (manual mode)"
   },
+  "disableNewVersionPopup": {
+    "message": "Inaktivera popup när en ny version släpps",
+    "description": "Disable Popup when New Version is Released"
+  },
   "documentationText": {
     "message": "Dokumentation",
     "description": "Documentation"
@@ -228,6 +276,10 @@
   "domainExpressionsText": {
     "message": "Domänuttryck",
     "description": "Domain Expression"
+  },
+  "domainPlaceholderText": {
+    "message": "example.com, subdomain.example.com, *.example.com, /(^|.)example\\.com/",
+    "description": "Domain Expression Example. For this one we'll keep the string as is.  Kept for historical purposes."
   },
   "dropdownAdditionalCleaningOptions": {
     "message": "Växlingsknapp för ytterligare rensningsåtgärder",
@@ -293,6 +345,10 @@
     "message": "Filtrera",
     "description": "Filter"
   },
+  "firefoxBuildText": {
+    "message": "Version för Mozilla Firefox",
+    "description": "Link text on the About page pointing to the Firefox build on GitHub Releases."
+  },
   "greyListWordText": {
     "message": "Grålista",
     "description": "Greylist"
@@ -315,6 +371,16 @@
     "message": "Importera kärninställningar...",
     "description": "Import Core Settings... Found in CAD Settings."
   },
+  "importFileNotFound": {
+    "message": "Filen hittades inte: $filename$",
+    "description": "File not found: $filename$.  Found in List of Expressions and CAD Settings.",
+    "placeholders": {
+      "filename": {
+        "content": "$1",
+        "example": "filename.json"
+      }
+    }
+  },
   "importFileTypeInvalid": {
     "message": "Filen är inte av en typ vi hanterar",
     "description": "File given is not a type we handle"
@@ -322,6 +388,20 @@
   "importFileValidationFailed": {
     "message": "Filen kunde inte valideras",
     "description": "File given failed validation"
+  },
+  "importInvalidExpressions": {
+    "message": "Ogiltiga uttryck hittades vid import från fil. De listas nedan med orsak. Rätta felen i filen och försök importera igen.",
+    "description": "Detected invalid expression(s) from file import. They are noted below with its reason. Check and fix any errors in that file and try importing again. Found in List of Expressions when imported file as expressions that aren't valid."
+  },
+  "importListNotArray": {
+    "message": "$identifier$ är inte formaterad som en matrislista.",
+    "description": "$identifier$ is not formatted as an array list.  Found in List of Expressions during import validation.",
+    "placeholders": {
+      "identifier": {
+        "content": "$1",
+        "example": "jsonObjectKey"
+      }
+    }
   },
   "importMissingKey": {
     "message": "Identifierare saknas",
@@ -331,6 +411,20 @@
     "message": "Importera uttryck...",
     "description": "Import Expressions... Found in List of Expressions."
   },
+  "importValidExpressions": {
+    "message": "Lade till $num$ uttryck från den importerade filen: $filename$.",
+    "description": "Successfully added $num$ expression(s) from imported file: $filename$.  Found in List of Expressions after successful valid expressions from import.",
+    "placeholders": {
+      "num": {
+        "content": "$1",
+        "example": "5"
+      },
+      "filename": {
+        "content": "$2",
+        "example": "filename.json"
+      }
+    }
+  },
   "indexedDBCleanupText": {
     "message": "Aktivera IndexedDB Cleanup (Firefox 77+, Chrome 74+)",
     "description": "Enable IndexedDB Cleanup (Firefox 77+, Chrome 74+). Found in CAD Settings."
@@ -339,6 +433,54 @@
     "message": "IndexedDB",
     "description": "IndexedDB. Primarily used in notifications."
   },
+  "inputErrorComma": {
+    "message": "Kommatecken är endast tillåtna i reguljära uttryck.",
+    "description": "Commas are only allowed in Regular Expressions. Found in editing expression errors."
+  },
+  "inputErrorEmpty": {
+    "message": "Det ändrade uttrycket får inte vara tomt!",
+    "description": "Revised expression cannot be empty!  Found in editing expression errors."
+  },
+  "inputErrorRegExp": {
+    "message": "Det reguljära uttrycket är ogiltigt. $RegexError$",
+    "description": "Regular Expression is not valid. <Error from new RegExp()>. Found in editing expression errors.",
+    "placeholders": {
+      "RegexError": {
+        "content": "$1",
+        "example": "SyntaxError:  unterminated character class."
+      }
+    }
+  },
+  "inputErrorSlashEndMissingStart": {
+    "message": "Avslutande snedstreck hittades, men det inledande snedstrecket för reguljärt uttryck saknas. Ta bort det avslutande snedstrecket för domäner.",
+    "description": "End slash detected, but missing start slash for Regular Expression. Remove end slash for domains. Found in editing expression errors."
+  },
+  "inputErrorSlashStartMissingEnd": {
+    "message": "Inledande snedstreck hittades, men det avslutande snedstrecket för reguljärt uttryck saknas.",
+    "description": "Start slash detected, but missing end slash for Regular Expression. Found in editing expression errors."
+  },
+  "inputErrorSpace": {
+    "message": "Mellanslag är inte tillåtna i värdnamn.",
+    "description": "Spaces are not allowed in hostnames. Found in editing expression errors."
+  },
+  "inputAddSuccess": {
+    "message": "Lade till $num$ uttryck av typen $listType$ i den aktiva listan.",
+    "description": "Successfully added $num$ expression(s) to $listType$ Type in the currently active list.  Found in List of Expressions after successful inputs.",
+    "placeholders": {
+      "num": {
+        "content": "$1",
+        "example": "5"
+      },
+      "listType": {
+        "content": "$2",
+        "example": "GreyList"
+      }
+    }
+  },
+  "invalidNewExpressions": {
+    "message": "Ogiltiga nya uttryck hittades. De listas nedan med orsak och har behållits ovan för redigering.",
+    "description": "Detected invalid new expression(s). They are noted below with its reason and have been kept above for editing. Found in List of Expressions Settings Page."
+  },
   "keepAllCookiesText": {
     "message": "Behåll alla cookies",
     "description": "Keep All Cookies. Found in Expression Options. For Whitelist entries."
@@ -346,6 +488,26 @@
   "keepAllCookiesGreyText": {
     "message": "Behåll alla cookies tills omstart",
     "description": "Keep All Cookies until restart. Found in Expression Options. For Greylist entries."
+  },
+  "cookiesToKeepText": {
+    "message": "Cookies att behålla",
+    "description": "Label for the cookie-keeping policy dropdown. Found in Expression Options."
+  },
+  "keepFirstPartyOnlyText": {
+    "message": "Endast förstapartscookies",
+    "description": "Keep only first-party cookies; delete cross-site partitioned (CHIPS) cookies. For Whitelist entries. Found in Expression Options."
+  },
+  "keepFirstPartyOnlyGreyText": {
+    "message": "Endast förstapartscookies tills omstart",
+    "description": "Greylist variant of keepFirstPartyOnlyText. Found in Expression Options."
+  },
+  "keepSelectedCookiesText": {
+    "message": "Behåll valda cookies…",
+    "description": "Keep only the individually selected cookie names. For Whitelist entries. Found in Expression Options."
+  },
+  "keepSelectedCookiesGreyText": {
+    "message": "Behåll valda cookies tills omstart…",
+    "description": "Greylist variant of keepSelectedCookiesText. Found in Expression Options."
   },
   "keepCacheText": {
     "message": "Behåll cache",
@@ -382,6 +544,14 @@
   "keepPluginDataGreyText": {
     "message": "Behåll plugin-data innan omstart",
     "description": "Keep Plugin Data until restart. Found in Expression Options. For Greylist entries."
+  },
+  "keepFileSystemsText": {
+    "message": "Behåll filsystem",
+    "description": "Keep File System. Found in Expression Options. For Whitelist entries."
+  },
+  "keepFileSystemsGreyText": {
+    "message": "Behåll filsystem tills omstart",
+    "description": "Keep File System until restart. Found in Expression Options. For Greylist entries."
   },
   "keepServiceWorkersText": {
     "message": "Behåll servicearbetare",
@@ -533,6 +703,20 @@
       }
     }
   },
+  "manualCleanSiteDataFileSystems": {
+    "message": "Rensa filsystem för den här domänen",
+    "description": "Clean File System for this domain. Found in Popup clean dropdown menu."
+  },
+  "manualCleanSiteDataFileSystemsDomain": {
+    "message": "Ta bort hela filsystemet för $domain$",
+    "description": "Clear all File System for $domain$. Found in Popup clean dropdown menu as mouseover.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "google.com"
+      }
+    }
+  },
   "manualCleanSiteDataServiceWorkers": {
     "message": "Clean Service Workers for this domain (Automatic Copy)",
     "description": "Clean Service Workers for this domain. Found in Popup clean dropdown menu."
@@ -592,6 +776,10 @@
   "noPrivateLogging": {
     "message": "Rensningsloggar kommer inte att genereras för flikar i privat surfning",
     "description": "Cleanup Logs will not be generated for tabs in Private Browsing / Incognito / InPrivate."
+  },
+  "noSearchExpressionsFound": {
+    "message": "Inga uttryck hittades i sökningen ovan.",
+    "description": "No expressions found from search above.  Found in List of Expressions."
   },
   "noRulesText": {
     "message": "Inga regler matchade denna domän.",
@@ -685,9 +873,29 @@
       }
     }
   },
+  "reasonCADSiteDataCookieRestart": {
+    "message": "Rensa för att utlösa rensning av webbplatsdata för $hostname$ vid omstart.",
+    "description": "Clean to trigger Site Data cleaning for $hostname$ on restart. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "hostname": {
+        "content": "$1",
+        "placeholder": "example.com"
+      }
+    }
+  },
   "reasonCleanCookieExpired": {
     "message": "Delvis ren på grund av utgångna cookies från $hostname$.",
     "description": "Partial clean because of expired cookies from $hostname$. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "hostname": {
+        "content": "$1",
+        "placeholder": "sub.domain.com"
+      }
+    }
+  },
+  "reasonCleanCookieExpiredRestart": {
+    "message": "Delvis rensning vid omstart på grund av utgångna cookies från $hostname$.",
+    "description": "Partial clean because of expired cookies from $hostname$ on restart. Found in Activity Log Detailed Entries.",
     "placeholders": {
       "hostname": {
         "content": "$1",
@@ -726,6 +934,34 @@
       "hostname": {
         "content": "$1",
         "example": "sub.google.com"
+      }
+    }
+  },
+  "reasonCleanPartitionedThirdParty": {
+    "message": "Rensa eftersom $cookieDomain$ är en partitionerad (CHIPS) tredjepartscookie lagrad under $partition$ men inte själv är vitlistad",
+    "description": "Clean because $cookieDomain$ is a third-party partitioned (CHIPS) cookie stored under $partition$ but is not itself whitelisted. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "cookieDomain": {
+        "content": "$1",
+        "example": ".doubleclick.net"
+      },
+      "partition": {
+        "content": "$2",
+        "example": "youtube.com"
+      }
+    }
+  },
+  "reasonCleanFirstPartyOnly": {
+    "message": "Rensa eftersom $partition$ endast behåller förstapartscookies ($cookieDomain$ är en partitionerad cookie från en annan webbplats)",
+    "description": "Clean because the partition site is set to keep first-party cookies only. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "cookieDomain": {
+        "content": "$1",
+        "example": "youtube.com"
+      },
+      "partition": {
+        "content": "$2",
+        "example": "x.com"
       }
     }
   },
@@ -899,6 +1135,10 @@
     "message": "Visa antal cookies för den domänen över ikonen",
     "description": "Show Number of Cookies for that Domain over the Icon"
   },
+  "siteDataEmptyOnEnable": {
+    "message": "Rensa befintlig data för nyligen aktiverade typer av surfdata",
+    "description": "Clean Existing Data for Newly Enabled Browsing Data Types"
+  },
   "siteDataText": {
     "message": "Webbplatsens data",
     "description": "Site Data. Found in Activity Log Summary and Notifications."
@@ -988,5 +1228,69 @@
   "whiteListWordText": {
     "message": "Vitlista",
     "description": "Whitelist"
+  },
+  "setupRequiredText": {
+    "message": "Du måste göra ett val. Cookie AutoDelete rensar ingenting förrän du har valt.",
+    "description": "A choice is required. Cookie AutoDelete will not clean anything until you choose."
+  },
+  "setupCleanAllTitle": {
+    "message": "Rensa allt",
+    "description": "Clean everything"
+  },
+  "setupCleanAllDescription": {
+    "message": "Så fort du stänger en flik tas cookies bort för alla webbplatser som inte är öppna. Du loggas ut från dina konton.",
+    "description": "As soon as you close a tab, cookies are deleted for every site that is not open. You will be signed out of your accounts."
+  },
+  "setupChooseTitle": {
+    "message": "Välj först vad du vill behålla",
+    "description": "Choose what to keep first"
+  },
+  "setupChooseDescription": {
+    "message": "Välj de webbplatser där du vill förbli inloggad. Allt annat rensas som i \"Rensa allt\".",
+    "description": "Pick the sites you want to stay signed in to. Everything else is cleaned as in \"Clean everything\"."
+  },
+  "setupBackText": {
+    "message": "Tillbaka",
+    "description": "Back"
+  },
+  "setupOpenNowText": {
+    "message": "Öppna just nu",
+    "description": "Open now"
+  },
+  "setupKnownText": {
+    "message": "Kända tjänster hittades",
+    "description": "Known services found"
+  },
+  "setupSearchText": {
+    "message": "Sök andra webbplatser",
+    "description": "Search other sites"
+  },
+  "setupKeepButton": {
+    "message": "Behåll valda webbplatser och börja rensa",
+    "description": "Keep the selected sites and start cleaning"
+  },
+  "setupDeleteNote": {
+    "message": "Cookies för alla andra webbplatser tas bort.",
+    "description": "Cookies of all other sites will be deleted."
+  },
+  "setupPendingText": {
+    "message": "Konfigurationen är inte klar. Inga cookies tas bort förrän du har valt.",
+    "description": "Setup is not finished. No cookies are deleted until you choose."
+  },
+  "setupFinishText": {
+    "message": "Slutför konfigurationen",
+    "description": "Finish setup"
+  },
+  "setupReadError": {
+    "message": "Det gick inte att läsa dina cookies. Ladda om sidan och försök igen.",
+    "description": "Could not read your cookies. Reload this page to try again."
+  },
+  "setupSaveError": {
+    "message": "Det gick inte att spara ditt val. Ladda om sidan och försök igen.",
+    "description": "Could not save your choice. Reload this page and try again."
+  },
+  "setupWildcardNote": {
+    "message": "example.com behåller den adressen och www.example.com. *.example.com behåller även alla andra underdomäner, till exempel mail.example.com.",
+    "description": "Difference between a domain and its wildcard"
   }
 }

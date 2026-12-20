@@ -11,6 +11,46 @@
     "message": "Ενεργοποίηση αυτόματου καθαρισμού",
     "description": "Enable Automatic Cleaning"
   },
+  "activityLogSiteDataDomainsText": {
+    "message": "Εκτελέστηκε εκκαθάριση $siteData$ για: $domains$",
+    "description": "Invoked cleanup of $siteData$ for: $domains$. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "siteData": {
+        "content": "$1",
+        "example": "Cache (translated version)"
+      },
+      "domains": {
+        "content": "$2",
+        "example": "example.com, github.com"
+      }
+    }
+  },
+  "addNewExpressionNotification": {
+    "message": "Προσθήκη του $expression$ στον τύπο λίστας $listType$ στον χώρο αποθήκευσης cookie $cookieStore$.",
+    "description": "Adding $expression$ to list type $listType$ under cookie store $cookieStore$. Used in notification when right-click action was performed.",
+    "placeholders": {
+      "expression": {
+        "content": "$1",
+        "example": "example.com"
+      },
+      "listType": {
+        "content": "$2",
+        "example": "WHITE"
+      },
+      "cookieStore": {
+        "content": "$3",
+        "example": "'default' -or- 'firefox-container-1 (Personal)'"
+      }
+    }
+  },
+  "addNewExpressionNotificationFailed": {
+    "message": "Δεν ήταν δυνατή η λήψη του τομέα προς προσθήκη από το σημείο όπου έγινε δεξί κλικ.",
+    "description": "Could not fetch domain to add from where right-click was issued."
+  },
+  "addNewExpressionNotificationIgnore": {
+    "message": "Αν η έκφραση υπάρχει ήδη, θα αγνοηθεί.",
+    "description": "If expression already exists, this will be ignored. Used in notification when right-click action was performed."
+  },
   "autoDeleteDisabledText": {
     "message": "Η αυτόματη καθαριότητα απενεργοποιήθηκε",
     "description": "Auto-clean disabled"
@@ -19,9 +59,41 @@
     "message": "Η αυτόματη καθαριότητα ενεργοποιήθηκε",
     "description": "Auto-clean enabled"
   },
+  "browsingDataNoEmptyWarning": {
+    "message": "ΠΡΟΕΙΔΟΠΟΙΗΣΗ: Τα υπάρχοντα δεδομένα ιστοτόπων ΔΕΝ θα καθαριστούν όταν ενεργοποιείται ένας νέος τύπος. ΔΕΝ μπορούμε να καθαρίσουμε υπάρχοντα δεδομένα μέχρι να γίνει τουλάχιστον μία επίσκεψη στον τομέα τους, ακόμη και για ανεπιθύμητους τομείς.",
+    "description": "WARNING:  Existing site data types will NOT be cleaned when newly enabled. We will NOT be able to clean any of the existing data until its domain has been visited at least once, including from unwanted domains. Found in CAD Settings"
+  },
+  "browsingDataWarning": {
+    "message": "ΠΡΟΕΙΔΟΠΟΙΗΣΗ: Με την ενεργοποίηση οποιασδήποτε από τις παρακάτω επιλογές καθαρισμού δεδομένων ιστοτόπων θα διαγραφούν ΟΛΑ τα υπάρχοντα δεδομένα αυτού του τύπου.",
+    "description": "WARNING: Upon enabling any of the following site data cleanup options, ALL existing data for that type will be cleared. Found in CAD Settings"
+  },
+  "cacheCleanupText": {
+    "message": "Ενεργοποίηση καθαρισμού προσωρινής μνήμης (Firefox 78+, Chrome 74+)",
+    "description": "Enable Cache Cleanup (Firefox 78+, Chrome 74+). Found in CAD Settings."
+  },
+  "cacheText": {
+    "message": "Προσωρινή μνήμη",
+    "description": "Cache. Primarily used in notifications."
+  },
+  "fileSystemsText": {
+    "message": "Σύστημα αρχείων",
+    "description": "File System. Primarily used in notifications and the activity log."
+  },
+  "fileSystemsCleanupText": {
+    "message": "Ενεργοποίηση καθαρισμού συστήματος αρχείων (Chrome 74+)",
+    "description": "Enable File System Cleanup (Chrome 74+). Found in CAD Settings."
+  },
   "chromeDebugMode": {
     "message": "Βεβαιωθείτε ότι η \"Λειτουργία προγραμματιστή\" είναι ενεργοποιημένη και, στη συνέχεια, κάντε κλικ στην \"σελίδα φόντου\" στην ενότητα Επιθεώρηση προβολής.",
     "description": "Ensure 'Developer Mode' is enabled, then click on 'background page' under Inspect View. This is shown if debug mode is enabled."
+  },
+  "cleanDiscardedText": {
+    "message": "Ενεργοποίηση καθαρισμού για καρτέλες που απορρίφθηκαν/αποφορτώθηκαν",
+    "description": "Enable Cleanup for Discarded/Unloaded Tabs. Found in Settings."
+  },
+  "cleanExpiredCookiesText": {
+    "message": "Εκκαθάριση όλων των ληγμένων cookie",
+    "description": "Clean All Expired Cookies. Found in Settings."
   },
   "cleanIgnoringOpenTabsText": {
     "message": "Καθαρίστε, συμπεριλάβετε ανοιχτές καρτέλες",
@@ -51,6 +123,62 @@
     "message": "Κάντε κλικ στην καρτέλα Console",
     "description": "Click on the Console Tab. Found after enabling debug mode."
   },
+  "containerSiteDataWarning": {
+    "message": "ΠΡΟΕΙΔΟΠΟΙΗΣΗ: Η χρήση των καρτελών-περιεκτών μαζί με οποιονδήποτε από τους παραπάνω πρόσθετους καθαρισμούς δεδομένων περιήγησης μπορεί να έχει ανεπιθύμητες παρενέργειες λόγω περιορισμών του API του προγράμματος περιήγησης. Οι τύποι δεδομένων ιστοτόπου, εκτός από τα cookie, διαγράφονται ανά όνομα κεντρικού υπολογιστή για ΟΛΟΥΣ τους περιέκτες.",
+    "description": "WARNING: Enabling Container Tabs with any of the additional browsing data cleanups above may cause unwanted side effects due to browser API limitations. Site data types, with the exception of cookies, will be cleared by hostname for ALL containers. Found in CAD Settings."
+  },
+  "contextMenusParentClean": {
+    "message": "Μενού χειροκίνητου καθαρισμού",
+    "description": "Manual Cleaning Menu. Shown on right-clicks of Page/Browser Action."
+  },
+  "contextMenusParentExpression": {
+    "message": "Μενού προσθήκης τομέα/έκφρασης",
+    "description": "Add Domain/Expression Menu. Shown on right-clicks of Page/Link/Selection."
+  },
+  "contextMenusSelectedDomainLink": {
+    "message": "Μόνο για τον τομέα του επιλεγμένου συνδέσμου",
+    "description": "For domain only of selected link. Shown in right-click menu."
+  },
+  "contextMenusSelectedDomainPage": {
+    "message": "Μόνο για τον τομέα της επιλεγμένης σελίδας",
+    "description": "For domain only of selected page. Shown in right-click menu."
+  },
+  "contextMenusSelectedDomainText": {
+    "message": "Μόνο για τον τομέα του επιλεγμένου κειμένου: $selected$",
+    "description": "For domain only of selected text: $selected$. Shown in right-click menu.",
+    "placeholders": {
+      "selected": {
+        "content": "$1",
+        "example": "github.com"
+      }
+    }
+  },
+  "contextMenusSelectedSubdomainLink": {
+    "message": "Για όλους τους υποτομείς με τον τομέα του επιλεγμένου συνδέσμου",
+    "description": "For all subdomains with domain of selected link. Shown in right-click menu."
+  },
+  "contextMenusSelectedSubdomainPage": {
+    "message": "Για όλους τους υποτομείς με τον τομέα της επιλεγμένης σελίδας",
+    "description": "For all subdomains with domain of selected page. Shown in right-click menu."
+  },
+  "contextMenusSelectedSubdomainText": {
+    "message": "Για όλους τους υποτομείς με τον τομέα του επιλεγμένου κειμένου: $selected$",
+    "description": "For all subdomains with domain of selected text: $selected$. Shown in right-click menu.",
+    "placeholders": {
+      "selected": {
+        "content": "$1",
+        "example": "github.com"
+      }
+    }
+  },
+  "contextualIdentitiesAutoRemoveText": {
+    "message": "Ενεργοποίηση αυτόματης αφαίρεσης της λίστας εκφράσεων όταν αφαιρείται ο περιέκτης της.",
+    "description": "Enable Automatic Removal of Expression List when its Container is Removed. Only in Firefox."
+  },
+  "contextualIdentitiesEnabledText": {
+    "message": "Ενεργοποίηση υποστήριξης για καρτέλες-περιέκτες",
+    "description": "Enable Support for Container Tabs. Currently only in Firefox."
+  },
   "contributeText": {
     "message": "Συνεισφορά",
     "description": "Contribute"
@@ -63,6 +191,10 @@
     "message": "Συντελεστής",
     "description": "Contributors"
   },
+  "cookiesText": {
+    "message": "Cookie",
+    "description": "Cookies. Primarily used in popup via alternate clean action dropdown."
+  },
   "cookieCleanupIgnoreOpenTabsText": {
     "message": "Εκτελέστε εκκαθάριση τώρα, συμπεριλάβετε τομείς από ανοιχτές καρτέλες",
     "description": "Run cleanup now, include cookies from open tabs. This is shown on mouseover from the available dropdown buttons."
@@ -71,9 +203,59 @@
     "message": "Εκτελέστε εκκαθάριση τώρα, εξαιρέστε τομείς από ανοιχτές καρτέλες",
     "description": "Run cleanup now, exclude domains from open tabs. This is shown on mouseover on the button."
   },
+  "copyDebugSettingText": {
+    "message": "Οι τρέχουσες ρυθμίσεις σας. Αν χρειαστεί, αντιγράψτε και επικολλήστε τις στο GitHub Issue.",
+    "description": "Your current settings.  If necessary, copy and paste this into the GitHub Issue."
+  },
+  "copyDebugSystemText": {
+    "message": "Οι πληροφορίες του συστήματός σας. Αντιγράψτε και επικολλήστε τις στην αντίστοιχη ενότητα του GitHub Issue.",
+    "description": "Your System Info.  Copy and paste into the relevant section of the GitHub Issue."
+  },
+  "copyFailedText": {
+    "message": "Η αντιγραφή απέτυχε. Δοκιμάστε να επιλέξετε και να αντιγράψετε το κείμενο χειροκίνητα.",
+    "description": "Copy failed.  Try manually selecting and copying the text.  Shown after a failed attempt to write text to clipboard."
+  },
+  "copySuccessText": {
+    "message": "Η αντιγραφή ολοκληρώθηκε!",
+    "description": "Copied successfully!  Shows after a successful text copy to clipboard."
+  },
+  "copyToClipboardText": {
+    "message": "Αντιγραφή στο πρόχειρο",
+    "description": "Copy to Clipboard.  Shown in a button to take action upon click."
+  },
+  "createDefaultExpressionOptionsText": {
+    "message": "Δημιουργία προεπιλεγμένων επιλογών έκφρασης",
+    "description": "Create Default Expression Options. Used in 'List of Expressions'"
+  },
+  "currentContainerInfo": {
+    "message": "Τρέχων επιλεγμένος περιέκτης: $ID$ ( $Name$ )",
+    "description": "Current Container Selected: $ID$ ( $Name ). Found in List of Expressions only if Firefox containers enabled.",
+    "placeholders": {
+      "ID": {
+        "content": "$1",
+        "example": "firefox-container-1"
+      },
+      "Name": {
+        "content": "$2",
+        "example": "Personal (whatever the user has named the container) - or - translated version of 'Invalid Container'"
+      }
+    }
+  },
   "debugMode": {
     "message": "Ενεργοποίηση λειτουργίας εντοπισμού σφαλμάτων (Πρόσθετες έξοδοι κονσόλας)",
     "description": "Enable Debug Mode (Additional Console Outputs). Found in CAD Settings."
+  },
+  "debugTitle": {
+    "message": "Πληροφορίες αποσφαλμάτωσης",
+    "description": "Debug Information.  Header shown on About page."
+  },
+  "defaultText": {
+    "message": "Προεπιλογή",
+    "description": "Default. Used in List of Expression in Firefox for Default / No Container."
+  },
+  "defaultContainerText": {
+    "message": "Χωρίς περιέκτη",
+    "description": "No Container. This will be in brackets. Used in List of Expression in Firefox for Default / No Container"
   },
   "defaultSettingsText": {
     "message": "Επαναφορά προεπιλεγμένων ρυθμίσεων",
@@ -95,6 +277,10 @@
     "message": "Έκφραση τομέα",
     "description": "Domain Expression"
   },
+  "domainPlaceholderText": {
+    "message": "example.com, subdomain.example.com, *.example.com, /(^|.)example\\.com/",
+    "description": "Domain Expression Example. For this one we'll keep the string as is.  Kept for historical purposes."
+  },
   "dropdownAdditionalCleaningOptions": {
     "message": "Εναλλαγή του αναπτυσσόμενου μενού πρόσθετων ενεργειών καθαρισμού",
     "description": "(Screen-readers only) - Toggle Additional Cleaning Actions Dropdown"
@@ -110,6 +296,10 @@
   "enableCleanupLogText": {
     "message": "Ενεργοποίηση καταγραφής και μετρητή καθαρισμού",
     "description": "Enable Cleanup Log and Counter"
+  },
+  "enableContextMenus": {
+    "message": "Ενεργοποίηση μενού περιβάλλοντος (μενού δεξιού κλικ)",
+    "description": "Enable Context Menus (Right-Click Menu). Shown in CAD Settings"
   },
   "enableGreyListCleanup": {
     "message": "Ενεργοποίηση Greylist Cleanup στην επανεκκίνηση του προγράμματος περιήγησης",
@@ -159,6 +349,16 @@
     "message": "Greylist",
     "description": "Greylist"
   },
+  "groupExpressionDefaultNotice": {
+    "message": "Ψάχνετε να ορίσετε προεπιλεγμένες επιλογές για νέες εκφράσεις; Βελτιώθηκε και έγινε και η ίδια επιλογή έκφρασης! Επισκεφτείτε το $listExpression$ για να ξεκινήσετε!",
+    "description": "Looking to set default expression options for new expressions?  It has been enhanced to be an expression option itself!  Visit $listExpression$ to get started!  Shown in Settings",
+    "placeholders": {
+      "listExpression": {
+        "content": "$1",
+        "example": "List of Expressions <- the translated version"
+      }
+    }
+  },
   "importCoreSettingsFailed": {
     "message": "Αποτυχία εισαγωγής βασικών ρυθμίσεων - Βρέθηκε άγνωστη ρύθμιση",
     "description": "Import Core Settings Failed - Found unknown setting"
@@ -166,6 +366,16 @@
   "importCoreSettingsText": {
     "message": "Εισαγωγή βασικών ρυθμίσεων...",
     "description": "Import Core Settings... Found in CAD Settings."
+  },
+  "importFileNotFound": {
+    "message": "Το αρχείο δεν βρέθηκε: $filename$",
+    "description": "File not found: $filename$.  Found in List of Expressions and CAD Settings.",
+    "placeholders": {
+      "filename": {
+        "content": "$1",
+        "example": "filename.json"
+      }
+    }
   },
   "importFileTypeInvalid": {
     "message": "Το αρχείο που δίνεται δεν είναι τύπος που χειριζόμαστε",
@@ -175,6 +385,20 @@
     "message": "Το αρχείο που δόθηκε απέτυχε επικύρωση",
     "description": "File given failed validation"
   },
+  "importInvalidExpressions": {
+    "message": "Εντοπίστηκαν μη έγκυρες εκφράσεις στο εισαγόμενο αρχείο. Σημειώνονται παρακάτω με την αιτία. Ελέγξτε και διορθώστε τα σφάλματα στο αρχείο και δοκιμάστε ξανά την εισαγωγή.",
+    "description": "Detected invalid expression(s) from file import. They are noted below with its reason. Check and fix any errors in that file and try importing again. Found in List of Expressions when imported file as expressions that aren't valid."
+  },
+  "importListNotArray": {
+    "message": "Το $identifier$ δεν έχει μορφή λίστας πίνακα.",
+    "description": "$identifier$ is not formatted as an array list.  Found in List of Expressions during import validation.",
+    "placeholders": {
+      "identifier": {
+        "content": "$1",
+        "example": "jsonObjectKey"
+      }
+    }
+  },
   "importMissingKey": {
     "message": "Λείπει αναγνωριστικό",
     "description": "Missing identifier"
@@ -183,17 +407,155 @@
     "message": "Εισαγωγή εκφράσεων...",
     "description": "Import Expressions... Found in List of Expressions."
   },
+  "importValidExpressions": {
+    "message": "Προστέθηκαν με επιτυχία $num$ εκφράσεις από το εισαγόμενο αρχείο: $filename$.",
+    "description": "Successfully added $num$ expression(s) from imported file: $filename$.  Found in List of Expressions after successful valid expressions from import.",
+    "placeholders": {
+      "num": {
+        "content": "$1",
+        "example": "5"
+      },
+      "filename": {
+        "content": "$2",
+        "example": "filename.json"
+      }
+    }
+  },
+  "indexedDBCleanupText": {
+    "message": "Ενεργοποίηση καθαρισμού IndexedDB (Firefox 77+, Chrome 74+)",
+    "description": "Enable IndexedDB Cleanup (Firefox 77+, Chrome 74+). Found in CAD Settings."
+  },
+  "indexedDBText": {
+    "message": "IndexedDB",
+    "description": "IndexedDB. Primarily used in notifications."
+  },
+  "inputErrorComma": {
+    "message": "Τα κόμματα επιτρέπονται μόνο σε κανονικές εκφράσεις.",
+    "description": "Commas are only allowed in Regular Expressions. Found in editing expression errors."
+  },
+  "inputErrorEmpty": {
+    "message": "Η αναθεωρημένη έκφραση δεν μπορεί να είναι κενή!",
+    "description": "Revised expression cannot be empty!  Found in editing expression errors."
+  },
+  "inputErrorRegExp": {
+    "message": "Η κανονική έκφραση δεν είναι έγκυρη. $RegexError$",
+    "description": "Regular Expression is not valid. <Error from new RegExp()>. Found in editing expression errors.",
+    "placeholders": {
+      "RegexError": {
+        "content": "$1",
+        "example": "SyntaxError:  unterminated character class."
+      }
+    }
+  },
+  "inputErrorSlashEndMissingStart": {
+    "message": "Εντοπίστηκε κάθετος στο τέλος, αλλά λείπει η αρχική κάθετος της κανονικής έκφρασης. Αφαιρέστε την τελική κάθετο για τομείς.",
+    "description": "End slash detected, but missing start slash for Regular Expression. Remove end slash for domains. Found in editing expression errors."
+  },
+  "inputErrorSlashStartMissingEnd": {
+    "message": "Εντοπίστηκε κάθετος στην αρχή, αλλά λείπει η τελική κάθετος της κανονικής έκφρασης.",
+    "description": "Start slash detected, but missing end slash for Regular Expression. Found in editing expression errors."
+  },
+  "inputErrorSpace": {
+    "message": "Δεν επιτρέπονται κενά στα ονόματα κεντρικών υπολογιστών.",
+    "description": "Spaces are not allowed in hostnames. Found in editing expression errors."
+  },
+  "inputAddSuccess": {
+    "message": "Προστέθηκαν με επιτυχία $num$ εκφράσεις με τύπο $listType$ στην τρέχουσα ενεργή λίστα.",
+    "description": "Successfully added $num$ expression(s) to $listType$ Type in the currently active list.  Found in List of Expressions after successful inputs.",
+    "placeholders": {
+      "num": {
+        "content": "$1",
+        "example": "5"
+      },
+      "listType": {
+        "content": "$2",
+        "example": "GreyList"
+      }
+    }
+  },
+  "invalidNewExpressions": {
+    "message": "Εντοπίστηκαν μη έγκυρες νέες εκφράσεις. Σημειώνονται παρακάτω με την αιτία και παρέμειναν επάνω για επεξεργασία.",
+    "description": "Detected invalid new expression(s). They are noted below with its reason and have been kept above for editing. Found in List of Expressions Settings Page."
+  },
   "keepAllCookiesText": {
     "message": "Διατηρήστε όλα τα cookie",
     "description": "Keep All Cookies. Found in Expression Options. For Whitelist entries."
+  },
+  "keepAllCookiesGreyText": {
+    "message": "Διατήρηση όλων των cookie μέχρι την επανεκκίνηση",
+    "description": "Keep All Cookies until restart. Found in Expression Options. For Greylist entries."
+  },
+  "cookiesToKeepText": {
+    "message": "Cookie προς διατήρηση",
+    "description": "Label for the cookie-keeping policy dropdown. Found in Expression Options."
+  },
+  "keepFirstPartyOnlyText": {
+    "message": "Μόνο cookie πρώτου μέρους",
+    "description": "Keep only first-party cookies; delete cross-site partitioned (CHIPS) cookies. For Whitelist entries. Found in Expression Options."
+  },
+  "keepFirstPartyOnlyGreyText": {
+    "message": "Μόνο cookie πρώτου μέρους μέχρι την επανεκκίνηση",
+    "description": "Greylist variant of keepFirstPartyOnlyText. Found in Expression Options."
+  },
+  "keepSelectedCookiesText": {
+    "message": "Διατήρηση επιλεγμένων cookie…",
+    "description": "Keep only the individually selected cookie names. For Whitelist entries. Found in Expression Options."
+  },
+  "keepSelectedCookiesGreyText": {
+    "message": "Διατήρηση επιλεγμένων cookie μέχρι την επανεκκίνηση…",
+    "description": "Greylist variant of keepSelectedCookiesText. Found in Expression Options."
+  },
+  "keepCacheText": {
+    "message": "Διατήρηση προσωρινής μνήμης",
+    "description": "Keep Cache. Found in Expression Options. For Whitelist entries."
+  },
+  "keepCacheGreyText": {
+    "message": "Διατήρηση προσωρινής μνήμης μέχρι την επανεκκίνηση",
+    "description": "Keep Cache until restart. Found in Expression Options. For Greylist entries."
   },
   "keepDefaultIcon": {
     "message": "Διατηρήστε τα προεπιλεγμένα εικονίδια σε όλους τους τύπους λιστών",
     "description": "Keep Default Icons on all list types. Disabled: keep blue icon, grey for automatic cleaning disabled. Enabled: red/yellow/blue depending on matching expressions in list."
   },
+  "keepIndexedDBText": {
+    "message": "Διατήρηση IndexedDB",
+    "description": "Keep IndexedDB. Found in Expression Options. For Whitelist entries."
+  },
+  "keepIndexedDBGreyText": {
+    "message": "Διατήρηση IndexedDB μέχρι την επανεκκίνηση",
+    "description": "Keep IndexedDB until restart. Found in Expression Options. For Greylist entries."
+  },
   "keepLocalstorageText": {
     "message": "Διατηρήστε το LocalStorage",
     "description": "Keep LocalStorage. Found in Expression Options. For Whitelist entries."
+  },
+  "keepLocalstorageGreyText": {
+    "message": "Διατήρηση LocalStorage μέχρι την επανεκκίνηση",
+    "description": "Keep LocalStorage until restart. Found in Expression Options. For Greylist entries."
+  },
+  "keepPluginDataText": {
+    "message": "Διατήρηση δεδομένων προσθέτων",
+    "description": "Keep Plugin Data. Found in Expression Options. For Whitelist entries."
+  },
+  "keepPluginDataGreyText": {
+    "message": "Διατήρηση δεδομένων προσθέτων μέχρι την επανεκκίνηση",
+    "description": "Keep Plugin Data until restart. Found in Expression Options. For Greylist entries."
+  },
+  "keepFileSystemsText": {
+    "message": "Διατήρηση συστήματος αρχείων",
+    "description": "Keep File System. Found in Expression Options. For Whitelist entries."
+  },
+  "keepFileSystemsGreyText": {
+    "message": "Διατήρηση συστήματος αρχείων μέχρι την επανεκκίνηση",
+    "description": "Keep File System until restart. Found in Expression Options. For Greylist entries."
+  },
+  "keepServiceWorkersText": {
+    "message": "Διατήρηση Service Workers",
+    "description": "Keep Service Workers. Found in Expression Options. For Whitelist entries."
+  },
+  "keepServiceWorkersGreyText": {
+    "message": "Διατήρηση Service Workers μέχρι την επανεκκίνηση",
+    "description": "Keep Service Workers until restart. Found in Expression Options. For Greylist entries."
   },
   "keepText": {
     "message": "Διατήρηση",
@@ -202,6 +564,186 @@
   "listTypeText": {
     "message": "Είδος λίστας",
     "description": "List Type"
+  },
+  "localStorageCleanupText": {
+    "message": "Ενεργοποίηση καθαρισμού LocalStorage (Firefox 58+, Chrome 74+)",
+    "description": "Enable LocalStorage Cleanup (Firefox 58+, Chrome 74+). Found in CAD Settings."
+  },
+  "localStorageText": {
+    "message": "LocalStorage",
+    "description": "LocalStorage. Primarily used in notifications."
+  },
+  "manualActionNotification": {
+    "message": "Ειδοποίηση χειροκίνητης ενέργειας",
+    "description": "Manual Action Notification - used as Notification Title."
+  },
+  "manualCleanError": {
+    "message": "Δεν είναι δυνατός ο καθαρισμός $siteData$ για την καρτέλα:",
+    "description": "$siteData$ cannot be cleaned for tab:. Shown as notification if manual clean cookies cannot be done.",
+    "placeholders": {
+      "siteData": {
+        "content": "$1",
+        "example": "Cookies"
+      }
+    }
+  },
+  "manualCleanNothing": {
+    "message": "Δεν βρέθηκαν $siteData$ προς καθαρισμό στο $url$.",
+    "description": "No $siteData$ were found for cleaning on $url$. Used in notification after manual clean.",
+    "placeholders": {
+      "siteData": {
+        "content": "$1",
+        "example": "Cookies"
+      },
+      "url": {
+        "content": "$2",
+        "example": "example.com"
+      }
+    }
+  },
+  "manualCleanRemoved": {
+    "message": "Αφαιρέθηκαν $deleted$ από $total$.",
+    "description": "Removed $deleted$ of $total$. Used as part of success notification on manual clean.",
+    "placeholders": {
+      "deleted": {
+        "content": "$1",
+        "example": "5"
+      },
+      "total": {
+        "content": "$2",
+        "example": "5"
+      }
+    }
+  },
+  "manualCleanSiteDataAll": {
+    "message": "Εκκαθάριση όλων για αυτόν τον τομέα",
+    "description": "Clean All for this domain. Found in Popup clean dropdown menu."
+  },
+  "manualCleanSiteDataAllDomain": {
+    "message": "Διαγραφή όλων των δεδομένων ιστοτόπου για το $domain$",
+    "description": "Clear all site data for $domain$. Found in Popup clean dropdown menu as mouseover.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "example.com"
+      }
+    }
+  },
+  "manualCleanSiteDataCache": {
+    "message": "Εκκαθάριση προσωρινής μνήμης για αυτόν τον τομέα",
+    "description": "Clean Cache for this domain. Found in Popup clean dropdown menu."
+  },
+  "manualCleanSiteDataCacheDomain": {
+    "message": "Διαγραφή όλης της προσωρινής μνήμης για το $domain$",
+    "description": "Clear all Cache for $domain$. Found in Popup clean dropdown menu as mouseover.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "example.com"
+      }
+    }
+  },
+  "manualCleanSiteDataCookies": {
+    "message": "Εκκαθάριση cookie για αυτόν τον τομέα",
+    "description": "Clean Cookies for this domain. Found in Popup clean dropdown menu."
+  },
+  "manualCleanSiteDataCookiesDomain": {
+    "message": "Διαγραφή όλων των cookie για το $domain$",
+    "description": "Clear all Cookies for $domain$. Found in Popup clean dropdown menu as mouseover.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "example.com"
+      }
+    }
+  },
+  "manualCleanSiteDataIndexedDB": {
+    "message": "Εκκαθάριση IndexedDB για αυτόν τον τομέα",
+    "description": "Clean IndexedDB for this domain. Found in Popup clean dropdown menu."
+  },
+  "manualCleanSiteDataIndexedDBDomain": {
+    "message": "Διαγραφή όλου του IndexedDB για το $domain$",
+    "description": "Clear all IndexedDB for $domain$. Found in Popup clean dropdown menu as mouseover.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "example.com"
+      }
+    }
+  },
+  "manualCleanSiteDataLocalStorage": {
+    "message": "Εκκαθάριση LocalStorage για αυτόν τον τομέα",
+    "description": "Clean LocalStorage for this domain. Found in Popup clean dropdown menu."
+  },
+  "manualCleanSiteDataLocalStorageDomain": {
+    "message": "Διαγραφή όλου του LocalStorage για το $domain$",
+    "description": "Clear all LocalStorage for $domain$. Found in Popup clean dropdown menu as mouseover.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "example.com"
+      }
+    }
+  },
+  "manualCleanSiteDataPluginData": {
+    "message": "Εκκαθάριση δεδομένων προσθέτων για αυτόν τον τομέα",
+    "description": "Clean Plugin Data for this domain. Found in Popup clean dropdown menu."
+  },
+  "manualCleanSiteDataPluginDataDomain": {
+    "message": "Διαγραφή όλων των δεδομένων προσθέτων για το $domain$",
+    "description": "Clear all Plugin Data for $domain$. Found in Popup clean dropdown menu as mouseover.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "example.com"
+      }
+    }
+  },
+  "manualCleanSiteDataFileSystems": {
+    "message": "Εκκαθάριση συστήματος αρχείων για αυτόν τον τομέα",
+    "description": "Clean File System for this domain. Found in Popup clean dropdown menu."
+  },
+  "manualCleanSiteDataFileSystemsDomain": {
+    "message": "Διαγραφή όλου του συστήματος αρχείων για το $domain$",
+    "description": "Clear all File System for $domain$. Found in Popup clean dropdown menu as mouseover.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "google.com"
+      }
+    }
+  },
+  "manualCleanSiteDataServiceWorkers": {
+    "message": "Εκκαθάριση Service Workers για αυτόν τον τομέα",
+    "description": "Clean Service Workers for this domain. Found in Popup clean dropdown menu."
+  },
+  "manualCleanSiteDataServiceWorkersDomain": {
+    "message": "Διαγραφή όλων των Service Workers για το $domain$",
+    "description": "Clear all Service Workers for $domain$. Found in Popup clean dropdown menu as mouseover.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "example.com"
+      }
+    }
+  },
+  "manualCleanSuccess": {
+    "message": "Αποτέλεσμα καθαρισμού $siteData$ στο $url$:",
+    "description": "Cleanup for $siteData$ on $url$ result:  Shown as notification after successful manual cleaning.",
+    "placeholders": {
+      "siteData": {
+        "content": "$1",
+        "example": "Cookies"
+      },
+      "url": {
+        "content": "$2",
+        "example": "example.com"
+      }
+    }
+  },
+  "manualNotificationsText": {
+    "message": "Εμφάνιση ειδοποίησης από χειροκίνητους καθαρισμούς δεδομένων ιστοτόπου",
+    "description": "Show Notification from Manual Site Data Cleanups. Found in settings"
   },
   "matchedDomainExpressionText": {
     "message": "Αντιστοιχισμένη έκφραση τομέα",
@@ -215,6 +757,10 @@
     "message": "λεπτά",
     "description": "minute(s)"
   },
+  "missingContainerText": {
+    "message": "ΜΗ ΕΓΚΥΡΟΣ ΠΕΡΙΕΚΤΗΣ",
+    "description": "INVALID CONTAINER. Shown when a CAD list exists but cannot link id to available containers (Firefox)."
+  },
   "noCleanupLogText": {
     "message": "Δεν βρέθηκαν αρχεία καταγραφής εκκαθάρισης",
     "description": "No Cleanup Logs Found"
@@ -227,6 +773,10 @@
     "message": "Τα αρχεία καταγραφής εκκαθάρισης δεν θα δημιουργηθούν για καρτέλες στην ιδιωτική περιήγηση / ανώνυμη περιήγηση / InPrivate.",
     "description": "Cleanup Logs will not be generated for tabs in Private Browsing / Incognito / InPrivate."
   },
+  "noSearchExpressionsFound": {
+    "message": "Δεν βρέθηκαν εκφράσεις από την παραπάνω αναζήτηση.",
+    "description": "No expressions found from search above.  Found in List of Expressions."
+  },
   "noRulesText": {
     "message": "Δεν αντιστοιχούν κανόνες σε αυτόν τον τομέα.",
     "description": "No rules matched this domain"
@@ -234,6 +784,24 @@
   "noneText": {
     "message": "Κανένα",
     "description": "None"
+  },
+  "notificationContent": {
+    "message": "Ορισμένα δεδομένα ιστοτόπου, μεταξύ των οποίων $Num$ cookie, αφαιρέθηκαν από $total$ τομείς, όπως: $Websites$",
+    "description": "Some site data, including 123 Cookie(s), removed from 8 domain(s), including: google.com, facebook.com",
+    "placeholders": {
+      "num": {
+        "content": "$1",
+        "example": "123"
+      },
+      "total": {
+        "content": "$2",
+        "example": "8"
+      },
+      "websites": {
+        "content": "$3",
+        "example": "google.com, facebook.com"
+      }
+    }
   },
   "notificationDisabledText": {
     "message": "Η ειδοποίηση απενεργοποιήθηκε",
@@ -247,9 +815,17 @@
     "message": "Τα cookies διαγράφθηκαν!",
     "description": "Cookies were deleted!  Used in Notification Title."
   },
+  "notificationTitleSiteData": {
+    "message": "Έγινε αφαίρεση δεδομένων ιστοτόπου!",
+    "description": "Site Data Removal Triggered!  Used in Notification Title."
+  },
   "notifyCookieCleanupDelayText": {
     "message": "Διάρκεια για ειδοποιήσεις",
     "description": "Duration for Notifications"
+  },
+  "notifyCookieCleanUpText": {
+    "message": "Εμφάνιση ειδοποίησης μετά τον αυτόματο καθαρισμό",
+    "description": "Show Notification After Automatic Cleanup. Found in settings."
   },
   "oldReleasesText": {
     "message": "Οι παλαιότερες σημειώσεις έκδοσης μπορούν να προβληθούν στο διαδίκτυο στη διεύθυνση",
@@ -263,6 +839,14 @@
     "message": "Επιλογές",
     "description": "Options"
   },
+  "pluginDataCleanupText": {
+    "message": "Ενεργοποίηση καθαρισμού δεδομένων προσθέτων (Firefox 78+, Chrome 74+)",
+    "description": "Enable Plugin Data Cleanup (Firefox 78+, Chrome 74+). Found in CAD Settings."
+  },
+  "pluginDataText": {
+    "message": "Δεδομένα προσθέτων",
+    "description": "Plugin Data. Primarily used in notifications."
+  },
   "popupCookieCountText": {
     "message": "Cookies",
     "description": "Cookies. Due to visual formatting, Cookie Count will always be located on the right side after the colon. Found in Popup near top-right."
@@ -274,6 +858,46 @@
   "questionExpression": {
     "message": "Πώς λειτουργούν οι εκφράσεις;",
     "description": "How do Expressions work?"
+  },
+  "reasonCADSiteDataCookie": {
+    "message": "Εκκαθάριση ώστε να καθαριστούν και τα δεδομένα ιστοτόπου για το $hostname$.",
+    "description": "Clean to trigger Site Data cleaning for $hostname$. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "hostname": {
+        "content": "$1",
+        "placeholder": "example.com"
+      }
+    }
+  },
+  "reasonCADSiteDataCookieRestart": {
+    "message": "Εκκαθάριση ώστε να καθαριστούν και τα δεδομένα ιστοτόπου για το $hostname$ κατά την επανεκκίνηση.",
+    "description": "Clean to trigger Site Data cleaning for $hostname$ on restart. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "hostname": {
+        "content": "$1",
+        "placeholder": "example.com"
+      }
+    }
+  },
+  "reasonCleanCookieExpired": {
+    "message": "Μερική εκκαθάριση λόγω ληγμένων cookie από το $hostname$.",
+    "description": "Partial clean because of expired cookies from $hostname$. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "hostname": {
+        "content": "$1",
+        "placeholder": "sub.domain.com"
+      }
+    }
+  },
+  "reasonCleanCookieExpiredRestart": {
+    "message": "Μερική εκκαθάριση κατά την επανεκκίνηση λόγω ληγμένων cookie από το $hostname$.",
+    "description": "Partial clean because of expired cookies from $hostname$ on restart. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "hostname": {
+        "content": "$1",
+        "placeholder": "sub.domain.com"
+      }
+    }
   },
   "reasonCleanCookieName": {
     "message": "Μερικό καθαρό λόγω αντιστοίχισης $matchedExpression$ στη λίστα $listType$",
@@ -306,6 +930,34 @@
       "hostname": {
         "content": "$1",
         "example": "sub.google.com"
+      }
+    }
+  },
+  "reasonCleanPartitionedThirdParty": {
+    "message": "Εκκαθάριση επειδή το $cookieDomain$ είναι διαμερισμένο (CHIPS) cookie τρίτου μέρους αποθηκευμένο στο $partition$, αλλά το ίδιο δεν είναι στη λίστα επιτρεπόμενων",
+    "description": "Clean because $cookieDomain$ is a third-party partitioned (CHIPS) cookie stored under $partition$ but is not itself whitelisted. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "cookieDomain": {
+        "content": "$1",
+        "example": ".doubleclick.net"
+      },
+      "partition": {
+        "content": "$2",
+        "example": "youtube.com"
+      }
+    }
+  },
+  "reasonCleanFirstPartyOnly": {
+    "message": "Εκκαθάριση επειδή το $partition$ διατηρεί μόνο cookie πρώτου μέρους (το $cookieDomain$ είναι διαμερισμένο cookie μεταξύ ιστοτόπων)",
+    "description": "Clean because the partition site is set to keep first-party cookies only. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "cookieDomain": {
+        "content": "$1",
+        "example": "youtube.com"
+      },
+      "partition": {
+        "content": "$2",
+        "example": "x.com"
       }
     }
   },
@@ -355,6 +1007,10 @@
     "message": "Σημειώσεις Κυκλοφορίας",
     "description": "Release Notes"
   },
+  "removeActivityLogEntryText": {
+    "message": "Αφαίρεση καταχώρισης καταγραφής",
+    "description": "Remove Log Entry. Shown in summary activity log for individual log removal."
+  },
   "removeAllExpressions": {
     "message": "Κατάργηση όλων των εκφράσεων",
     "description": "Remove All Expressions"
@@ -381,9 +1037,31 @@
     "message": "Κατάργηση έκφρασης",
     "description": "Remove expression"
   },
+  "removeListText": {
+    "message": "Αφαίρεση όλων των εκφράσεων από την επιλεγμένη λίστα",
+    "description": "Remove All Expressions from Selected List. Shown in List of Expressions, only on Firefox and if containers/contextual identities is enabled."
+  },
+  "removeStorageCount": {
+    "message": "Αφαιρέθηκαν $count$ στοιχεία από το $storageType$.",
+    "description": "Removed $count$ item(s) from $storageType$. Used in manual localstorage clean notification.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      },
+      "storageType": {
+        "content": "$2",
+        "example": "LocalStorage"
+      }
+    }
+  },
   "reportIssuesText": {
     "message": "Αναφέρετε ζητήματα και προτείνετε λειτουργίες",
     "description": "Report issues and suggest features"
+  },
+  "resetCookieCounterText": {
+    "message": "Μηδενισμός μετρητών cookie",
+    "description": "Reset Cookie Counters. Button in Welcome Page."
   },
   "resetExtensionDataText": {
     "message": "Επαναφορά δεδομένων επέκτασης",
@@ -410,6 +1088,18 @@
   "secondsText": {
     "message": "δευτερόλεπτα",
     "description": "second(s)"
+  },
+  "serviceWorkersCleanupText": {
+    "message": "Ενεργοποίηση καθαρισμού Service Workers (Firefox 77+, Chrome 74+)",
+    "description": "Enable Service Workers Cleanup (Firefox 77+, Chrome 74+). Found in CAD Settings."
+  },
+  "serviceWorkersText": {
+    "message": "Service Workers",
+    "description": "Service Workers. Primarily used in notifications."
+  },
+  "sessionStorageText": {
+    "message": "SessionStorage",
+    "description": "SessionStorage. Used in manual localstorage clean notification"
   },
   "settingGroupAutoClean": {
     "message": "Επιλογές αυτόματου καθαρισμού",
@@ -440,6 +1130,14 @@
   "showNumberOfCookiesInIconText": {
     "message": "Ενεργοποίηση γνωστοποίησης καθαρισμού",
     "description": "Show Number of Cookies for that Domain over the Icon"
+  },
+  "siteDataEmptyOnEnable": {
+    "message": "Εκκαθάριση υπαρχόντων δεδομένων για τους νέους ενεργοποιημένους τύπους δεδομένων περιήγησης",
+    "description": "Clean Existing Data for Newly Enabled Browsing Data Types"
+  },
+  "siteDataText": {
+    "message": "Δεδομένα ιστοτόπου",
+    "description": "Site Data. Found in Activity Log Summary and Notifications."
   },
   "sizePopupText": {
     "message": "Μέγεθος αναδυόμενου παραθύρου (σε px)",
@@ -518,6 +1216,10 @@
   "welcomeText": {
     "message": "Καλώς ήρθατε",
     "description": "Welcome"
+  },
+  "expressionListText": {
+    "message": "Λίστα εκφράσεων",
+    "description": "List of Expressions"
   },
   "whiteListWordText": {
     "message": "Λίστα επιτρεπόμενων",

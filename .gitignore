@@ -47,8 +47,9 @@ builds/
 
 .idea/
 
-# Claude Code session/worktree data
-.claude/
+# Claude Code worktrees and personal settings
+.claude/worktrees/
+.claude/settings.local.json
 
 # Superpowers planning/spec docs (kept local, not tracked)
 /docs/superpowers/plans/

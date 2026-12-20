@@ -11,6 +11,46 @@
     "message": "Aktiveer outomatiese skoonmaak",
     "description": "Enable Automatic Cleaning"
   },
+  "activityLogSiteDataDomainsText": {
+    "message": "Skoonmaak van $siteData$ uitgevoer vir: $domains$",
+    "description": "Invoked cleanup of $siteData$ for: $domains$. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "siteData": {
+        "content": "$1",
+        "example": "Cache (translated version)"
+      },
+      "domains": {
+        "content": "$2",
+        "example": "example.com, github.com"
+      }
+    }
+  },
+  "addNewExpressionNotification": {
+    "message": "Voeg $expression$ by lys tipe $listType$ onder koekiestoor $cookieStore$.",
+    "description": "Adding $expression$ to list type $listType$ under cookie store $cookieStore$. Used in notification when right-click action was performed.",
+    "placeholders": {
+      "expression": {
+        "content": "$1",
+        "example": "example.com"
+      },
+      "listType": {
+        "content": "$2",
+        "example": "WHITE"
+      },
+      "cookieStore": {
+        "content": "$3",
+        "example": "'default' -or- 'firefox-container-1 (Personal)'"
+      }
+    }
+  },
+  "addNewExpressionNotificationFailed": {
+    "message": "Kon nie die domein kry om by te voeg van waar daar regs geklik is nie.",
+    "description": "Could not fetch domain to add from where right-click was issued."
+  },
+  "addNewExpressionNotificationIgnore": {
+    "message": "As die uitdrukking reeds bestaan, sal dit geïgnoreer word.",
+    "description": "If expression already exists, this will be ignored. Used in notification when right-click action was performed."
+  },
   "autoDeleteDisabledText": {
     "message": "Outo-skoonmaak gedeaktiveer",
     "description": "Auto-clean disabled"
@@ -19,9 +59,41 @@
     "message": "Outo-skoonmaak geaktiveer",
     "description": "Auto-clean enabled"
   },
+  "browsingDataNoEmptyWarning": {
+    "message": "WAARSKUWING: Bestaande werfdata sal NIE skoongemaak word wanneer 'n tipe pas geaktiveer is nie. Ons kan geen bestaande data skoonmaak voordat die domein minstens een keer besoek is nie, ook nie van ongewenste domeine nie.",
+    "description": "WARNING:  Existing site data types will NOT be cleaned when newly enabled. We will NOT be able to clean any of the existing data until its domain has been visited at least once, including from unwanted domains. Found in CAD Settings"
+  },
+  "browsingDataWarning": {
+    "message": "WAARSKUWING: As jy enige van die volgende opsies vir die skoonmaak van werfdata aktiveer, sal ALLE bestaande data van daardie tipe uitgevee word.",
+    "description": "WARNING: Upon enabling any of the following site data cleanup options, ALL existing data for that type will be cleared. Found in CAD Settings"
+  },
+  "cacheCleanupText": {
+    "message": "Aktiveer skoonmaak van kas (Firefox 78+, Chrome 74+)",
+    "description": "Enable Cache Cleanup (Firefox 78+, Chrome 74+). Found in CAD Settings."
+  },
+  "cacheText": {
+    "message": "Kas",
+    "description": "Cache. Primarily used in notifications."
+  },
+  "fileSystemsText": {
+    "message": "Lêerstelsel",
+    "description": "File System. Primarily used in notifications and the activity log."
+  },
+  "fileSystemsCleanupText": {
+    "message": "Aktiveer skoonmaak van lêerstelsel (Chrome 74+)",
+    "description": "Enable File System Cleanup (Chrome 74+). Found in CAD Settings."
+  },
   "chromeDebugMode": {
     "message": "Maak seker dat 'ontwikkelaarmodus' geaktiveer is, en klik dan op 'agtergrondbladsy' onder Inspekteer.",
     "description": "Ensure 'Developer Mode' is enabled, then click on 'background page' under Inspect View. This is shown if debug mode is enabled."
+  },
+  "cleanDiscardedText": {
+    "message": "Aktiveer skoonmaak vir weggegooide/afgelaaide oortjies",
+    "description": "Enable Cleanup for Discarded/Unloaded Tabs. Found in Settings."
+  },
+  "cleanExpiredCookiesText": {
+    "message": "Vee alle vervalde koekies uit",
+    "description": "Clean All Expired Cookies. Found in Settings."
   },
   "cleanIgnoringOpenTabsText": {
     "message": "Maak skoon, insluitend oop oortjies",
@@ -51,6 +123,58 @@
     "message": "Klik op die konsole-oortjie",
     "description": "Click on the Console Tab. Found after enabling debug mode."
   },
+  "containerSiteDataWarning": {
+    "message": "WAARSKUWING: Die gebruik van houeroortjies saam met enige van die bykomende blaaidata-skoonmaakopsies hierbo kan ongewenste newe-effekte hê weens beperkings van die blaaier-API. Werfdatatipes, behalwe koekies, word volgens gasheernaam vir ALLE houers uitgevee.",
+    "description": "WARNING: Enabling Container Tabs with any of the additional browsing data cleanups above may cause unwanted side effects due to browser API limitations. Site data types, with the exception of cookies, will be cleared by hostname for ALL containers. Found in CAD Settings."
+  },
+  "contextMenusParentClean": {
+    "message": "Kieslys vir handmatige skoonmaak",
+    "description": "Manual Cleaning Menu. Shown on right-clicks of Page/Browser Action."
+  },
+  "contextMenusParentExpression": {
+    "message": "Kieslys om domein/uitdrukking by te voeg",
+    "description": "Add Domain/Expression Menu. Shown on right-clicks of Page/Link/Selection."
+  },
+  "contextMenusSelectedDomainLink": {
+    "message": "Slegs vir die domein van die gekose skakel",
+    "description": "For domain only of selected link. Shown in right-click menu."
+  },
+  "contextMenusSelectedDomainPage": {
+    "message": "Slegs vir die domein van die gekose bladsy",
+    "description": "For domain only of selected page. Shown in right-click menu."
+  },
+  "contextMenusSelectedDomainText": {
+    "message": "Slegs vir die domein van die gekose teks: $selected$",
+    "description": "For domain only of selected text: $selected$. Shown in right-click menu.",
+    "placeholders": {
+      "selected": {
+        "content": "$1",
+        "example": "github.com"
+      }
+    }
+  },
+  "contextMenusSelectedSubdomainLink": {
+    "message": "Vir alle subdomeine met die domein van die gekose skakel",
+    "description": "For all subdomains with domain of selected link. Shown in right-click menu."
+  },
+  "contextMenusSelectedSubdomainPage": {
+    "message": "Vir alle subdomeine met die domein van die gekose bladsy",
+    "description": "For all subdomains with domain of selected page. Shown in right-click menu."
+  },
+  "contextMenusSelectedSubdomainText": {
+    "message": "Vir alle subdomeine met die domein van die gekose teks: $selected$",
+    "description": "For all subdomains with domain of selected text: $selected$. Shown in right-click menu.",
+    "placeholders": {
+      "selected": {
+        "content": "$1",
+        "example": "github.com"
+      }
+    }
+  },
+  "contextualIdentitiesAutoRemoveText": {
+    "message": "Aktiveer outomatiese verwydering van die uitdrukkingslys wanneer sy houer verwyder word.",
+    "description": "Enable Automatic Removal of Expression List when its Container is Removed. Only in Firefox."
+  },
   "contextualIdentitiesEnabledText": {
     "message": "Aktiveer ondersteuning vir Firefox se houertabs",
     "description": "Enable Support for Container Tabs. Currently only in Firefox."
@@ -59,9 +183,17 @@
     "message": "Dra By",
     "description": "Contribute"
   },
+  "contributorsPageText": {
+    "message": "Bydraersbladsy",
+    "description": "Link text on the About page pointing to the GitHub contributors graph for the project."
+  },
   "contributorsText": {
     "message": "Bydraers",
     "description": "Contributors"
+  },
+  "cookiesText": {
+    "message": "Koekies",
+    "description": "Cookies. Primarily used in popup via alternate clean action dropdown."
   },
   "cookieCleanupIgnoreOpenTabsText": {
     "message": "Ruim nou op, sluit domeine van oop oortjies in",
@@ -71,9 +203,59 @@
     "message": "Begin nou opruiming, sluit domeine uit van oop oortjies",
     "description": "Run cleanup now, exclude domains from open tabs. This is shown on mouseover on the button."
   },
+  "copyDebugSettingText": {
+    "message": "Jou huidige instellings. Kopieer en plak dit indien nodig in die GitHub-probleem.",
+    "description": "Your current settings.  If necessary, copy and paste this into the GitHub Issue."
+  },
+  "copyDebugSystemText": {
+    "message": "Jou stelselinligting. Kopieer en plak dit in die toepaslike afdeling van die GitHub-probleem.",
+    "description": "Your System Info.  Copy and paste into the relevant section of the GitHub Issue."
+  },
+  "copyFailedText": {
+    "message": "Kopiëring het misluk. Probeer die teks met die hand kies en kopieer.",
+    "description": "Copy failed.  Try manually selecting and copying the text.  Shown after a failed attempt to write text to clipboard."
+  },
+  "copySuccessText": {
+    "message": "Suksesvol gekopieer!",
+    "description": "Copied successfully!  Shows after a successful text copy to clipboard."
+  },
+  "copyToClipboardText": {
+    "message": "Kopieer na knipbord",
+    "description": "Copy to Clipboard.  Shown in a button to take action upon click."
+  },
+  "createDefaultExpressionOptionsText": {
+    "message": "Skep verstekopsies vir uitdrukkings",
+    "description": "Create Default Expression Options. Used in 'List of Expressions'"
+  },
+  "currentContainerInfo": {
+    "message": "Huidige houer gekies: $ID$ ( $Name$ )",
+    "description": "Current Container Selected: $ID$ ( $Name ). Found in List of Expressions only if Firefox containers enabled.",
+    "placeholders": {
+      "ID": {
+        "content": "$1",
+        "example": "firefox-container-1"
+      },
+      "Name": {
+        "content": "$2",
+        "example": "Personal (whatever the user has named the container) - or - translated version of 'Invalid Container'"
+      }
+    }
+  },
   "debugMode": {
     "message": "Aktiveer ontfoutmodus (bykomende konsole-uitsette)",
     "description": "Enable Debug Mode (Additional Console Outputs). Found in CAD Settings."
+  },
+  "debugTitle": {
+    "message": "Ontfoutingsinligting",
+    "description": "Debug Information.  Header shown on About page."
+  },
+  "defaultText": {
+    "message": "Verstek",
+    "description": "Default. Used in List of Expression in Firefox for Default / No Container."
+  },
+  "defaultContainerText": {
+    "message": "Geen houer",
+    "description": "No Container. This will be in brackets. Used in List of Expression in Firefox for Default / No Container"
   },
   "defaultSettingsText": {
     "message": "Herstel oorspronklike instellings",
@@ -83,6 +265,10 @@
     "message": "Wissel om outomatiese opruim (handmatige modus) te deaktiveer",
     "description": "Toggle to disable automatic cleanup (manual mode)"
   },
+  "disableNewVersionPopup": {
+    "message": "Deaktiveer die opspringvenster wanneer 'n nuwe weergawe vrygestel word",
+    "description": "Disable Popup when New Version is Released"
+  },
   "documentationText": {
     "message": "Dokumentasie",
     "description": "Documentation"
@@ -90,6 +276,10 @@
   "domainExpressionsText": {
     "message": "Domein Uitdrukking",
     "description": "Domain Expression"
+  },
+  "domainPlaceholderText": {
+    "message": "example.com, subdomain.example.com, *.example.com, /(^|.)example\\.com/",
+    "description": "Domain Expression Example. For this one we'll keep the string as is.  Kept for historical purposes."
   },
   "dropdownAdditionalCleaningOptions": {
     "message": "Wissel van die aftreklys vir bykomende skoonmaakaksies",
@@ -106,6 +296,10 @@
   "enableCleanupLogText": {
     "message": "Aktiveer skoonmaaklogboek en toonbank",
     "description": "Enable Cleanup Log and Counter"
+  },
+  "enableContextMenus": {
+    "message": "Aktiveer kontekskieslyste (regskliekkieslys)",
+    "description": "Enable Context Menus (Right-Click Menu). Shown in CAD Settings"
   },
   "enableGreyListCleanup": {
     "message": "Aktiveer Greylist-opruiming met die herblaai van die blaaier",
@@ -151,9 +345,23 @@
     "message": "Filter",
     "description": "Filter"
   },
+  "firefoxBuildText": {
+    "message": "Mozilla Firefox-weergawe",
+    "description": "Link text on the About page pointing to the Firefox build on GitHub Releases."
+  },
   "greyListWordText": {
     "message": "Gryslys",
     "description": "Greylist"
+  },
+  "groupExpressionDefaultNotice": {
+    "message": "Wil jy verstekopsies vir nuwe uitdrukkings stel? Dit is verbeter en is nou self 'n uitdrukkingsopsie! Besoek $listExpression$ om te begin!",
+    "description": "Looking to set default expression options for new expressions?  It has been enhanced to be an expression option itself!  Visit $listExpression$ to get started!  Shown in Settings",
+    "placeholders": {
+      "listExpression": {
+        "content": "$1",
+        "example": "List of Expressions <- the translated version"
+      }
+    }
   },
   "importCoreSettingsFailed": {
     "message": "Invoer van kerninstellings misluk - Onbekende instelling gevind",
@@ -163,6 +371,16 @@
     "message": "Voer kerninstellings in...",
     "description": "Import Core Settings... Found in CAD Settings."
   },
+  "importFileNotFound": {
+    "message": "Lêer nie gevind nie: $filename$",
+    "description": "File not found: $filename$.  Found in List of Expressions and CAD Settings.",
+    "placeholders": {
+      "filename": {
+        "content": "$1",
+        "example": "filename.json"
+      }
+    }
+  },
   "importFileTypeInvalid": {
     "message": "Die gegewe lêer is nie 'n tipe wat ons hanteer nie",
     "description": "File given is not a type we handle"
@@ -170,6 +388,20 @@
   "importFileValidationFailed": {
     "message": "Validering van die lêer is misluk",
     "description": "File given failed validation"
+  },
+  "importInvalidExpressions": {
+    "message": "Ongeldige uitdrukking(s) in die ingevoerde lêer bespeur. Hulle word hieronder met hul rede aangedui. Gaan die foute in die lêer na, maak dit reg en probeer weer invoer.",
+    "description": "Detected invalid expression(s) from file import. They are noted below with its reason. Check and fix any errors in that file and try importing again. Found in List of Expressions when imported file as expressions that aren't valid."
+  },
+  "importListNotArray": {
+    "message": "$identifier$ is nie as 'n skikkingslys geformateer nie.",
+    "description": "$identifier$ is not formatted as an array list.  Found in List of Expressions during import validation.",
+    "placeholders": {
+      "identifier": {
+        "content": "$1",
+        "example": "jsonObjectKey"
+      }
+    }
   },
   "importMissingKey": {
     "message": "Ontbrekende identifiseerder",
@@ -179,17 +411,155 @@
     "message": "Voer uitdrukkings in...",
     "description": "Import Expressions... Found in List of Expressions."
   },
+  "importValidExpressions": {
+    "message": "$num$ uitdrukking(s) suksesvol bygevoeg uit die ingevoerde lêer: $filename$.",
+    "description": "Successfully added $num$ expression(s) from imported file: $filename$.  Found in List of Expressions after successful valid expressions from import.",
+    "placeholders": {
+      "num": {
+        "content": "$1",
+        "example": "5"
+      },
+      "filename": {
+        "content": "$2",
+        "example": "filename.json"
+      }
+    }
+  },
+  "indexedDBCleanupText": {
+    "message": "Aktiveer skoonmaak van IndexedDB (Firefox 77+, Chrome 74+)",
+    "description": "Enable IndexedDB Cleanup (Firefox 77+, Chrome 74+). Found in CAD Settings."
+  },
+  "indexedDBText": {
+    "message": "IndexedDB",
+    "description": "IndexedDB. Primarily used in notifications."
+  },
+  "inputErrorComma": {
+    "message": "Kommas word slegs in gewone uitdrukkings (regex) toegelaat.",
+    "description": "Commas are only allowed in Regular Expressions. Found in editing expression errors."
+  },
+  "inputErrorEmpty": {
+    "message": "Die gewysigde uitdrukking mag nie leeg wees nie!",
+    "description": "Revised expression cannot be empty!  Found in editing expression errors."
+  },
+  "inputErrorRegExp": {
+    "message": "Die gewone uitdrukking is ongeldig. $RegexError$",
+    "description": "Regular Expression is not valid. <Error from new RegExp()>. Found in editing expression errors.",
+    "placeholders": {
+      "RegexError": {
+        "content": "$1",
+        "example": "SyntaxError:  unterminated character class."
+      }
+    }
+  },
+  "inputErrorSlashEndMissingStart": {
+    "message": "'n Skuinsstreep aan die einde is bespeur, maar die beginstreep van die gewone uitdrukking ontbreek. Verwyder die eindstreep vir domeine.",
+    "description": "End slash detected, but missing start slash for Regular Expression. Remove end slash for domains. Found in editing expression errors."
+  },
+  "inputErrorSlashStartMissingEnd": {
+    "message": "'n Skuinsstreep aan die begin is bespeur, maar die eindstreep van die gewone uitdrukking ontbreek.",
+    "description": "Start slash detected, but missing end slash for Regular Expression. Found in editing expression errors."
+  },
+  "inputErrorSpace": {
+    "message": "Spasies word nie in gasheername toegelaat nie.",
+    "description": "Spaces are not allowed in hostnames. Found in editing expression errors."
+  },
+  "inputAddSuccess": {
+    "message": "$num$ uitdrukking(s) suksesvol met tipe $listType$ in die huidige aktiewe lys bygevoeg.",
+    "description": "Successfully added $num$ expression(s) to $listType$ Type in the currently active list.  Found in List of Expressions after successful inputs.",
+    "placeholders": {
+      "num": {
+        "content": "$1",
+        "example": "5"
+      },
+      "listType": {
+        "content": "$2",
+        "example": "GreyList"
+      }
+    }
+  },
+  "invalidNewExpressions": {
+    "message": "Ongeldige nuwe uitdrukking(s) bespeur. Hulle word hieronder met hul rede aangedui en is hierbo behou om te wysig.",
+    "description": "Detected invalid new expression(s). They are noted below with its reason and have been kept above for editing. Found in List of Expressions Settings Page."
+  },
   "keepAllCookiesText": {
     "message": "Hou alle koekies",
     "description": "Keep All Cookies. Found in Expression Options. For Whitelist entries."
+  },
+  "keepAllCookiesGreyText": {
+    "message": "Hou alle koekies tot herbegin",
+    "description": "Keep All Cookies until restart. Found in Expression Options. For Greylist entries."
+  },
+  "cookiesToKeepText": {
+    "message": "Koekies om te hou",
+    "description": "Label for the cookie-keeping policy dropdown. Found in Expression Options."
+  },
+  "keepFirstPartyOnlyText": {
+    "message": "Slegs eerstepartykoekies",
+    "description": "Keep only first-party cookies; delete cross-site partitioned (CHIPS) cookies. For Whitelist entries. Found in Expression Options."
+  },
+  "keepFirstPartyOnlyGreyText": {
+    "message": "Slegs eerstepartykoekies tot herbegin",
+    "description": "Greylist variant of keepFirstPartyOnlyText. Found in Expression Options."
+  },
+  "keepSelectedCookiesText": {
+    "message": "Hou gekose koekies…",
+    "description": "Keep only the individually selected cookie names. For Whitelist entries. Found in Expression Options."
+  },
+  "keepSelectedCookiesGreyText": {
+    "message": "Hou gekose koekies tot herbegin…",
+    "description": "Greylist variant of keepSelectedCookiesText. Found in Expression Options."
+  },
+  "keepCacheText": {
+    "message": "Hou kas",
+    "description": "Keep Cache. Found in Expression Options. For Whitelist entries."
+  },
+  "keepCacheGreyText": {
+    "message": "Hou kas tot herbegin",
+    "description": "Keep Cache until restart. Found in Expression Options. For Greylist entries."
   },
   "keepDefaultIcon": {
     "message": "Hou standaardikone by alle lystipes",
     "description": "Keep Default Icons on all list types. Disabled: keep blue icon, grey for automatic cleaning disabled. Enabled: red/yellow/blue depending on matching expressions in list."
   },
+  "keepIndexedDBText": {
+    "message": "Hou IndexedDB",
+    "description": "Keep IndexedDB. Found in Expression Options. For Whitelist entries."
+  },
+  "keepIndexedDBGreyText": {
+    "message": "Hou IndexedDB tot herbegin",
+    "description": "Keep IndexedDB until restart. Found in Expression Options. For Greylist entries."
+  },
   "keepLocalstorageText": {
     "message": "Hou LocalStorage",
     "description": "Keep LocalStorage. Found in Expression Options. For Whitelist entries."
+  },
+  "keepLocalstorageGreyText": {
+    "message": "Hou LocalStorage tot herbegin",
+    "description": "Keep LocalStorage until restart. Found in Expression Options. For Greylist entries."
+  },
+  "keepPluginDataText": {
+    "message": "Hou inpropdata",
+    "description": "Keep Plugin Data. Found in Expression Options. For Whitelist entries."
+  },
+  "keepPluginDataGreyText": {
+    "message": "Hou inpropdata tot herbegin",
+    "description": "Keep Plugin Data until restart. Found in Expression Options. For Greylist entries."
+  },
+  "keepFileSystemsText": {
+    "message": "Hou lêerstelsel",
+    "description": "Keep File System. Found in Expression Options. For Whitelist entries."
+  },
+  "keepFileSystemsGreyText": {
+    "message": "Hou lêerstelsel tot herbegin",
+    "description": "Keep File System until restart. Found in Expression Options. For Greylist entries."
+  },
+  "keepServiceWorkersText": {
+    "message": "Hou Service Workers",
+    "description": "Keep Service Workers. Found in Expression Options. For Whitelist entries."
+  },
+  "keepServiceWorkersGreyText": {
+    "message": "Hou Service Workers tot herbegin",
+    "description": "Keep Service Workers until restart. Found in Expression Options. For Greylist entries."
   },
   "keepText": {
     "message": "Hou",
@@ -198,6 +568,186 @@
   "listTypeText": {
     "message": "Lys Tipe",
     "description": "List Type"
+  },
+  "localStorageCleanupText": {
+    "message": "Aktiveer skoonmaak van LocalStorage (Firefox 58+, Chrome 74+)",
+    "description": "Enable LocalStorage Cleanup (Firefox 58+, Chrome 74+). Found in CAD Settings."
+  },
+  "localStorageText": {
+    "message": "LocalStorage",
+    "description": "LocalStorage. Primarily used in notifications."
+  },
+  "manualActionNotification": {
+    "message": "Kennisgewing van handmatige aksie",
+    "description": "Manual Action Notification - used as Notification Title."
+  },
+  "manualCleanError": {
+    "message": "$siteData$ kan nie vir die oortjie skoongemaak word nie:",
+    "description": "$siteData$ cannot be cleaned for tab:. Shown as notification if manual clean cookies cannot be done.",
+    "placeholders": {
+      "siteData": {
+        "content": "$1",
+        "example": "Cookies"
+      }
+    }
+  },
+  "manualCleanNothing": {
+    "message": "Geen $siteData$ om skoon te maak is op $url$ gevind nie.",
+    "description": "No $siteData$ were found for cleaning on $url$. Used in notification after manual clean.",
+    "placeholders": {
+      "siteData": {
+        "content": "$1",
+        "example": "Cookies"
+      },
+      "url": {
+        "content": "$2",
+        "example": "example.com"
+      }
+    }
+  },
+  "manualCleanRemoved": {
+    "message": "$deleted$ van $total$ verwyder.",
+    "description": "Removed $deleted$ of $total$. Used as part of success notification on manual clean.",
+    "placeholders": {
+      "deleted": {
+        "content": "$1",
+        "example": "5"
+      },
+      "total": {
+        "content": "$2",
+        "example": "5"
+      }
+    }
+  },
+  "manualCleanSiteDataAll": {
+    "message": "Maak alles vir hierdie domein skoon",
+    "description": "Clean All for this domain. Found in Popup clean dropdown menu."
+  },
+  "manualCleanSiteDataAllDomain": {
+    "message": "Vee alle werfdata vir $domain$ uit",
+    "description": "Clear all site data for $domain$. Found in Popup clean dropdown menu as mouseover.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "example.com"
+      }
+    }
+  },
+  "manualCleanSiteDataCache": {
+    "message": "Maak kas vir hierdie domein skoon",
+    "description": "Clean Cache for this domain. Found in Popup clean dropdown menu."
+  },
+  "manualCleanSiteDataCacheDomain": {
+    "message": "Vee die hele kas vir $domain$ uit",
+    "description": "Clear all Cache for $domain$. Found in Popup clean dropdown menu as mouseover.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "example.com"
+      }
+    }
+  },
+  "manualCleanSiteDataCookies": {
+    "message": "Maak koekies vir hierdie domein skoon",
+    "description": "Clean Cookies for this domain. Found in Popup clean dropdown menu."
+  },
+  "manualCleanSiteDataCookiesDomain": {
+    "message": "Vee alle koekies vir $domain$ uit",
+    "description": "Clear all Cookies for $domain$. Found in Popup clean dropdown menu as mouseover.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "example.com"
+      }
+    }
+  },
+  "manualCleanSiteDataIndexedDB": {
+    "message": "Maak IndexedDB vir hierdie domein skoon",
+    "description": "Clean IndexedDB for this domain. Found in Popup clean dropdown menu."
+  },
+  "manualCleanSiteDataIndexedDBDomain": {
+    "message": "Vee alle IndexedDB vir $domain$ uit",
+    "description": "Clear all IndexedDB for $domain$. Found in Popup clean dropdown menu as mouseover.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "example.com"
+      }
+    }
+  },
+  "manualCleanSiteDataLocalStorage": {
+    "message": "Maak LocalStorage vir hierdie domein skoon",
+    "description": "Clean LocalStorage for this domain. Found in Popup clean dropdown menu."
+  },
+  "manualCleanSiteDataLocalStorageDomain": {
+    "message": "Vee alle LocalStorage vir $domain$ uit",
+    "description": "Clear all LocalStorage for $domain$. Found in Popup clean dropdown menu as mouseover.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "example.com"
+      }
+    }
+  },
+  "manualCleanSiteDataPluginData": {
+    "message": "Maak inpropdata vir hierdie domein skoon",
+    "description": "Clean Plugin Data for this domain. Found in Popup clean dropdown menu."
+  },
+  "manualCleanSiteDataPluginDataDomain": {
+    "message": "Vee alle inpropdata vir $domain$ uit",
+    "description": "Clear all Plugin Data for $domain$. Found in Popup clean dropdown menu as mouseover.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "example.com"
+      }
+    }
+  },
+  "manualCleanSiteDataFileSystems": {
+    "message": "Maak lêerstelsel vir hierdie domein skoon",
+    "description": "Clean File System for this domain. Found in Popup clean dropdown menu."
+  },
+  "manualCleanSiteDataFileSystemsDomain": {
+    "message": "Vee die hele lêerstelsel vir $domain$ uit",
+    "description": "Clear all File System for $domain$. Found in Popup clean dropdown menu as mouseover.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "google.com"
+      }
+    }
+  },
+  "manualCleanSiteDataServiceWorkers": {
+    "message": "Maak Service Workers vir hierdie domein skoon",
+    "description": "Clean Service Workers for this domain. Found in Popup clean dropdown menu."
+  },
+  "manualCleanSiteDataServiceWorkersDomain": {
+    "message": "Vee alle Service Workers vir $domain$ uit",
+    "description": "Clear all Service Workers for $domain$. Found in Popup clean dropdown menu as mouseover.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "example.com"
+      }
+    }
+  },
+  "manualCleanSuccess": {
+    "message": "Resultaat van skoonmaak van $siteData$ op $url$:",
+    "description": "Cleanup for $siteData$ on $url$ result:  Shown as notification after successful manual cleaning.",
+    "placeholders": {
+      "siteData": {
+        "content": "$1",
+        "example": "Cookies"
+      },
+      "url": {
+        "content": "$2",
+        "example": "example.com"
+      }
+    }
+  },
+  "manualNotificationsText": {
+    "message": "Wys kennisgewing na handmatige skoonmaak van werfdata",
+    "description": "Show Notification from Manual Site Data Cleanups. Found in settings"
   },
   "matchedDomainExpressionText": {
     "message": "Gepaste Domein Uitdrukking",
@@ -211,6 +761,10 @@
     "message": "Minuut (e)",
     "description": "minute(s)"
   },
+  "missingContainerText": {
+    "message": "ONGELDIGE HOUER",
+    "description": "INVALID CONTAINER. Shown when a CAD list exists but cannot link id to available containers (Firefox)."
+  },
   "noCleanupLogText": {
     "message": "Geen Opruim logs gevind",
     "description": "No Cleanup Logs Found"
@@ -223,6 +777,10 @@
     "message": "Opruimingslogboeke sal nie gegenereer word vir oortjies in privaat blaai / incognito / InPrivate nie.",
     "description": "Cleanup Logs will not be generated for tabs in Private Browsing / Incognito / InPrivate."
   },
+  "noSearchExpressionsFound": {
+    "message": "Geen uitdrukkings in die soektog hierbo gevind nie.",
+    "description": "No expressions found from search above.  Found in List of Expressions."
+  },
   "noRulesText": {
     "message": "Geen reëls pas by hierdie domein.",
     "description": "No rules matched this domain"
@@ -230,6 +788,24 @@
   "noneText": {
     "message": "Geen",
     "description": "None"
+  },
+  "notificationContent": {
+    "message": "Sekere werfdata, insluitend $Num$ koekie(s), is van $total$ domein(e) verwyder, waaronder: $Websites$",
+    "description": "Some site data, including 123 Cookie(s), removed from 8 domain(s), including: google.com, facebook.com",
+    "placeholders": {
+      "num": {
+        "content": "$1",
+        "example": "123"
+      },
+      "total": {
+        "content": "$2",
+        "example": "8"
+      },
+      "websites": {
+        "content": "$3",
+        "example": "google.com, facebook.com"
+      }
+    }
   },
   "notificationDisabledText": {
     "message": "Kennisgewings gedeaktiveer",
@@ -243,9 +819,17 @@
     "message": "Koekies is geskrap!",
     "description": "Cookies were deleted!  Used in Notification Title."
   },
+  "notificationTitleSiteData": {
+    "message": "Verwydering van werfdata is uitgevoer!",
+    "description": "Site Data Removal Triggered!  Used in Notification Title."
+  },
   "notifyCookieCleanupDelayText": {
     "message": "Tydsduur vir kennisgewings",
     "description": "Duration for Notifications"
+  },
+  "notifyCookieCleanUpText": {
+    "message": "Wys kennisgewing na outomatiese skoonmaak",
+    "description": "Show Notification After Automatic Cleanup. Found in settings."
   },
   "oldReleasesText": {
     "message": "Ouer vrystellingsnotas kan aanlyn gesien word by",
@@ -259,6 +843,14 @@
     "message": "Opsies",
     "description": "Options"
   },
+  "pluginDataCleanupText": {
+    "message": "Aktiveer skoonmaak van inpropdata (Firefox 78+, Chrome 74+)",
+    "description": "Enable Plugin Data Cleanup (Firefox 78+, Chrome 74+). Found in CAD Settings."
+  },
+  "pluginDataText": {
+    "message": "Inpropdata",
+    "description": "Plugin Data. Primarily used in notifications."
+  },
   "popupCookieCountText": {
     "message": "Koekies",
     "description": "Cookies. Due to visual formatting, Cookie Count will always be located on the right side after the colon. Found in Popup near top-right."
@@ -270,6 +862,46 @@
   "questionExpression": {
     "message": "Hoe werk uitdrukkings?",
     "description": "How do Expressions work?"
+  },
+  "reasonCADSiteDataCookie": {
+    "message": "Maak skoon om die skoonmaak van werfdata vir $hostname$ te aktiveer.",
+    "description": "Clean to trigger Site Data cleaning for $hostname$. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "hostname": {
+        "content": "$1",
+        "placeholder": "example.com"
+      }
+    }
+  },
+  "reasonCADSiteDataCookieRestart": {
+    "message": "Maak skoon om die skoonmaak van werfdata vir $hostname$ by herbegin te aktiveer.",
+    "description": "Clean to trigger Site Data cleaning for $hostname$ on restart. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "hostname": {
+        "content": "$1",
+        "placeholder": "example.com"
+      }
+    }
+  },
+  "reasonCleanCookieExpired": {
+    "message": "Gedeeltelike skoonmaak weens vervalde koekies van $hostname$.",
+    "description": "Partial clean because of expired cookies from $hostname$. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "hostname": {
+        "content": "$1",
+        "placeholder": "sub.domain.com"
+      }
+    }
+  },
+  "reasonCleanCookieExpiredRestart": {
+    "message": "Gedeeltelike skoonmaak by herbegin weens vervalde koekies van $hostname$.",
+    "description": "Partial clean because of expired cookies from $hostname$ on restart. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "hostname": {
+        "content": "$1",
+        "placeholder": "sub.domain.com"
+      }
+    }
   },
   "reasonCleanCookieName": {
     "message": "Gedeeltelik skoon as gevolg van die gepaste $matchedExpression$ in die $listType$",
@@ -302,6 +934,34 @@
       "hostname": {
         "content": "$1",
         "example": "sub.google.com"
+      }
+    }
+  },
+  "reasonCleanPartitionedThirdParty": {
+    "message": "Maak skoon omdat $cookieDomain$ 'n gepartisioneerde (CHIPS) derdepartykoekie is wat onder $partition$ gestoor is, maar self nie op die witlys is nie",
+    "description": "Clean because $cookieDomain$ is a third-party partitioned (CHIPS) cookie stored under $partition$ but is not itself whitelisted. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "cookieDomain": {
+        "content": "$1",
+        "example": ".doubleclick.net"
+      },
+      "partition": {
+        "content": "$2",
+        "example": "youtube.com"
+      }
+    }
+  },
+  "reasonCleanFirstPartyOnly": {
+    "message": "Maak skoon omdat $partition$ slegs eerstepartykoekies hou ($cookieDomain$ is 'n kruiswerf gepartisioneerde koekie)",
+    "description": "Clean because the partition site is set to keep first-party cookies only. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "cookieDomain": {
+        "content": "$1",
+        "example": "youtube.com"
+      },
+      "partition": {
+        "content": "$2",
+        "example": "x.com"
       }
     }
   },
@@ -351,6 +1011,10 @@
     "message": "Vrystelling Notas",
     "description": "Release Notes"
   },
+  "removeActivityLogEntryText": {
+    "message": "Verwyder loginskrywing",
+    "description": "Remove Log Entry. Shown in summary activity log for individual log removal."
+  },
   "removeAllExpressions": {
     "message": "Verwyder alle uitdrukkings",
     "description": "Remove All Expressions"
@@ -377,9 +1041,31 @@
     "message": "Verwyder uitdrukking",
     "description": "Remove expression"
   },
+  "removeListText": {
+    "message": "Verwyder alle uitdrukkings uit die gekose lys",
+    "description": "Remove All Expressions from Selected List. Shown in List of Expressions, only on Firefox and if containers/contextual identities is enabled."
+  },
+  "removeStorageCount": {
+    "message": "$count$ item(s) uit $storageType$ verwyder.",
+    "description": "Removed $count$ item(s) from $storageType$. Used in manual localstorage clean notification.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      },
+      "storageType": {
+        "content": "$2",
+        "example": "LocalStorage"
+      }
+    }
+  },
   "reportIssuesText": {
     "message": "Rapporteer probleme en stel funksies voor",
     "description": "Report issues and suggest features"
+  },
+  "resetCookieCounterText": {
+    "message": "Stel koekietellers terug",
+    "description": "Reset Cookie Counters. Button in Welcome Page."
   },
   "resetExtensionDataText": {
     "message": "Stel verlengingsdata terug",
@@ -406,6 +1092,18 @@
   "secondsText": {
     "message": "Sekonde (s)",
     "description": "second(s)"
+  },
+  "serviceWorkersCleanupText": {
+    "message": "Aktiveer skoonmaak van Service Workers (Firefox 77+, Chrome 74+)",
+    "description": "Enable Service Workers Cleanup (Firefox 77+, Chrome 74+). Found in CAD Settings."
+  },
+  "serviceWorkersText": {
+    "message": "Service Workers",
+    "description": "Service Workers. Primarily used in notifications."
+  },
+  "sessionStorageText": {
+    "message": "SessionStorage",
+    "description": "SessionStorage. Used in manual localstorage clean notification"
   },
   "settingGroupAutoClean": {
     "message": "Outomatiese skoonmaakopsies",
@@ -436,6 +1134,14 @@
   "showNumberOfCookiesInIconText": {
     "message": "Toon aantal koekies vir daardie domein op die ikoon",
     "description": "Show Number of Cookies for that Domain over the Icon"
+  },
+  "siteDataEmptyOnEnable": {
+    "message": "Maak bestaande data skoon vir nuut geaktiveerde tipes blaaidata",
+    "description": "Clean Existing Data for Newly Enabled Browsing Data Types"
+  },
+  "siteDataText": {
+    "message": "Werfdata",
+    "description": "Site Data. Found in Activity Log Summary and Notifications."
   },
   "sizePopupText": {
     "message": "Grootte van die opspringer (in px)",
@@ -515,8 +1221,76 @@
     "message": "Welkom",
     "description": "Welcome"
   },
+  "expressionListText": {
+    "message": "Lys van uitdrukkings",
+    "description": "List of Expressions"
+  },
   "whiteListWordText": {
     "message": "Witlys",
     "description": "Whitelist"
+  },
+  "setupRequiredText": {
+    "message": "'n Keuse is nodig. Cookie AutoDelete sal niks skoonmaak voordat jy gekies het nie.",
+    "description": "A choice is required. Cookie AutoDelete will not clean anything until you choose."
+  },
+  "setupCleanAllTitle": {
+    "message": "Maak alles skoon",
+    "description": "Clean everything"
+  },
+  "setupCleanAllDescription": {
+    "message": "Sodra jy 'n oortjie toemaak, word koekies uitgevee vir elke werf wat nie oop is nie. Jy sal uit jou rekeninge afgemeld word.",
+    "description": "As soon as you close a tab, cookies are deleted for every site that is not open. You will be signed out of your accounts."
+  },
+  "setupChooseTitle": {
+    "message": "Kies eers wat om te hou",
+    "description": "Choose what to keep first"
+  },
+  "setupChooseDescription": {
+    "message": "Kies die werwe waar jy aangemeld wil bly. Al die ander word skoongemaak soos in \"Maak alles skoon\".",
+    "description": "Pick the sites you want to stay signed in to. Everything else is cleaned as in \"Clean everything\"."
+  },
+  "setupBackText": {
+    "message": "Terug",
+    "description": "Back"
+  },
+  "setupOpenNowText": {
+    "message": "Nou oop",
+    "description": "Open now"
+  },
+  "setupKnownText": {
+    "message": "Bekende dienste gevind",
+    "description": "Known services found"
+  },
+  "setupSearchText": {
+    "message": "Soek ander werwe",
+    "description": "Search other sites"
+  },
+  "setupKeepButton": {
+    "message": "Hou die gekose werwe en begin skoonmaak",
+    "description": "Keep the selected sites and start cleaning"
+  },
+  "setupDeleteNote": {
+    "message": "Koekies van alle ander werwe sal uitgevee word.",
+    "description": "Cookies of all other sites will be deleted."
+  },
+  "setupPendingText": {
+    "message": "Opstelling is nie voltooi nie. Geen koekies word uitgevee voordat jy gekies het nie.",
+    "description": "Setup is not finished. No cookies are deleted until you choose."
+  },
+  "setupFinishText": {
+    "message": "Voltooi opstelling",
+    "description": "Finish setup"
+  },
+  "setupReadError": {
+    "message": "Kon nie jou koekies lees nie. Herlaai hierdie bladsy om weer te probeer.",
+    "description": "Could not read your cookies. Reload this page to try again."
+  },
+  "setupSaveError": {
+    "message": "Kon nie jou keuse stoor nie. Herlaai hierdie bladsy en probeer weer.",
+    "description": "Could not save your choice. Reload this page and try again."
+  },
+  "setupWildcardNote": {
+    "message": "example.com hou daardie adres en www.example.com. *.example.com hou ook elke ander subdomein, soos mail.example.com.",
+    "description": "Difference between a domain and its wildcard"
   }
 }

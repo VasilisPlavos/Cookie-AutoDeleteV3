@@ -59,6 +59,10 @@
     "message": "自動削除有効",
     "description": "Auto-clean enabled"
   },
+  "browsingDataNoEmptyWarning": {
+    "message": "警告: 新しく有効にしても、既存のサイトデータは消去されません。そのドメインに一度でもアクセスするまで、不要なドメインのものを含め、既存のデータは消去できません。",
+    "description": "WARNING:  Existing site data types will NOT be cleaned when newly enabled. We will NOT be able to clean any of the existing data until its domain has been visited at least once, including from unwanted domains. Found in CAD Settings"
+  },
   "browsingDataWarning": {
     "message": "警告：以下のサイトデータクリーンアップオプションのいずれかを有効にすると、そのタイプの既存のデータはすべて消去されます。",
     "description": "WARNING: Upon enabling any of the following site data cleanup options, ALL existing data for that type will be cleared. Found in CAD Settings"
@@ -70,6 +74,14 @@
   "cacheText": {
     "message": "キャッシュ",
     "description": "Cache. Primarily used in notifications."
+  },
+  "fileSystemsText": {
+    "message": "ファイルシステム",
+    "description": "File System. Primarily used in notifications and the activity log."
+  },
+  "fileSystemsCleanupText": {
+    "message": "ファイルシステムのクリーンアップを有効化（Chrome 74 以降）",
+    "description": "Enable File System Cleanup (Chrome 74+). Found in CAD Settings."
   },
   "chromeDebugMode": {
     "message": "「開発者モード」が有効になっていることを確認し、検査ビューの「バックグラウンドページ」をクリックします。",
@@ -171,6 +183,10 @@
     "message": "開発・サポートへの支援金",
     "description": "Contribute"
   },
+  "contributorsPageText": {
+    "message": "貢献者ページ",
+    "description": "Link text on the About page pointing to the GitHub contributors graph for the project."
+  },
   "contributorsText": {
     "message": "貢献した人",
     "description": "Contributors"
@@ -249,6 +265,10 @@
     "message": "自動消去を無効にする（手動モード）",
     "description": "Toggle to disable automatic cleanup (manual mode)"
   },
+  "disableNewVersionPopup": {
+    "message": "新しいバージョンのリリース時にポップアップを表示しない",
+    "description": "Disable Popup when New Version is Released"
+  },
   "documentationText": {
     "message": "解説（公式文書：Documentation）",
     "description": "Documentation"
@@ -324,6 +344,10 @@
   "filterText": {
     "message": "フィルタ",
     "description": "Filter"
+  },
+  "firefoxBuildText": {
+    "message": "Mozilla Firefox 版ビルド",
+    "description": "Link text on the About page pointing to the Firefox build on GitHub Releases."
   },
   "greyListWordText": {
     "message": "グレイリスト",
@@ -465,6 +489,26 @@
     "message": "再起動するまで、すべてのクッキーを保持する",
     "description": "Keep All Cookies until restart. Found in Expression Options. For Greylist entries."
   },
+  "cookiesToKeepText": {
+    "message": "維持するCookie",
+    "description": "Label for the cookie-keeping policy dropdown. Found in Expression Options."
+  },
+  "keepFirstPartyOnlyText": {
+    "message": "ファーストパーティCookieのみ",
+    "description": "Keep only first-party cookies; delete cross-site partitioned (CHIPS) cookies. For Whitelist entries. Found in Expression Options."
+  },
+  "keepFirstPartyOnlyGreyText": {
+    "message": "再起動するまでファーストパーティCookieのみ",
+    "description": "Greylist variant of keepFirstPartyOnlyText. Found in Expression Options."
+  },
+  "keepSelectedCookiesText": {
+    "message": "選択したCookieを維持する…",
+    "description": "Keep only the individually selected cookie names. For Whitelist entries. Found in Expression Options."
+  },
+  "keepSelectedCookiesGreyText": {
+    "message": "再起動するまで選択したCookieを維持する…",
+    "description": "Greylist variant of keepSelectedCookiesText. Found in Expression Options."
+  },
   "keepCacheText": {
     "message": "キャッシュを保持する",
     "description": "Keep Cache. Found in Expression Options. For Whitelist entries."
@@ -500,6 +544,14 @@
   "keepPluginDataGreyText": {
     "message": "再起動するまで、プラグインデータを保持する",
     "description": "Keep Plugin Data until restart. Found in Expression Options. For Greylist entries."
+  },
+  "keepFileSystemsText": {
+    "message": "ファイルシステムを維持する",
+    "description": "Keep File System. Found in Expression Options. For Whitelist entries."
+  },
+  "keepFileSystemsGreyText": {
+    "message": "再起動するまで、ファイルシステムを保持する",
+    "description": "Keep File System until restart. Found in Expression Options. For Greylist entries."
   },
   "keepServiceWorkersText": {
     "message": "サービスワーカーを保持する",
@@ -648,6 +700,20 @@
       "domain": {
         "content": "$1",
         "example": "example.com"
+      }
+    }
+  },
+  "manualCleanSiteDataFileSystems": {
+    "message": "このドメインのファイルシステムを消去する",
+    "description": "Clean File System for this domain. Found in Popup clean dropdown menu."
+  },
+  "manualCleanSiteDataFileSystemsDomain": {
+    "message": "$domain$ のすべてのファイルシステムを消去する",
+    "description": "Clear all File System for $domain$. Found in Popup clean dropdown menu as mouseover.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "google.com"
       }
     }
   },
@@ -807,9 +873,29 @@
       }
     }
   },
+  "reasonCADSiteDataCookieRestart": {
+    "message": "再起動時に $hostname$ のサイトデータクリーニングを起動するために消去する。",
+    "description": "Clean to trigger Site Data cleaning for $hostname$ on restart. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "hostname": {
+        "content": "$1",
+        "placeholder": "example.com"
+      }
+    }
+  },
   "reasonCleanCookieExpired": {
     "message": " $hostname$ からのクッキーが期限切れのため、部分的にクリーンアップされました。",
     "description": "Partial clean because of expired cookies from $hostname$. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "hostname": {
+        "content": "$1",
+        "placeholder": "sub.domain.com"
+      }
+    }
+  },
+  "reasonCleanCookieExpiredRestart": {
+    "message": "$hostname$ からのクッキーが期限切れのため、再起動時に部分的にクリーンアップされました。",
+    "description": "Partial clean because of expired cookies from $hostname$ on restart. Found in Activity Log Detailed Entries.",
     "placeholders": {
       "hostname": {
         "content": "$1",
@@ -848,6 +934,34 @@
       "hostname": {
         "content": "$1",
         "example": "sub.google.com"
+      }
+    }
+  },
+  "reasonCleanPartitionedThirdParty": {
+    "message": "$cookieDomain$ は $partition$ の下に保存されたサードパーティの分割Cookie（CHIPS）で、それ自体はホワイトリストにないので消去します",
+    "description": "Clean because $cookieDomain$ is a third-party partitioned (CHIPS) cookie stored under $partition$ but is not itself whitelisted. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "cookieDomain": {
+        "content": "$1",
+        "example": ".doubleclick.net"
+      },
+      "partition": {
+        "content": "$2",
+        "example": "youtube.com"
+      }
+    }
+  },
+  "reasonCleanFirstPartyOnly": {
+    "message": "$partition$ はファーストパーティCookieのみを維持するので消去します（$cookieDomain$ はクロスサイトの分割Cookieです）",
+    "description": "Clean because the partition site is set to keep first-party cookies only. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "cookieDomain": {
+        "content": "$1",
+        "example": "youtube.com"
+      },
+      "partition": {
+        "content": "$2",
+        "example": "x.com"
       }
     }
   },
@@ -1021,6 +1135,10 @@
     "message": "アイコンの上にあるドメインのクッキー数を表示する",
     "description": "Show Number of Cookies for that Domain over the Icon"
   },
+  "siteDataEmptyOnEnable": {
+    "message": "新しく有効にしたブラウジングデータの種類の既存データを消去する",
+    "description": "Clean Existing Data for Newly Enabled Browsing Data Types"
+  },
   "siteDataText": {
     "message": "サイトデータ",
     "description": "Site Data. Found in Activity Log Summary and Notifications."
@@ -1110,5 +1228,69 @@
   "whiteListWordText": {
     "message": "ホワイトリスト",
     "description": "Whitelist"
+  },
+  "setupRequiredText": {
+    "message": "選択が必要です。選択するまで Cookie AutoDelete は何も消去しません。",
+    "description": "A choice is required. Cookie AutoDelete will not clean anything until you choose."
+  },
+  "setupCleanAllTitle": {
+    "message": "すべて消去する",
+    "description": "Clean everything"
+  },
+  "setupCleanAllDescription": {
+    "message": "タブを閉じるとすぐに、開いていないすべてのサイトのCookieが削除されます。アカウントからログアウトされます。",
+    "description": "As soon as you close a tab, cookies are deleted for every site that is not open. You will be signed out of your accounts."
+  },
+  "setupChooseTitle": {
+    "message": "残すものを先に選ぶ",
+    "description": "Choose what to keep first"
+  },
+  "setupChooseDescription": {
+    "message": "ログインしたままにしたいサイトを選んでください。それ以外は「すべて消去する」と同じように消去されます。",
+    "description": "Pick the sites you want to stay signed in to. Everything else is cleaned as in \"Clean everything\"."
+  },
+  "setupBackText": {
+    "message": "戻る",
+    "description": "Back"
+  },
+  "setupOpenNowText": {
+    "message": "現在開いているサイト",
+    "description": "Open now"
+  },
+  "setupKnownText": {
+    "message": "見つかった主なサービス",
+    "description": "Known services found"
+  },
+  "setupSearchText": {
+    "message": "他のサイトを検索",
+    "description": "Search other sites"
+  },
+  "setupKeepButton": {
+    "message": "選択したサイトを残して消去を開始する",
+    "description": "Keep the selected sites and start cleaning"
+  },
+  "setupDeleteNote": {
+    "message": "他のすべてのサイトのCookieは削除されます。",
+    "description": "Cookies of all other sites will be deleted."
+  },
+  "setupPendingText": {
+    "message": "セットアップが完了していません。選択するまでCookieは削除されません。",
+    "description": "Setup is not finished. No cookies are deleted until you choose."
+  },
+  "setupFinishText": {
+    "message": "セットアップを完了する",
+    "description": "Finish setup"
+  },
+  "setupReadError": {
+    "message": "Cookieを読み取れませんでした。このページを再読み込みして、もう一度お試しください。",
+    "description": "Could not read your cookies. Reload this page to try again."
+  },
+  "setupSaveError": {
+    "message": "選択を保存できませんでした。このページを再読み込みして、もう一度お試しください。",
+    "description": "Could not save your choice. Reload this page and try again."
+  },
+  "setupWildcardNote": {
+    "message": "example.com はそのアドレスと www.example.com を残します。*.example.com は mail.example.com などの他のすべてのサブドメインも残します。",
+    "description": "Difference between a domain and its wildcard"
   }
 }

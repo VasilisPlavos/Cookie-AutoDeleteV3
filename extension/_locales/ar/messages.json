@@ -59,6 +59,10 @@
     "message": "تم تمكين التنظيف التلقائي",
     "description": "Auto-clean enabled"
   },
+  "browsingDataNoEmptyWarning": {
+    "message": "تحذير: لن يتم تنظيف أنواع بيانات المواقع الموجودة عند تفعيلها حديثًا. لن نتمكن من تنظيف أي بيانات موجودة حتى تتم زيارة نطاقها مرة واحدة على الأقل، بما في ذلك النطاقات غير المرغوب فيها.",
+    "description": "WARNING:  Existing site data types will NOT be cleaned when newly enabled. We will NOT be able to clean any of the existing data until its domain has been visited at least once, including from unwanted domains. Found in CAD Settings"
+  },
   "browsingDataWarning": {
     "message": "تحذير: عند تمكين أي من خيارات تنقية بيانات الموقع التالية، سيتم مسح جميع البيانات الموجودة من هذا النوع.",
     "description": "WARNING: Upon enabling any of the following site data cleanup options, ALL existing data for that type will be cleared. Found in CAD Settings"
@@ -70,6 +74,14 @@
   "cacheText": {
     "message": "مخبئ",
     "description": "Cache. Primarily used in notifications."
+  },
+  "fileSystemsText": {
+    "message": "نظام الملفات",
+    "description": "File System. Primarily used in notifications and the activity log."
+  },
+  "fileSystemsCleanupText": {
+    "message": "تمكين تنظيف نظام الملفات (Chrome 74+)",
+    "description": "Enable File System Cleanup (Chrome 74+). Found in CAD Settings."
   },
   "chromeDebugMode": {
     "message": "تأكد من تمكين \"وضع المطور\"، ثم انقر فوق \"صفحة الخلفية\" تحت عرض الفحص.",
@@ -159,6 +171,10 @@
       }
     }
   },
+  "contextualIdentitiesAutoRemoveText": {
+    "message": "تمكين الإزالة التلقائية لقائمة التعبيرات عند إزالة الحاوية الخاصة بها.",
+    "description": "Enable Automatic Removal of Expression List when its Container is Removed. Only in Firefox."
+  },
   "contextualIdentitiesEnabledText": {
     "message": "تمكين الدعم لعلامات تبويب الحاويات",
     "description": "Enable Support for Container Tabs. Currently only in Firefox."
@@ -166,6 +182,10 @@
   "contributeText": {
     "message": "ساهم",
     "description": "Contribute"
+  },
+  "contributorsPageText": {
+    "message": "صفحة المساهمين",
+    "description": "Link text on the About page pointing to the GitHub contributors graph for the project."
   },
   "contributorsText": {
     "message": "المساهمون",
@@ -182,6 +202,26 @@
   "cookieCleanupText": {
     "message": "تشغيل التنظيف الآن، استبعاد النطاقات من علامات التبويب المفتوحة",
     "description": "Run cleanup now, exclude domains from open tabs. This is shown on mouseover on the button."
+  },
+  "copyDebugSettingText": {
+    "message": "إعداداتك الحالية. عند الحاجة، انسخها والصقها في بلاغ GitHub.",
+    "description": "Your current settings.  If necessary, copy and paste this into the GitHub Issue."
+  },
+  "copyDebugSystemText": {
+    "message": "معلومات نظامك. انسخها والصقها في القسم المناسب من بلاغ GitHub.",
+    "description": "Your System Info.  Copy and paste into the relevant section of the GitHub Issue."
+  },
+  "copyFailedText": {
+    "message": "فشل النسخ. حاول تحديد النص ونسخه يدويًا.",
+    "description": "Copy failed.  Try manually selecting and copying the text.  Shown after a failed attempt to write text to clipboard."
+  },
+  "copySuccessText": {
+    "message": "تم النسخ بنجاح!",
+    "description": "Copied successfully!  Shows after a successful text copy to clipboard."
+  },
+  "copyToClipboardText": {
+    "message": "نسخ إلى الحافظة",
+    "description": "Copy to Clipboard.  Shown in a button to take action upon click."
   },
   "createDefaultExpressionOptionsText": {
     "message": "إنشاء خيارات التعبير الافتراضية",
@@ -205,6 +245,10 @@
     "message": "تمكين وضع التصحيح (خروج وحدة التحكم الإضافية)",
     "description": "Enable Debug Mode (Additional Console Outputs). Found in CAD Settings."
   },
+  "debugTitle": {
+    "message": "معلومات التصحيح",
+    "description": "Debug Information.  Header shown on About page."
+  },
   "defaultText": {
     "message": "الافتراضي",
     "description": "Default. Used in List of Expression in Firefox for Default / No Container."
@@ -221,6 +265,10 @@
     "message": "انقر لتعطيل المسح التلقائي (الوضع اليدوي)",
     "description": "Toggle to disable automatic cleanup (manual mode)"
   },
+  "disableNewVersionPopup": {
+    "message": "تعطيل النافذة المنبثقة عند صدور إصدار جديد",
+    "description": "Disable Popup when New Version is Released"
+  },
   "documentationText": {
     "message": "الوثائق",
     "description": "Documentation"
@@ -228,6 +276,10 @@
   "domainExpressionsText": {
     "message": "تعبير النطاق",
     "description": "Domain Expression"
+  },
+  "domainPlaceholderText": {
+    "message": "example.com, subdomain.example.com, *.example.com, /(^|.)example\\.com/",
+    "description": "Domain Expression Example. For this one we'll keep the string as is.  Kept for historical purposes."
   },
   "dropdownAdditionalCleaningOptions": {
     "message": "تبديل إجراءات التنظيف الإضافية المنسدلة",
@@ -293,6 +345,10 @@
     "message": "فلتر",
     "description": "Filter"
   },
+  "firefoxBuildText": {
+    "message": "بناء Mozilla Firefox",
+    "description": "Link text on the About page pointing to the Firefox build on GitHub Releases."
+  },
   "greyListWordText": {
     "message": "القائمة الرمادية",
     "description": "Greylist"
@@ -315,6 +371,16 @@
     "message": "استيراد الإعدادات الأساسية...",
     "description": "Import Core Settings... Found in CAD Settings."
   },
+  "importFileNotFound": {
+    "message": "الملف غير موجود: $filename$",
+    "description": "File not found: $filename$.  Found in List of Expressions and CAD Settings.",
+    "placeholders": {
+      "filename": {
+        "content": "$1",
+        "example": "filename.json"
+      }
+    }
+  },
   "importFileTypeInvalid": {
     "message": "الملف المعطى ليس النوع الذي نتعامل معه",
     "description": "File given is not a type we handle"
@@ -322,6 +388,20 @@
   "importFileValidationFailed": {
     "message": "فشل التحقق من صحة الملف",
     "description": "File given failed validation"
+  },
+  "importInvalidExpressions": {
+    "message": "تم اكتشاف تعبيرات غير صالحة في الملف المستورد. وهي مذكورة أدناه مع السبب. تحقق من الأخطاء في الملف وأصلحها ثم حاول الاستيراد مرة أخرى.",
+    "description": "Detected invalid expression(s) from file import. They are noted below with its reason. Check and fix any errors in that file and try importing again. Found in List of Expressions when imported file as expressions that aren't valid."
+  },
+  "importListNotArray": {
+    "message": "$identifier$ ليس منسقًا كقائمة مصفوفة.",
+    "description": "$identifier$ is not formatted as an array list.  Found in List of Expressions during import validation.",
+    "placeholders": {
+      "identifier": {
+        "content": "$1",
+        "example": "jsonObjectKey"
+      }
+    }
   },
   "importMissingKey": {
     "message": "معرف مفقود",
@@ -331,9 +411,75 @@
     "message": "استيراد التعبيرات...",
     "description": "Import Expressions... Found in List of Expressions."
   },
+  "importValidExpressions": {
+    "message": "تمت إضافة $num$ تعبير(ات) بنجاح من الملف المستورد: $filename$.",
+    "description": "Successfully added $num$ expression(s) from imported file: $filename$.  Found in List of Expressions after successful valid expressions from import.",
+    "placeholders": {
+      "num": {
+        "content": "$1",
+        "example": "5"
+      },
+      "filename": {
+        "content": "$2",
+        "example": "filename.json"
+      }
+    }
+  },
+  "indexedDBCleanupText": {
+    "message": "تمكين تنظيف IndexedDB (Firefox 77+، Chrome 74+)",
+    "description": "Enable IndexedDB Cleanup (Firefox 77+, Chrome 74+). Found in CAD Settings."
+  },
   "indexedDBText": {
     "message": "فهرس",
     "description": "IndexedDB. Primarily used in notifications."
+  },
+  "inputErrorComma": {
+    "message": "الفواصل مسموح بها في التعبيرات النمطية فقط.",
+    "description": "Commas are only allowed in Regular Expressions. Found in editing expression errors."
+  },
+  "inputErrorEmpty": {
+    "message": "لا يمكن أن يكون التعبير المعدل فارغًا!",
+    "description": "Revised expression cannot be empty!  Found in editing expression errors."
+  },
+  "inputErrorRegExp": {
+    "message": "التعبير النمطي غير صالح. $RegexError$",
+    "description": "Regular Expression is not valid. <Error from new RegExp()>. Found in editing expression errors.",
+    "placeholders": {
+      "RegexError": {
+        "content": "$1",
+        "example": "SyntaxError:  unterminated character class."
+      }
+    }
+  },
+  "inputErrorSlashEndMissingStart": {
+    "message": "تم اكتشاف شرطة مائلة في النهاية، لكن شرطة البداية للتعبير النمطي مفقودة. أزل شرطة النهاية من النطاقات.",
+    "description": "End slash detected, but missing start slash for Regular Expression. Remove end slash for domains. Found in editing expression errors."
+  },
+  "inputErrorSlashStartMissingEnd": {
+    "message": "تم اكتشاف شرطة مائلة في البداية، لكن شرطة النهاية للتعبير النمطي مفقودة.",
+    "description": "Start slash detected, but missing end slash for Regular Expression. Found in editing expression errors."
+  },
+  "inputErrorSpace": {
+    "message": "المسافات غير مسموح بها في أسماء المضيفين.",
+    "description": "Spaces are not allowed in hostnames. Found in editing expression errors."
+  },
+  "inputAddSuccess": {
+    "message": "تمت إضافة $num$ تعبير(ات) بنجاح بنوع $listType$ في القائمة النشطة حاليًا.",
+    "description": "Successfully added $num$ expression(s) to $listType$ Type in the currently active list.  Found in List of Expressions after successful inputs.",
+    "placeholders": {
+      "num": {
+        "content": "$1",
+        "example": "5"
+      },
+      "listType": {
+        "content": "$2",
+        "example": "GreyList"
+      }
+    }
+  },
+  "invalidNewExpressions": {
+    "message": "تم اكتشاف تعبيرات جديدة غير صالحة. وهي مذكورة أدناه مع السبب وقد أُبقيت أعلاه للتعديل.",
+    "description": "Detected invalid new expression(s). They are noted below with its reason and have been kept above for editing. Found in List of Expressions Settings Page."
   },
   "keepAllCookiesText": {
     "message": "احتفظ بجميع ملفات تعريف الارتباط",
@@ -342,6 +488,26 @@
   "keepAllCookiesGreyText": {
     "message": "الاحتفاظ بجميع ملفات تعريف الارتباط حتى إعادة التشغيل",
     "description": "Keep All Cookies until restart. Found in Expression Options. For Greylist entries."
+  },
+  "cookiesToKeepText": {
+    "message": "ملفات تعريف الارتباط المطلوب الاحتفاظ بها",
+    "description": "Label for the cookie-keeping policy dropdown. Found in Expression Options."
+  },
+  "keepFirstPartyOnlyText": {
+    "message": "ملفات تعريف ارتباط الطرف الأول فقط",
+    "description": "Keep only first-party cookies; delete cross-site partitioned (CHIPS) cookies. For Whitelist entries. Found in Expression Options."
+  },
+  "keepFirstPartyOnlyGreyText": {
+    "message": "ملفات تعريف ارتباط الطرف الأول فقط حتى إعادة التشغيل",
+    "description": "Greylist variant of keepFirstPartyOnlyText. Found in Expression Options."
+  },
+  "keepSelectedCookiesText": {
+    "message": "الاحتفاظ بملفات تعريف الارتباط المحددة…",
+    "description": "Keep only the individually selected cookie names. For Whitelist entries. Found in Expression Options."
+  },
+  "keepSelectedCookiesGreyText": {
+    "message": "الاحتفاظ بملفات تعريف الارتباط المحددة حتى إعادة التشغيل…",
+    "description": "Greylist variant of keepSelectedCookiesText. Found in Expression Options."
   },
   "keepCacheText": {
     "message": "الحفاظ على المخبئ",
@@ -359,6 +525,10 @@
     "message": "احتفظ بالفهرسة",
     "description": "Keep IndexedDB. Found in Expression Options. For Whitelist entries."
   },
+  "keepIndexedDBGreyText": {
+    "message": "الاحتفاظ بـ IndexedDB حتى إعادة التشغيل",
+    "description": "Keep IndexedDB until restart. Found in Expression Options. For Greylist entries."
+  },
   "keepLocalstorageText": {
     "message": "الحفاظ على التخزين المحلي",
     "description": "Keep LocalStorage. Found in Expression Options. For Whitelist entries."
@@ -374,6 +544,14 @@
   "keepPluginDataGreyText": {
     "message": "الاحتفاظ ببيانات المكون الإضافي حتى إعادة التشغيل",
     "description": "Keep Plugin Data until restart. Found in Expression Options. For Greylist entries."
+  },
+  "keepFileSystemsText": {
+    "message": "الاحتفاظ بنظام الملفات",
+    "description": "Keep File System. Found in Expression Options. For Whitelist entries."
+  },
+  "keepFileSystemsGreyText": {
+    "message": "الاحتفاظ بنظام الملفات حتى إعادة التشغيل",
+    "description": "Keep File System until restart. Found in Expression Options. For Greylist entries."
   },
   "keepServiceWorkersText": {
     "message": "الاحتفاظ بعمال الخدمة",
@@ -483,6 +661,20 @@
       }
     }
   },
+  "manualCleanSiteDataIndexedDB": {
+    "message": "تنظيف IndexedDB لهذا النطاق",
+    "description": "Clean IndexedDB for this domain. Found in Popup clean dropdown menu."
+  },
+  "manualCleanSiteDataIndexedDBDomain": {
+    "message": "مسح كل IndexedDB لـ $domain$",
+    "description": "Clear all IndexedDB for $domain$. Found in Popup clean dropdown menu as mouseover.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "example.com"
+      }
+    }
+  },
   "manualCleanSiteDataLocalStorage": {
     "message": "التخزين المحلي النظيف لهذا النطاق",
     "description": "Clean LocalStorage for this domain. Found in Popup clean dropdown menu."
@@ -508,6 +700,20 @@
       "domain": {
         "content": "$1",
         "example": "example.com"
+      }
+    }
+  },
+  "manualCleanSiteDataFileSystems": {
+    "message": "تنظيف نظام الملفات لهذا النطاق",
+    "description": "Clean File System for this domain. Found in Popup clean dropdown menu."
+  },
+  "manualCleanSiteDataFileSystemsDomain": {
+    "message": "مسح كل نظام الملفات لـ $domain$",
+    "description": "Clear all File System for $domain$. Found in Popup clean dropdown menu as mouseover.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "google.com"
       }
     }
   },
@@ -570,6 +776,10 @@
   "noPrivateLogging": {
     "message": "لن يتم إنشاء سجلات التنظيف لعلامات التبويب في التصفح الخاص / التخفي / غير الخاص.",
     "description": "Cleanup Logs will not be generated for tabs in Private Browsing / Incognito / InPrivate."
+  },
+  "noSearchExpressionsFound": {
+    "message": "لم يتم العثور على تعبيرات من البحث أعلاه.",
+    "description": "No expressions found from search above.  Found in List of Expressions."
   },
   "noRulesText": {
     "message": "لا توجد قواعد مطابقة لهذا النطاق.",
@@ -663,9 +873,29 @@
       }
     }
   },
+  "reasonCADSiteDataCookieRestart": {
+    "message": "تنظيف لتفعيل تنظيف بيانات الموقع لـ $hostname$ عند إعادة التشغيل.",
+    "description": "Clean to trigger Site Data cleaning for $hostname$ on restart. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "hostname": {
+        "content": "$1",
+        "placeholder": "example.com"
+      }
+    }
+  },
   "reasonCleanCookieExpired": {
     "message": "تنظيف جزئي بسبب انتهاء صلاحية ملفات تعريف الارتباط من $hostname$.",
     "description": "Partial clean because of expired cookies from $hostname$. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "hostname": {
+        "content": "$1",
+        "placeholder": "sub.domain.com"
+      }
+    }
+  },
+  "reasonCleanCookieExpiredRestart": {
+    "message": "تنظيف جزئي عند إعادة التشغيل بسبب انتهاء صلاحية ملفات تعريف الارتباط من $hostname$.",
+    "description": "Partial clean because of expired cookies from $hostname$ on restart. Found in Activity Log Detailed Entries.",
     "placeholders": {
       "hostname": {
         "content": "$1",
@@ -704,6 +934,34 @@
       "hostname": {
         "content": "$1",
         "example": "sub.google.com"
+      }
+    }
+  },
+  "reasonCleanPartitionedThirdParty": {
+    "message": "تنظيف لأن $cookieDomain$ ملف تعريف ارتباط مقسّم (CHIPS) لطرف ثالث مخزن ضمن $partition$ لكنه ليس في القائمة البيضاء",
+    "description": "Clean because $cookieDomain$ is a third-party partitioned (CHIPS) cookie stored under $partition$ but is not itself whitelisted. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "cookieDomain": {
+        "content": "$1",
+        "example": ".doubleclick.net"
+      },
+      "partition": {
+        "content": "$2",
+        "example": "youtube.com"
+      }
+    }
+  },
+  "reasonCleanFirstPartyOnly": {
+    "message": "تنظيف لأن $partition$ يحتفظ بملفات تعريف ارتباط الطرف الأول فقط ($cookieDomain$ ملف تعريف ارتباط مقسّم عبر المواقع)",
+    "description": "Clean because the partition site is set to keep first-party cookies only. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "cookieDomain": {
+        "content": "$1",
+        "example": "youtube.com"
+      },
+      "partition": {
+        "content": "$2",
+        "example": "x.com"
       }
     }
   },
@@ -877,6 +1135,10 @@
     "message": "إظهار عدد ملفات تعريف الارتباط لهذا المجال عبر الرمز",
     "description": "Show Number of Cookies for that Domain over the Icon"
   },
+  "siteDataEmptyOnEnable": {
+    "message": "تنظيف البيانات الموجودة لأنواع بيانات التصفح المفعلة حديثًا",
+    "description": "Clean Existing Data for Newly Enabled Browsing Data Types"
+  },
   "siteDataText": {
     "message": "بيانات الموقع",
     "description": "Site Data. Found in Activity Log Summary and Notifications."
@@ -966,5 +1228,69 @@
   "whiteListWordText": {
     "message": "القائمة البيضاء",
     "description": "Whitelist"
+  },
+  "setupRequiredText": {
+    "message": "الاختيار مطلوب. لن ينظف Cookie AutoDelete أي شيء حتى تختار.",
+    "description": "A choice is required. Cookie AutoDelete will not clean anything until you choose."
+  },
+  "setupCleanAllTitle": {
+    "message": "تنظيف كل شيء",
+    "description": "Clean everything"
+  },
+  "setupCleanAllDescription": {
+    "message": "بمجرد إغلاق علامة تبويب، تُحذف ملفات تعريف الارتباط لكل موقع غير مفتوح. سيتم تسجيل خروجك من حساباتك.",
+    "description": "As soon as you close a tab, cookies are deleted for every site that is not open. You will be signed out of your accounts."
+  },
+  "setupChooseTitle": {
+    "message": "اختر ما تريد الاحتفاظ به أولاً",
+    "description": "Choose what to keep first"
+  },
+  "setupChooseDescription": {
+    "message": "اختر المواقع التي تريد البقاء مسجلاً الدخول فيها. ويُنظف كل ما عداها كما في \"تنظيف كل شيء\".",
+    "description": "Pick the sites you want to stay signed in to. Everything else is cleaned as in \"Clean everything\"."
+  },
+  "setupBackText": {
+    "message": "رجوع",
+    "description": "Back"
+  },
+  "setupOpenNowText": {
+    "message": "مفتوحة الآن",
+    "description": "Open now"
+  },
+  "setupKnownText": {
+    "message": "الخدمات المعروفة التي تم العثور عليها",
+    "description": "Known services found"
+  },
+  "setupSearchText": {
+    "message": "البحث عن مواقع أخرى",
+    "description": "Search other sites"
+  },
+  "setupKeepButton": {
+    "message": "الاحتفاظ بالمواقع المحددة وبدء التنظيف",
+    "description": "Keep the selected sites and start cleaning"
+  },
+  "setupDeleteNote": {
+    "message": "ستُحذف ملفات تعريف الارتباط لجميع المواقع الأخرى.",
+    "description": "Cookies of all other sites will be deleted."
+  },
+  "setupPendingText": {
+    "message": "لم يكتمل الإعداد. لن تُحذف أي ملفات تعريف ارتباط حتى تختار.",
+    "description": "Setup is not finished. No cookies are deleted until you choose."
+  },
+  "setupFinishText": {
+    "message": "إنهاء الإعداد",
+    "description": "Finish setup"
+  },
+  "setupReadError": {
+    "message": "تعذرت قراءة ملفات تعريف الارتباط. أعد تحميل هذه الصفحة للمحاولة مرة أخرى.",
+    "description": "Could not read your cookies. Reload this page to try again."
+  },
+  "setupSaveError": {
+    "message": "تعذر حفظ اختيارك. أعد تحميل هذه الصفحة وحاول مرة أخرى.",
+    "description": "Could not save your choice. Reload this page and try again."
+  },
+  "setupWildcardNote": {
+    "message": "يحتفظ example.com بهذا العنوان وبـ www.example.com. ويحتفظ *.example.com أيضًا بكل نطاق فرعي آخر، مثل mail.example.com.",
+    "description": "Difference between a domain and its wildcard"
   }
 }
