@@ -1,15 +1,1043 @@
 {
+  "aboutText": {
+    "message": "Névjegy",
+    "description": "About"
+  },
+  "activeModeDelayText": {
+    "message": "Késleltetés az automatikus törlés előtt",
+    "description": "Delay Before Automatic Cleaning"
+  },
+  "activeModeText": {
+    "message": "Automatikus törlés engedélyezése",
+    "description": "Enable Automatic Cleaning"
+  },
+  "activityLogSiteDataDomainsText": {
+    "message": "$siteData$ törlése lefutott a következőkre: $domains$",
+    "description": "Invoked cleanup of $siteData$ for: $domains$. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "siteData": {
+        "content": "$1",
+        "example": "Cache (translated version)"
+      },
+      "domains": {
+        "content": "$2",
+        "example": "example.com, github.com"
+      }
+    }
+  },
+  "addNewExpressionNotification": {
+    "message": "$expression$ hozzáadása a(z) $listType$ típusú listához a(z) $cookieStore$ sütitárolóban.",
+    "description": "Adding $expression$ to list type $listType$ under cookie store $cookieStore$. Used in notification when right-click action was performed.",
+    "placeholders": {
+      "expression": {
+        "content": "$1",
+        "example": "example.com"
+      },
+      "listType": {
+        "content": "$2",
+        "example": "WHITE"
+      },
+      "cookieStore": {
+        "content": "$3",
+        "example": "'default' -or- 'firefox-container-1 (Personal)'"
+      }
+    }
+  },
+  "addNewExpressionNotificationFailed": {
+    "message": "Nem sikerült lekérni a hozzáadandó domaint onnan, ahol a jobb kattintás történt.",
+    "description": "Could not fetch domain to add from where right-click was issued."
+  },
+  "addNewExpressionNotificationIgnore": {
+    "message": "Ha a kifejezés már létezik, figyelmen kívül marad.",
+    "description": "If expression already exists, this will be ignored. Used in notification when right-click action was performed."
+  },
+  "autoDeleteDisabledText": {
+    "message": "Automatikus törlés kikapcsolva",
+    "description": "Auto-clean disabled"
+  },
+  "autoDeleteEnabledText": {
+    "message": "Automatikus törlés bekapcsolva",
+    "description": "Auto-clean enabled"
+  },
+  "browsingDataNoEmptyWarning": {
+    "message": "FIGYELMEZTETÉS: A meglévő webhelyadatok NEM törlődnek, amikor egy adattípust újonnan bekapcsol. A meglévő adatokat NEM tudjuk törölni, amíg a domainjüket legalább egyszer fel nem keresi, a nem kívánt domaineké sem.",
+    "description": "WARNING:  Existing site data types will NOT be cleaned when newly enabled. We will NOT be able to clean any of the existing data until its domain has been visited at least once, including from unwanted domains. Found in CAD Settings"
+  },
+  "browsingDataWarning": {
+    "message": "FIGYELMEZTETÉS: Az alábbi webhelyadat-törlési beállítások bármelyikének bekapcsolásakor az adott típus ÖSSZES meglévő adata törlődik.",
+    "description": "WARNING: Upon enabling any of the following site data cleanup options, ALL existing data for that type will be cleared. Found in CAD Settings"
+  },
+  "cacheCleanupText": {
+    "message": "Gyorsítótár törlésének engedélyezése (Firefox 78+, Chrome 74+)",
+    "description": "Enable Cache Cleanup (Firefox 78+, Chrome 74+). Found in CAD Settings."
+  },
+  "cacheText": {
+    "message": "Gyorsítótár",
+    "description": "Cache. Primarily used in notifications."
+  },
+  "fileSystemsText": {
+    "message": "Fájlrendszer",
+    "description": "File System. Primarily used in notifications and the activity log."
+  },
+  "fileSystemsCleanupText": {
+    "message": "Fájlrendszer törlésének engedélyezése (Chrome 74+)",
+    "description": "Enable File System Cleanup (Chrome 74+). Found in CAD Settings."
+  },
+  "chromeDebugMode": {
+    "message": "Győződjön meg róla, hogy a „Fejlesztői mód” be van kapcsolva, majd kattintson a „background page” elemre a Nézet vizsgálata alatt.",
+    "description": "Ensure 'Developer Mode' is enabled, then click on 'background page' under Inspect View. This is shown if debug mode is enabled."
+  },
+  "cleanDiscardedText": {
+    "message": "Törlés engedélyezése az elvetett/memóriából kiürített lapoknál",
+    "description": "Enable Cleanup for Discarded/Unloaded Tabs. Found in Settings."
+  },
+  "cleanExpiredCookiesText": {
+    "message": "Minden lejárt süti törlése",
+    "description": "Clean All Expired Cookies. Found in Settings."
+  },
+  "cleanIgnoringOpenTabsText": {
+    "message": "Törlés, a nyitott lapokkal együtt",
+    "description": "Clean, include open tabs. Found in the additional cleanup options in the popup."
+  },
+  "cleanText": {
+    "message": "Törlés",
+    "description": "Clean"
+  },
+  "cleanupDomainChangeText": {
+    "message": "Törlés engedélyezése domainváltáskor",
+    "description": "Enable Cleanup on Domain Change"
+  },
+  "cleanupActionsBypass": {
+    "message": "Figyelmeztetés – az alábbi műveletek figyelmen kívül hagyják a beállításokat!",
+    "description": "Warning - Actions below ignore settings! Found in the additional cleanup options in the popup."
+  },
+  "cleanupLogText": {
+    "message": "Törlési napló",
+    "description": "Cleanup Log"
+  },
+  "clearLogsText": {
+    "message": "Naplók törlése",
+    "description": "Clear Logs"
+  },
+  "consoleDebugMode": {
+    "message": "Kattintson a Konzol fülre",
+    "description": "Click on the Console Tab. Found after enabling debug mode."
+  },
+  "containerSiteDataWarning": {
+    "message": "FIGYELMEZTETÉS: A konténerlapok és a fenti további böngészési adatok törlése együtt a böngésző API-korlátai miatt nem kívánt mellékhatásokat okozhat. A sütik kivételével a webhelyadatok gazdagépnév szerint, MINDEN konténerből törlődnek.",
+    "description": "WARNING: Enabling Container Tabs with any of the additional browsing data cleanups above may cause unwanted side effects due to browser API limitations. Site data types, with the exception of cookies, will be cleared by hostname for ALL containers. Found in CAD Settings."
+  },
+  "contextMenusParentClean": {
+    "message": "Kézi törlés menü",
+    "description": "Manual Cleaning Menu. Shown on right-clicks of Page/Browser Action."
+  },
+  "contextMenusParentExpression": {
+    "message": "Domain/kifejezés hozzáadása menü",
+    "description": "Add Domain/Expression Menu. Shown on right-clicks of Page/Link/Selection."
+  },
+  "contextMenusSelectedDomainLink": {
+    "message": "Csak a kijelölt hivatkozás domainjéhez",
+    "description": "For domain only of selected link. Shown in right-click menu."
+  },
+  "contextMenusSelectedDomainPage": {
+    "message": "Csak a kijelölt oldal domainjéhez",
+    "description": "For domain only of selected page. Shown in right-click menu."
+  },
+  "contextMenusSelectedDomainText": {
+    "message": "Csak a kijelölt szöveg domainjéhez: $selected$",
+    "description": "For domain only of selected text: $selected$. Shown in right-click menu.",
+    "placeholders": {
+      "selected": {
+        "content": "$1",
+        "example": "github.com"
+      }
+    }
+  },
+  "contextMenusSelectedSubdomainLink": {
+    "message": "A kijelölt hivatkozás domainjének minden aldomainjéhez",
+    "description": "For all subdomains with domain of selected link. Shown in right-click menu."
+  },
+  "contextMenusSelectedSubdomainPage": {
+    "message": "A kijelölt oldal domainjének minden aldomainjéhez",
+    "description": "For all subdomains with domain of selected page. Shown in right-click menu."
+  },
+  "contextMenusSelectedSubdomainText": {
+    "message": "A kijelölt szöveg domainjének minden aldomainjéhez: $selected$",
+    "description": "For all subdomains with domain of selected text: $selected$. Shown in right-click menu.",
+    "placeholders": {
+      "selected": {
+        "content": "$1",
+        "example": "github.com"
+      }
+    }
+  },
+  "contextualIdentitiesAutoRemoveText": {
+    "message": "A kifejezéslista automatikus eltávolítása, amikor a konténerét eltávolítják.",
+    "description": "Enable Automatic Removal of Expression List when its Container is Removed. Only in Firefox."
+  },
+  "contextualIdentitiesEnabledText": {
+    "message": "Konténerlapok támogatásának engedélyezése",
+    "description": "Enable Support for Container Tabs. Currently only in Firefox."
+  },
   "extensionName": {
     "message": "Cookie AutoDelete V3",
     "description": "Name of the extension."
+  },
+  "faqText": {
+    "message": "Gyakori kérdések, ismert problémák és megoldások",
+    "description": "Frequently Asked Questions, Common issues and solutions"
+  },
+  "filterDebugMode": {
+    "message": "Ha csak a bővítmény hibakeresési kimenetét szeretné látni, szűrje a kimenetet a következő sorra:",
+    "description": "To see only debug outputs by this extension, filter output by the following line. Found after enabling debug mode."
+  },
+  "filterText": {
+    "message": "Szűrés",
+    "description": "Filter"
+  },
+  "firefoxBuildText": {
+    "message": "Mozilla Firefox-build",
+    "description": "Link text on the About page pointing to the Firefox build on GitHub Releases."
+  },
+  "greyListWordText": {
+    "message": "Szürkelista",
+    "description": "Greylist"
+  },
+  "groupExpressionDefaultNotice": {
+    "message": "Alapértelmezett beállításokat szeretne az új kifejezésekhez? Ez továbbfejlesztve maga is kifejezésbeállítás lett! A kezdéshez nyissa meg ezt: $listExpression$",
+    "description": "Looking to set default expression options for new expressions?  It has been enhanced to be an expression option itself!  Visit $listExpression$ to get started!  Shown in Settings",
+    "placeholders": {
+      "listExpression": {
+        "content": "$1",
+        "example": "List of Expressions <- the translated version"
+      }
+    }
+  },
+  "importCoreSettingsFailed": {
+    "message": "Az alapbeállítások importálása nem sikerült – ismeretlen beállítás található",
+    "description": "Import Core Settings Failed - Found unknown setting"
+  },
+  "importCoreSettingsText": {
+    "message": "Alapbeállítások importálása...",
+    "description": "Import Core Settings... Found in CAD Settings."
+  },
+  "importFileNotFound": {
+    "message": "A fájl nem található: $filename$",
+    "description": "File not found: $filename$.  Found in List of Expressions and CAD Settings.",
+    "placeholders": {
+      "filename": {
+        "content": "$1",
+        "example": "filename.json"
+      }
+    }
+  },
+  "importFileTypeInvalid": {
+    "message": "A megadott fájl típusát nem kezeljük",
+    "description": "File given is not a type we handle"
+  },
+  "importFileValidationFailed": {
+    "message": "A megadott fájl nem felelt meg az ellenőrzésen",
+    "description": "File given failed validation"
+  },
+  "importInvalidExpressions": {
+    "message": "A fájl importálásakor érvénytelen kifejezés(eke)t találtunk. Alább az okkal együtt felsoroljuk őket. Javítsa ki a hibákat a fájlban, majd próbálja újra az importálást.",
+    "description": "Detected invalid expression(s) from file import. They are noted below with its reason. Check and fix any errors in that file and try importing again. Found in List of Expressions when imported file as expressions that aren't valid."
+  },
+  "importListNotArray": {
+    "message": "$identifier$ nem tömblistaként van formázva.",
+    "description": "$identifier$ is not formatted as an array list.  Found in List of Expressions during import validation.",
+    "placeholders": {
+      "identifier": {
+        "content": "$1",
+        "example": "jsonObjectKey"
+      }
+    }
+  },
+  "importMissingKey": {
+    "message": "Hiányzó azonosító",
+    "description": "Missing identifier"
+  },
+  "importURLSText": {
+    "message": "Kifejezések importálása...",
+    "description": "Import Expressions... Found in List of Expressions."
+  },
+  "importValidExpressions": {
+    "message": "$num$ kifejezés sikeresen hozzáadva az importált fájlból: $filename$.",
+    "description": "Successfully added $num$ expression(s) from imported file: $filename$.  Found in List of Expressions after successful valid expressions from import.",
+    "placeholders": {
+      "num": {
+        "content": "$1",
+        "example": "5"
+      },
+      "filename": {
+        "content": "$2",
+        "example": "filename.json"
+      }
+    }
+  },
+  "indexedDBCleanupText": {
+    "message": "IndexedDB törlésének engedélyezése (Firefox 77+, Chrome 74+)",
+    "description": "Enable IndexedDB Cleanup (Firefox 77+, Chrome 74+). Found in CAD Settings."
+  },
+  "indexedDBText": {
+    "message": "IndexedDB",
+    "description": "IndexedDB. Primarily used in notifications."
+  },
+  "inputErrorComma": {
+    "message": "Vessző csak reguláris kifejezésben használható.",
+    "description": "Commas are only allowed in Regular Expressions. Found in editing expression errors."
+  },
+  "inputErrorEmpty": {
+    "message": "A módosított kifejezés nem lehet üres!",
+    "description": "Revised expression cannot be empty!  Found in editing expression errors."
+  },
+  "inputErrorRegExp": {
+    "message": "A reguláris kifejezés érvénytelen. $RegexError$",
+    "description": "Regular Expression is not valid. <Error from new RegExp()>. Found in editing expression errors.",
+    "placeholders": {
+      "RegexError": {
+        "content": "$1",
+        "example": "SyntaxError:  unterminated character class."
+      }
+    }
+  },
+  "inputErrorSlashEndMissingStart": {
+    "message": "Záró perjel található, de hiányzik a reguláris kifejezés nyitó perjele. Domaineknél távolítsa el a záró perjelet.",
+    "description": "End slash detected, but missing start slash for Regular Expression. Remove end slash for domains. Found in editing expression errors."
+  },
+  "inputErrorSlashStartMissingEnd": {
+    "message": "Nyitó perjel található, de hiányzik a reguláris kifejezés záró perjele.",
+    "description": "Start slash detected, but missing end slash for Regular Expression. Found in editing expression errors."
+  },
+  "inputErrorSpace": {
+    "message": "A gazdagépnevek nem tartalmazhatnak szóközt.",
+    "description": "Spaces are not allowed in hostnames. Found in editing expression errors."
+  },
+  "inputAddSuccess": {
+    "message": "$num$ kifejezés sikeresen hozzáadva $listType$ típussal az aktuálisan aktív listához.",
+    "description": "Successfully added $num$ expression(s) to $listType$ Type in the currently active list.  Found in List of Expressions after successful inputs.",
+    "placeholders": {
+      "num": {
+        "content": "$1",
+        "example": "5"
+      },
+      "listType": {
+        "content": "$2",
+        "example": "GreyList"
+      }
+    }
+  },
+  "invalidNewExpressions": {
+    "message": "Érvénytelen új kifejezés(eke)t találtunk. Alább az okkal együtt felsoroljuk őket, és fent megmaradtak szerkesztésre.",
+    "description": "Detected invalid new expression(s). They are noted below with its reason and have been kept above for editing. Found in List of Expressions Settings Page."
+  },
+  "keepAllCookiesText": {
+    "message": "Minden süti megtartása",
+    "description": "Keep All Cookies. Found in Expression Options. For Whitelist entries."
+  },
+  "keepAllCookiesGreyText": {
+    "message": "Minden süti megtartása újraindításig",
+    "description": "Keep All Cookies until restart. Found in Expression Options. For Greylist entries."
+  },
+  "cookiesToKeepText": {
+    "message": "Megtartandó sütik",
+    "description": "Label for the cookie-keeping policy dropdown. Found in Expression Options."
+  },
+  "keepFirstPartyOnlyText": {
+    "message": "Csak belső (first-party) sütik",
+    "description": "Keep only first-party cookies; delete cross-site partitioned (CHIPS) cookies. For Whitelist entries. Found in Expression Options."
+  },
+  "keepFirstPartyOnlyGreyText": {
+    "message": "Csak belső (first-party) sütik újraindításig",
+    "description": "Greylist variant of keepFirstPartyOnlyText. Found in Expression Options."
+  },
+  "keepSelectedCookiesText": {
+    "message": "Kiválasztott sütik megtartása…",
+    "description": "Keep only the individually selected cookie names. For Whitelist entries. Found in Expression Options."
+  },
+  "keepSelectedCookiesGreyText": {
+    "message": "Kiválasztott sütik megtartása újraindításig…",
+    "description": "Greylist variant of keepSelectedCookiesText. Found in Expression Options."
+  },
+  "keepCacheText": {
+    "message": "Gyorsítótár megtartása",
+    "description": "Keep Cache. Found in Expression Options. For Whitelist entries."
+  },
+  "keepCacheGreyText": {
+    "message": "Gyorsítótár megtartása újraindításig",
+    "description": "Keep Cache until restart. Found in Expression Options. For Greylist entries."
+  },
+  "keepDefaultIcon": {
+    "message": "Alapértelmezett ikon megtartása minden listatípusnál",
+    "description": "Keep Default Icons on all list types. Disabled: keep blue icon, grey for automatic cleaning disabled. Enabled: red/yellow/blue depending on matching expressions in list."
+  },
+  "keepIndexedDBText": {
+    "message": "IndexedDB megtartása",
+    "description": "Keep IndexedDB. Found in Expression Options. For Whitelist entries."
+  },
+  "keepIndexedDBGreyText": {
+    "message": "IndexedDB megtartása újraindításig",
+    "description": "Keep IndexedDB until restart. Found in Expression Options. For Greylist entries."
+  },
+  "keepLocalstorageText": {
+    "message": "LocalStorage megtartása",
+    "description": "Keep LocalStorage. Found in Expression Options. For Whitelist entries."
+  },
+  "keepLocalstorageGreyText": {
+    "message": "LocalStorage megtartása újraindításig",
+    "description": "Keep LocalStorage until restart. Found in Expression Options. For Greylist entries."
+  },
+  "keepPluginDataText": {
+    "message": "Bővítményadatok megtartása",
+    "description": "Keep Plugin Data. Found in Expression Options. For Whitelist entries."
+  },
+  "keepPluginDataGreyText": {
+    "message": "Bővítményadatok megtartása újraindításig",
+    "description": "Keep Plugin Data until restart. Found in Expression Options. For Greylist entries."
+  },
+  "keepFileSystemsText": {
+    "message": "Fájlrendszer megtartása",
+    "description": "Keep File System. Found in Expression Options. For Whitelist entries."
+  },
+  "keepFileSystemsGreyText": {
+    "message": "Fájlrendszer megtartása újraindításig",
+    "description": "Keep File System until restart. Found in Expression Options. For Greylist entries."
+  },
+  "keepServiceWorkersText": {
+    "message": "Service Workerek megtartása",
+    "description": "Keep Service Workers. Found in Expression Options. For Whitelist entries."
+  },
+  "keepServiceWorkersGreyText": {
+    "message": "Service Workerek megtartása újraindításig",
+    "description": "Keep Service Workers until restart. Found in Expression Options. For Greylist entries."
+  },
+  "keepText": {
+    "message": "Megtartás",
+    "description": "Keep"
+  },
+  "listTypeText": {
+    "message": "Listatípus",
+    "description": "List Type"
+  },
+  "localStorageCleanupText": {
+    "message": "LocalStorage törlésének engedélyezése (Firefox 58+, Chrome 74+)",
+    "description": "Enable LocalStorage Cleanup (Firefox 58+, Chrome 74+). Found in CAD Settings."
+  },
+  "localStorageText": {
+    "message": "LocalStorage",
+    "description": "LocalStorage. Primarily used in notifications."
+  },
+  "manualActionNotification": {
+    "message": "Kézi művelet értesítése",
+    "description": "Manual Action Notification - used as Notification Title."
+  },
+  "manualCleanError": {
+    "message": "$siteData$ nem törölhető ennél a lapnál:",
+    "description": "$siteData$ cannot be cleaned for tab:. Shown as notification if manual clean cookies cannot be done.",
+    "placeholders": {
+      "siteData": {
+        "content": "$1",
+        "example": "Cookies"
+      }
+    }
+  },
+  "manualCleanNothing": {
+    "message": "Nem található törlendő $siteData$ itt: $url$.",
+    "description": "No $siteData$ were found for cleaning on $url$. Used in notification after manual clean.",
+    "placeholders": {
+      "siteData": {
+        "content": "$1",
+        "example": "Cookies"
+      },
+      "url": {
+        "content": "$2",
+        "example": "example.com"
+      }
+    }
+  },
+  "manualCleanRemoved": {
+    "message": "$deleted$ / $total$ eltávolítva.",
+    "description": "Removed $deleted$ of $total$. Used as part of success notification on manual clean.",
+    "placeholders": {
+      "deleted": {
+        "content": "$1",
+        "example": "5"
+      },
+      "total": {
+        "content": "$2",
+        "example": "5"
+      }
+    }
+  },
+  "manualCleanSiteDataAll": {
+    "message": "Minden törlése ennél a domainnél",
+    "description": "Clean All for this domain. Found in Popup clean dropdown menu."
+  },
+  "manualCleanSiteDataAllDomain": {
+    "message": "$domain$ minden webhelyadatának törlése",
+    "description": "Clear all site data for $domain$. Found in Popup clean dropdown menu as mouseover.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "example.com"
+      }
+    }
+  },
+  "manualCleanSiteDataCache": {
+    "message": "Gyorsítótár törlése ennél a domainnél",
+    "description": "Clean Cache for this domain. Found in Popup clean dropdown menu."
+  },
+  "manualCleanSiteDataCacheDomain": {
+    "message": "$domain$ teljes gyorsítótárának törlése",
+    "description": "Clear all Cache for $domain$. Found in Popup clean dropdown menu as mouseover.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "example.com"
+      }
+    }
+  },
+  "manualCleanSiteDataCookies": {
+    "message": "Sütik törlése ennél a domainnél",
+    "description": "Clean Cookies for this domain. Found in Popup clean dropdown menu."
+  },
+  "manualCleanSiteDataCookiesDomain": {
+    "message": "$domain$ összes sütijének törlése",
+    "description": "Clear all Cookies for $domain$. Found in Popup clean dropdown menu as mouseover.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "example.com"
+      }
+    }
+  },
+  "manualCleanSiteDataIndexedDB": {
+    "message": "IndexedDB törlése ennél a domainnél",
+    "description": "Clean IndexedDB for this domain. Found in Popup clean dropdown menu."
+  },
+  "manualCleanSiteDataIndexedDBDomain": {
+    "message": "$domain$ teljes IndexedDB-jének törlése",
+    "description": "Clear all IndexedDB for $domain$. Found in Popup clean dropdown menu as mouseover.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "example.com"
+      }
+    }
+  },
+  "manualCleanSiteDataLocalStorage": {
+    "message": "LocalStorage törlése ennél a domainnél",
+    "description": "Clean LocalStorage for this domain. Found in Popup clean dropdown menu."
+  },
+  "manualCleanSiteDataLocalStorageDomain": {
+    "message": "$domain$ teljes LocalStorage-ának törlése",
+    "description": "Clear all LocalStorage for $domain$. Found in Popup clean dropdown menu as mouseover.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "example.com"
+      }
+    }
+  },
+  "manualCleanSiteDataPluginData": {
+    "message": "Bővítményadatok törlése ennél a domainnél",
+    "description": "Clean Plugin Data for this domain. Found in Popup clean dropdown menu."
+  },
+  "manualCleanSiteDataPluginDataDomain": {
+    "message": "$domain$ összes bővítményadatának törlése",
+    "description": "Clear all Plugin Data for $domain$. Found in Popup clean dropdown menu as mouseover.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "example.com"
+      }
+    }
+  },
+  "manualCleanSiteDataFileSystems": {
+    "message": "Fájlrendszer törlése ennél a domainnél",
+    "description": "Clean File System for this domain. Found in Popup clean dropdown menu."
+  },
+  "manualCleanSiteDataFileSystemsDomain": {
+    "message": "$domain$ teljes fájlrendszerének törlése",
+    "description": "Clear all File System for $domain$. Found in Popup clean dropdown menu as mouseover.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "google.com"
+      }
+    }
+  },
+  "manualCleanSiteDataServiceWorkers": {
+    "message": "Service Workerek törlése ennél a domainnél",
+    "description": "Clean Service Workers for this domain. Found in Popup clean dropdown menu."
+  },
+  "manualCleanSiteDataServiceWorkersDomain": {
+    "message": "$domain$ összes Service Workerének törlése",
+    "description": "Clear all Service Workers for $domain$. Found in Popup clean dropdown menu as mouseover.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "example.com"
+      }
+    }
+  },
+  "manualCleanSuccess": {
+    "message": "$siteData$ törlésének eredménye itt: $url$:",
+    "description": "Cleanup for $siteData$ on $url$ result:  Shown as notification after successful manual cleaning.",
+    "placeholders": {
+      "siteData": {
+        "content": "$1",
+        "example": "Cookies"
+      },
+      "url": {
+        "content": "$2",
+        "example": "example.com"
+      }
+    }
+  },
+  "manualNotificationsText": {
+    "message": "Értesítés megjelenítése a webhelyadatok kézi törléséről",
+    "description": "Show Notification from Manual Site Data Cleanups. Found in settings"
+  },
+  "matchedDomainExpressionText": {
+    "message": "Egyező domainkifejezés",
+    "description": "Matched Domain Expression"
+  },
+  "menuText": {
+    "message": "Menü",
+    "description": "Menu. Only shown when the settings screen is small / when the hamburger icon shows / when the menu is collapsed."
+  },
+  "minutesText": {
+    "message": "perc",
+    "description": "minute(s)"
+  },
+  "missingContainerText": {
+    "message": "ÉRVÉNYTELEN KONTÉNER",
+    "description": "INVALID CONTAINER. Shown when a CAD list exists but cannot link id to available containers (Firefox)."
+  },
+  "noCleanupLogText": {
+    "message": "Nem található törlési napló",
+    "description": "No Cleanup Logs Found"
+  },
+  "noExpressionsText": {
+    "message": "Nincs megadott kifejezés.",
+    "description": "No expressions defined."
+  },
+  "noPrivateLogging": {
+    "message": "A privát böngészés / inkognitó / InPrivate lapokról nem készül törlési napló.",
+    "description": "Cleanup Logs will not be generated for tabs in Private Browsing / Incognito / InPrivate."
+  },
+  "noSearchExpressionsFound": {
+    "message": "A fenti keresés nem talált kifejezést.",
+    "description": "No expressions found from search above.  Found in List of Expressions."
+  },
+  "noRulesText": {
+    "message": "Egy szabály sem illik erre a domainre.",
+    "description": "No rules matched this domain"
+  },
+  "noneText": {
+    "message": "Nincs",
+    "description": "None"
+  },
+  "notificationContent": {
+    "message": "Egyes webhelyadatok, köztük $Num$ süti, eltávolítva $total$ domainről, többek között: $Websites$",
+    "description": "Some site data, including 123 Cookie(s), removed from 8 domain(s), including: google.com, facebook.com",
+    "placeholders": {
+      "num": {
+        "content": "$1",
+        "example": "123"
+      },
+      "total": {
+        "content": "$2",
+        "example": "8"
+      },
+      "websites": {
+        "content": "$3",
+        "example": "google.com, facebook.com"
+      }
+    }
+  },
+  "notificationDisabledText": {
+    "message": "Értesítések kikapcsolva",
+    "description": "Notification disabled"
+  },
+  "notificationEnabledText": {
+    "message": "Értesítések bekapcsolva",
+    "description": "Notification enabled"
   },
   "notificationTitle": {
     "message": "Cookies were deleted!",
     "description": "Cookies were deleted!  Used in Notification Title."
   },
+  "notificationTitleSiteData": {
+    "message": "Webhelyadatok eltávolítása elindult!",
+    "description": "Site Data Removal Triggered!  Used in Notification Title."
+  },
+  "notifyCookieCleanupDelayText": {
+    "message": "Értesítések időtartama",
+    "description": "Duration for Notifications"
+  },
+  "notifyCookieCleanUpText": {
+    "message": "Értesítés megjelenítése automatikus törlés után",
+    "description": "Show Notification After Automatic Cleanup. Found in settings."
+  },
+  "oldReleasesText": {
+    "message": "A régebbi kiadási megjegyzések online itt olvashatók:",
+    "description": "Older release notes can be viewed online at"
+  },
+  "openDebugMode": {
+    "message": "A hibakeresési kimenet megtekintéséhez nyisson új lapot, és keresse fel",
+    "description": "To view the debug outputs, open a new tab and visit"
+  },
+  "optionsText": {
+    "message": "Beállítások",
+    "description": "Options"
+  },
+  "pluginDataCleanupText": {
+    "message": "Bővítményadatok törlésének engedélyezése (Firefox 78+, Chrome 74+)",
+    "description": "Enable Plugin Data Cleanup (Firefox 78+, Chrome 74+). Found in CAD Settings."
+  },
+  "pluginDataText": {
+    "message": "Bővítményadatok",
+    "description": "Plugin Data. Primarily used in notifications."
+  },
+  "popupCookieCountText": {
+    "message": "Sütik",
+    "description": "Cookies. Due to visual formatting, Cookie Count will always be located on the right side after the colon. Found in Popup near top-right."
+  },
   "preferencesText": {
     "message": "Beállítások",
     "description": "Settings"
+  },
+  "questionExpression": {
+    "message": "Hogyan működnek a kifejezések?",
+    "description": "How do Expressions work?"
+  },
+  "reasonCADSiteDataCookie": {
+    "message": "Törlés a webhelyadatok törlésének elindításához: $hostname$.",
+    "description": "Clean to trigger Site Data cleaning for $hostname$. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "hostname": {
+        "content": "$1",
+        "placeholder": "example.com"
+      }
+    }
+  },
+  "reasonCADSiteDataCookieRestart": {
+    "message": "Törlés a webhelyadatok törlésének elindításához újraindításkor: $hostname$.",
+    "description": "Clean to trigger Site Data cleaning for $hostname$ on restart. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "hostname": {
+        "content": "$1",
+        "placeholder": "example.com"
+      }
+    }
+  },
+  "reasonCleanCookieExpired": {
+    "message": "Részleges törlés lejárt sütik miatt: $hostname$.",
+    "description": "Partial clean because of expired cookies from $hostname$. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "hostname": {
+        "content": "$1",
+        "placeholder": "sub.domain.com"
+      }
+    }
+  },
+  "reasonCleanCookieExpiredRestart": {
+    "message": "Részleges törlés újraindításkor lejárt sütik miatt: $hostname$.",
+    "description": "Partial clean because of expired cookies from $hostname$ on restart. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "hostname": {
+        "content": "$1",
+        "placeholder": "sub.domain.com"
+      }
+    }
+  },
+  "reasonCleanCookieName": {
+    "message": "Részleges törlés, mert $matchedExpression$ egyezik itt: $listType$",
+    "description": "Partial clean because of matched $matchedExpression$ in the $listType$. Used in cleanup logs.",
+    "placeholders": {
+      "matchedExpression": {
+        "content": "$1",
+        "example": "*.google.com"
+      },
+      "listType": {
+        "content": "$2",
+        "example": "Whitelist"
+      }
+    }
+  },
+  "reasonCleanGreyList": {
+    "message": "Törlés az indításkori törlés miatt, mert $matchedExpression$ a szürkelistán van",
+    "description": "Clean because of startup cleanup and $matchedExpression$ is in the Greylist. Used in cleanup log.",
+    "placeholders": {
+      "matchedExpression": {
+        "content": "$1",
+        "example": "*.google.com"
+      }
+    }
+  },
+  "reasonCleanNoList": {
+    "message": "Törlés, mert $hostname$ nincs a fehér- vagy szürkelistán",
+    "description": "Clean because $hostname$ is not in the White or Grey lists",
+    "placeholders": {
+      "hostname": {
+        "content": "$1",
+        "example": "sub.google.com"
+      }
+    }
+  },
+  "reasonCleanPartitionedThirdParty": {
+    "message": "Törlés, mert $cookieDomain$ a(z) $partition$ alatt tárolt, harmadik féltől származó particionált (CHIPS) süti, de maga nincs a fehérlistán",
+    "description": "Clean because $cookieDomain$ is a third-party partitioned (CHIPS) cookie stored under $partition$ but is not itself whitelisted. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "cookieDomain": {
+        "content": "$1",
+        "example": ".doubleclick.net"
+      },
+      "partition": {
+        "content": "$2",
+        "example": "youtube.com"
+      }
+    }
+  },
+  "reasonCleanFirstPartyOnly": {
+    "message": "Törlés, mert $partition$ csak a belső sütiket tartja meg ($cookieDomain$ webhelyek közötti particionált süti)",
+    "description": "Clean because the partition site is set to keep first-party cookies only. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "cookieDomain": {
+        "content": "$1",
+        "example": "youtube.com"
+      },
+      "partition": {
+        "content": "$2",
+        "example": "x.com"
+      }
+    }
+  },
+  "reasonCleanStartupNoList": {
+    "message": "Törlés az indításkori törlés miatt, mert $hostname$ nincs a fehér- vagy szürkelistán",
+    "description": "Clean because of startup cleanup and $hostname$ is not in the White or Grey lists",
+    "placeholders": {
+      "hostname": {
+        "content": "$1",
+        "example": "sub.google.com"
+      }
+    }
+  },
+  "reasonKeep": {
+    "message": "Megtartás, mert $matchedExpression$ egyezik itt: $listType$",
+    "description": "Keep because of matched $matchedExpression$ in the $listType$",
+    "placeholders": {
+      "matchedExpression": {
+        "content": "$1",
+        "example": "*.google.com"
+      },
+      "listType": {
+        "content": "$2",
+        "example": "Whitelist"
+      }
+    }
+  },
+  "reasonKeepOpenTab": {
+    "message": "Megtartás a(z) *.$mainDomain$ nyitott lapjai miatt",
+    "description": "Keep because of open tabs of *.$mainDomain$",
+    "placeholders": {
+      "mainDomain": {
+        "content": "$1",
+        "example": "google.com"
+      }
+    }
+  },
+  "reasonTabsWereIgnored": {
+    "message": "és a nyitott lapok is figyelmen kívül maradtak",
+    "description": "[Clean because of sub.google.com is not in the White or Grey lists] and also open tabs were ignored"
+  },
+  "reasonTabsWereNotIgnored": {
+    "message": "vagy egyetlen nyitott lapon sem",
+    "description": "[Clean because of sub.google.com is not in the White or Grey lists] or in any open tabs"
+  },
+  "releaseNotesText": {
+    "message": "Kiadási megjegyzések",
+    "description": "Release Notes"
+  },
+  "removeActivityLogEntryText": {
+    "message": "Naplóbejegyzés eltávolítása",
+    "description": "Remove Log Entry. Shown in summary activity log for individual log removal."
+  },
+  "removeAllExpressions": {
+    "message": "Minden kifejezés eltávolítása",
+    "description": "Remove All Expressions"
+  },
+  "removeAllExpressionsConfirm": {
+    "message": "Biztosan eltávolítja MIND a(z) $expressionCount$ mentett kifejezést $listCount$ listából?\n\nEZ NEM VONHATÓ VISSZA!\n\nA törléshez írja be: [ $expressionCount$ ], majd kattintson az OK gombra.",
+    "description": "Are you sure you want to remove ALL ($expressionCount$) saved expression(s) from ($listCount$) list(s)?\n\nTHIS CANNOT BE UNDONE!\n\nType [ $expressionCount$ ] and click OK to delete. Popup prompt if Delete All Expression is clicked.",
+    "placeholders": {
+      "expressionCount": {
+        "content": "$1",
+        "example": "75"
+      },
+      "listCount": {
+        "content": "$2",
+        "example": "5"
+      }
+    }
+  },
+  "removeAllExpressionsNoneFound": {
+    "message": "Nincs eltávolítandó kifejezés!",
+    "description": "No expressions to remove!"
+  },
+  "removeExpressionText": {
+    "message": "Kifejezés eltávolítása",
+    "description": "Remove expression"
+  },
+  "removeListText": {
+    "message": "A kiválasztott lista minden kifejezésének eltávolítása",
+    "description": "Remove All Expressions from Selected List. Shown in List of Expressions, only on Firefox and if containers/contextual identities is enabled."
+  },
+  "removeStorageCount": {
+    "message": "$count$ elem eltávolítva innen: $storageType$.",
+    "description": "Removed $count$ item(s) from $storageType$. Used in manual localstorage clean notification.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      },
+      "storageType": {
+        "content": "$2",
+        "example": "LocalStorage"
+      }
+    }
+  },
+  "reportIssuesText": {
+    "message": "Hibák bejelentése és funkciók javaslása",
+    "description": "Report issues and suggest features"
+  },
+  "resetCookieCounterText": {
+    "message": "Sütiszámlálók nullázása",
+    "description": "Reset Cookie Counters. Button in Welcome Page."
+  },
+  "resetExtensionDataText": {
+    "message": "Bővítményadatok visszaállítása",
+    "description": "Reset Extension Data"
+  },
+  "restoreText": {
+    "message": "Visszaállítás",
+    "description": "Restore. Restores cookies that was cleaned up by this extension. Found in Activity Log entries."
+  },
+  "reviewLinkMessage": {
+    "message": "Köszönjük, hogy kipróbálta ezt: $cadTitle$. Ha tetszett, kérjük, írjon értékelést.",
+    "description": "Thanks for trying out Cookie AutoDelete. If you liked it, then please give a review.",
+    "placeholders": {
+      "cadTitle": {
+        "content": "$1",
+        "example": "Cookie AutoDelete"
+      }
+    }
+  },
+  "saveExpressionText": {
+    "message": "Kifejezés mentése",
+    "description": "Save expression"
+  },
+  "secondsText": {
+    "message": "másodperc",
+    "description": "second(s)"
+  },
+  "serviceWorkersCleanupText": {
+    "message": "Service Workerek törlésének engedélyezése (Firefox 77+, Chrome 74+)",
+    "description": "Enable Service Workers Cleanup (Firefox 77+, Chrome 74+). Found in CAD Settings."
+  },
+  "serviceWorkersText": {
+    "message": "Service Workerek",
+    "description": "Service Workers. Primarily used in notifications."
+  },
+  "sessionStorageText": {
+    "message": "SessionStorage",
+    "description": "SessionStorage. Used in manual localstorage clean notification"
+  },
+  "settingGroupAutoClean": {
+    "message": "Automatikus törlés beállításai",
+    "description": "Automatic Cleaning Options"
+  },
+  "settingGroupExpression": {
+    "message": "Kifejezésbeállítások",
+    "description": "Expression Options"
+  },
+  "settingGroupExtension": {
+    "message": "Bővítménybeállítások",
+    "description": "Extension Options"
+  },
+  "settingGroupOtherBrowsing": {
+    "message": "Egyéb böngészési adatok törlésének beállításai",
+    "description": "Other Browsing Data Cleanup Options"
+  },
+  "settingsText": {
+    "message": "$CAD$ beállítások",
+    "description": "$CAD$ Settings",
+    "placeholders": {
+      "CAD": {
+        "content": "CAD",
+        "example": "CAD - Short form of Cookie AutoDelete"
+      }
+    }
+  },
+  "showNumberOfCookiesInIconText": {
+    "message": "A domain sütijeinek száma az ikonon",
+    "description": "Show Number of Cookies for that Domain over the Icon"
+  },
+  "siteDataEmptyOnEnable": {
+    "message": "Meglévő adatok törlése az újonnan engedélyezett böngészési adattípusoknál",
+    "description": "Clean Existing Data for Newly Enabled Browsing Data Types"
+  },
+  "siteDataText": {
+    "message": "Webhelyadatok",
+    "description": "Site Data. Found in Activity Log Summary and Notifications."
+  },
+  "sizePopupText": {
+    "message": "Felugró ablak mérete (px)",
+    "description": "Size of Popup (in px). This sets the font size in the Popup."
+  },
+  "sizeSettingText": {
+    "message": "Beállítási oldalak mérete (px)",
+    "description": "Size of Setting Pages (in px). This sets the font size in the Setting Pages."
+  },
+  "stopEditingText": {
+    "message": "Szerkesztés befejezése",
+    "description": "Stop editing"
+  },
+  "successText": {
+    "message": "Sikerült!",
+    "description": "Success!"
+  },
+  "toGreyListText": {
+    "message": "Hozzáadás a szürkelistához (törlés a böngésző újraindításakor)",
+    "description": "Add to Greylist (Clean on Browser Restart)"
+  },
+  "toWhiteListText": {
+    "message": "Hozzáadás a fehérlistához (soha ne törölje)",
+    "description": "Add to Whitelist (Never Clean)"
+  },
+  "toggleNotificationText": {
+    "message": "Értesítések be- vagy kikapcsolása",
+    "description": "Toggle to enable or disable notifications"
+  },
+  "toggleToGreyListWordText": {
+    "message": "Váltás szürkelistára",
+    "description": "Toggle to greylist"
+  },
+  "toggleToWhiteListWordText": {
+    "message": "Váltás fehérlistára",
+    "description": "Toggle to whitelist"
+  },
+  "versionNumberText": {
+    "message": "$CAD$ verzió",
+    "description": "$CAD$ version 3.2.1. The actual number is formatted differently and will be right below this text.",
+    "placeholders": {
+      "CAD": {
+        "content": "$1",
+        "example": "CAD or Cookie AutoDelete"
+      }
+    }
   },
   "versionText": {
     "message": "$browser$ verzió",
@@ -21,12 +1049,244 @@
       }
     }
   },
+  "welcomeMessage": {
+    "message": "Üdvözöljük! Ebben a munkamenetben a(z) $cadTitle$ $sessionDeleted$ sütit törölt, összesen pedig $totalDeleted$ sütit.",
+    "description": "Hi there! During this session, Cookie AutoDelete has deleted 123 cookies and in total 456 cookies.",
+    "placeholders": {
+      "cadTitle": {
+        "content": "$1",
+        "example": "Cookie AutoDelete"
+      },
+      "sessionDeleted": {
+        "content": "$2",
+        "example": "123"
+      },
+      "totalDeleted": {
+        "content": "$3",
+        "example": "456"
+      }
+    }
+  },
+  "welcomeText": {
+    "message": "Üdvözöljük",
+    "description": "Welcome"
+  },
+  "expressionListText": {
+    "message": "Kifejezések listája",
+    "description": "List of Expressions"
+  },
+  "whiteListWordText": {
+    "message": "Fehérlista",
+    "description": "Whitelist"
+  },
+  "setupRequiredText": {
+    "message": "Választania kell. A Cookie AutoDelete semmit sem töröl, amíg nem választ.",
+    "description": "A choice is required. Cookie AutoDelete will not clean anything until you choose."
+  },
+  "setupCleanAllTitle": {
+    "message": "Minden törlése",
+    "description": "Clean everything"
+  },
+  "setupCleanAllDescription": {
+    "message": "Amint bezár egy lapot, minden nem megnyitott webhely sütijei törlődnek. Ki fog jelentkezni a fiókjaiból.",
+    "description": "As soon as you close a tab, cookies are deleted for every site that is not open. You will be signed out of your accounts."
+  },
+  "setupChooseTitle": {
+    "message": "Előbb válassza ki, mit tartson meg",
+    "description": "Choose what to keep first"
+  },
+  "setupChooseDescription": {
+    "message": "Válassza ki a webhelyeket, amelyeken bejelentkezve szeretne maradni. Minden más a „Minden törlése” szerint törlődik.",
+    "description": "Pick the sites you want to stay signed in to. Everything else is cleaned as in \"Clean everything\"."
+  },
+  "setupBackText": {
+    "message": "Vissza",
+    "description": "Back"
+  },
+  "setupOpenNowText": {
+    "message": "Most nyitva",
+    "description": "Open now"
+  },
+  "setupKnownText": {
+    "message": "Talált ismert szolgáltatások",
+    "description": "Known services found"
+  },
+  "setupSearchText": {
+    "message": "Más webhelyek keresése",
+    "description": "Search other sites"
+  },
+  "setupKeepButton": {
+    "message": "A kiválasztott webhelyek megtartása és a törlés indítása",
+    "description": "Keep the selected sites and start cleaning"
+  },
+  "setupDeleteNote": {
+    "message": "Az összes többi webhely sütijei törlődnek.",
+    "description": "Cookies of all other sites will be deleted."
+  },
+  "setupPendingText": {
+    "message": "A beállítás nem fejeződött be. Amíg nem választ, egyetlen süti sem törlődik.",
+    "description": "Setup is not finished. No cookies are deleted until you choose."
+  },
+  "setupFinishText": {
+    "message": "Beállítás befejezése",
+    "description": "Finish setup"
+  },
+  "setupReadError": {
+    "message": "Nem sikerült beolvasni a sütiket. Töltse újra az oldalt, és próbálja újra.",
+    "description": "Could not read your cookies. Reload this page to try again."
+  },
+  "setupSaveError": {
+    "message": "Nem sikerült menteni a választását. Töltse újra az oldalt, és próbálja újra.",
+    "description": "Could not save your choice. Reload this page and try again."
+  },
+  "setupWildcardNote": {
+    "message": "Az example.com ezt a címet és a www.example.com címet tartja meg. A *.example.com minden további aldomaint is megtart, például a mail.example.com címet.",
+    "description": "Difference between a domain and its wildcard"
+  },
   "contributeText": {
     "message": "Hozzájárulás",
     "description": "Contribute"
   },
+  "contributorsPageText": {
+    "message": "Közreműködők oldala",
+    "description": "Link text on the About page pointing to the GitHub contributors graph for the project."
+  },
+  "contributorsText": {
+    "message": "Közreműködők",
+    "description": "Contributors"
+  },
+  "cookiesText": {
+    "message": "Sütik",
+    "description": "Cookies. Primarily used in popup via alternate clean action dropdown."
+  },
+  "cookieCleanupIgnoreOpenTabsText": {
+    "message": "Törlés futtatása most, a nyitott lapok domainjeivel együtt",
+    "description": "Run cleanup now, include cookies from open tabs. This is shown on mouseover from the available dropdown buttons."
+  },
+  "cookieCleanupText": {
+    "message": "Törlés futtatása most, a nyitott lapok domainjei nélkül",
+    "description": "Run cleanup now, exclude domains from open tabs. This is shown on mouseover on the button."
+  },
+  "copyDebugSettingText": {
+    "message": "Az aktuális beállításai. Szükség esetén másolja be ezt a GitHub-hibajegybe.",
+    "description": "Your current settings.  If necessary, copy and paste this into the GitHub Issue."
+  },
+  "copyDebugSystemText": {
+    "message": "A rendszerinformációi. Másolja be a GitHub-hibajegy megfelelő szakaszába.",
+    "description": "Your System Info.  Copy and paste into the relevant section of the GitHub Issue."
+  },
+  "copyFailedText": {
+    "message": "A másolás nem sikerült. Próbálja meg kézzel kijelölni és másolni a szöveget.",
+    "description": "Copy failed.  Try manually selecting and copying the text.  Shown after a failed attempt to write text to clipboard."
+  },
+  "copySuccessText": {
+    "message": "Sikeresen másolva!",
+    "description": "Copied successfully!  Shows after a successful text copy to clipboard."
+  },
+  "copyToClipboardText": {
+    "message": "Másolás a vágólapra",
+    "description": "Copy to Clipboard.  Shown in a button to take action upon click."
+  },
+  "createDefaultExpressionOptionsText": {
+    "message": "Alapértelmezett kifejezésbeállítások létrehozása",
+    "description": "Create Default Expression Options. Used in 'List of Expressions'"
+  },
+  "currentContainerInfo": {
+    "message": "Jelenleg kiválasztott konténer: $ID$ ( $Name$ )",
+    "description": "Current Container Selected: $ID$ ( $Name ). Found in List of Expressions only if Firefox containers enabled.",
+    "placeholders": {
+      "ID": {
+        "content": "$1",
+        "example": "firefox-container-1"
+      },
+      "Name": {
+        "content": "$2",
+        "example": "Personal (whatever the user has named the container) - or - translated version of 'Invalid Container'"
+      }
+    }
+  },
+  "debugMode": {
+    "message": "Hibakeresési mód engedélyezése (további konzolkimenet)",
+    "description": "Enable Debug Mode (Additional Console Outputs). Found in CAD Settings."
+  },
+  "debugTitle": {
+    "message": "Hibakeresési információk",
+    "description": "Debug Information.  Header shown on About page."
+  },
+  "defaultText": {
+    "message": "Alapértelmezett",
+    "description": "Default. Used in List of Expression in Firefox for Default / No Container."
+  },
+  "defaultContainerText": {
+    "message": "Nincs konténer",
+    "description": "No Container. This will be in brackets. Used in List of Expression in Firefox for Default / No Container"
+  },
+  "defaultSettingsText": {
+    "message": "Alapértelmezett beállítások visszaállítása",
+    "description": "Restore Default Settings"
+  },
+  "disableAutoDeleteText": {
+    "message": "Kapcsoló az automatikus törlés kikapcsolásához (kézi mód)",
+    "description": "Toggle to disable automatic cleanup (manual mode)"
+  },
+  "disableNewVersionPopup": {
+    "message": "Felugró ablak letiltása új verzió megjelenésekor",
+    "description": "Disable Popup when New Version is Released"
+  },
+  "documentationText": {
+    "message": "Dokumentáció",
+    "description": "Documentation"
+  },
+  "domainExpressionsText": {
+    "message": "Domainkifejezés",
+    "description": "Domain Expression"
+  },
   "domainPlaceholderText": {
     "message": "example.com, aldomain.example.com, *. example.com",
     "description": "Domain Expression"
+  },
+  "dropdownAdditionalCleaningOptions": {
+    "message": "További törlési műveletek legördülő menüje",
+    "description": "(Screen-readers only) - Toggle Additional Cleaning Actions Dropdown"
+  },
+  "editExpressionText": {
+    "message": "Kifejezés szerkesztése",
+    "description": "Edit expression"
+  },
+  "enableAutoDeleteText": {
+    "message": "Kapcsoló az automatikus törlés bekapcsolásához (automatikus mód)",
+    "description": "Toggle to enable automatic cleanup (automatic mode)"
+  },
+  "enableCleanupLogText": {
+    "message": "Törlési napló és számláló engedélyezése",
+    "description": "Enable Cleanup Log and Counter"
+  },
+  "enableContextMenus": {
+    "message": "Helyi menük engedélyezése (jobb kattintásos menü)",
+    "description": "Enable Context Menus (Right-Click Menu). Shown in CAD Settings"
+  },
+  "enableGreyListCleanup": {
+    "message": "Szürkelista törlésének engedélyezése a böngésző újraindításakor",
+    "description": "Enable Greylist Cleanup on Browser Restart"
+  },
+  "errorText": {
+    "message": "Hiba!",
+    "description": "Error!"
+  },
+  "exportSettingsText": {
+    "message": "Alapbeállítások exportálása...",
+    "description": "Export Core Settings... Found in CAD Settings."
+  },
+  "exportURLSText": {
+    "message": "Kifejezések exportálása...",
+    "description": "Export Expressions... Found in List of Expressions."
+  },
+  "exportTitleTimestamp": {
+    "message": "Exportáláskor időbélyeg kerül a fájlnév végére.",
+    "description": "A timestamp will be appended to the filename on export."
+  },
+  "extensionDescription": {
+    "message": "Tartsa kézben a sütiket! A bezárt lapok nem kívánt sütijei automatikusan törlődnek, a fontosak megmaradnak. (V3 fork)",
+    "description": "Control your cookies! Automatically delete unwanted cookies from your closed tabs while keeping the ones you want."
   }
 }

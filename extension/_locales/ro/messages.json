@@ -59,6 +59,10 @@
     "message": "Ștergerea automată activată",
     "description": "Auto-clean enabled"
   },
+  "browsingDataNoEmptyWarning": {
+    "message": "ATENȚIE: Datele existente ale site-urilor NU vor fi șterse când un tip de date este activat recent. Nu vom putea șterge datele existente până când domeniul lor nu este vizitat cel puțin o dată, inclusiv cele de pe domenii nedorite.",
+    "description": "WARNING:  Existing site data types will NOT be cleaned when newly enabled. We will NOT be able to clean any of the existing data until its domain has been visited at least once, including from unwanted domains. Found in CAD Settings"
+  },
   "browsingDataWarning": {
     "message": "AVERTISMENT: Activând oricare dintre opțiunile de curățare a datelor din site-ul următor, TOATE datele existente pentru acest tip vor fi șterse.",
     "description": "WARNING: Upon enabling any of the following site data cleanup options, ALL existing data for that type will be cleared. Found in CAD Settings"
@@ -70,6 +74,14 @@
   "cacheText": {
     "message": "Geocutie",
     "description": "Cache. Primarily used in notifications."
+  },
+  "fileSystemsText": {
+    "message": "Sistem de fișiere",
+    "description": "File System. Primarily used in notifications and the activity log."
+  },
+  "fileSystemsCleanupText": {
+    "message": "Activează curățarea sistemului de fișiere (Chrome 74+)",
+    "description": "Enable File System Cleanup (Chrome 74+). Found in CAD Settings."
   },
   "chromeDebugMode": {
     "message": "Asigurați-vă că 'Modul Dezvoltator' este activat, apoi faceți clic pe 'pagina de fundal' sub Vizualizare.",
@@ -159,6 +171,10 @@
       }
     }
   },
+  "contextualIdentitiesAutoRemoveText": {
+    "message": "Activează eliminarea automată a listei de expresii când containerul ei este eliminat.",
+    "description": "Enable Automatic Removal of Expression List when its Container is Removed. Only in Firefox."
+  },
   "contextualIdentitiesEnabledText": {
     "message": "Activează suportul pentru filele de container",
     "description": "Enable Support for Container Tabs. Currently only in Firefox."
@@ -166,6 +182,10 @@
   "contributeText": {
     "message": "Contribuie",
     "description": "Contribute"
+  },
+  "contributorsPageText": {
+    "message": "Pagina contribuitorilor",
+    "description": "Link text on the About page pointing to the GitHub contributors graph for the project."
   },
   "contributorsText": {
     "message": "Colaboratori",
@@ -182,6 +202,26 @@
   "cookieCleanupText": {
     "message": "Rulează curățarea acum, excluzând domeniile din filele deschise",
     "description": "Run cleanup now, exclude domains from open tabs. This is shown on mouseover on the button."
+  },
+  "copyDebugSettingText": {
+    "message": "Setările tale actuale. Dacă este necesar, copiază-le și lipește-le în GitHub Issue.",
+    "description": "Your current settings.  If necessary, copy and paste this into the GitHub Issue."
+  },
+  "copyDebugSystemText": {
+    "message": "Informațiile despre sistem. Copiază-le și lipește-le în secțiunea corespunzătoare din GitHub Issue.",
+    "description": "Your System Info.  Copy and paste into the relevant section of the GitHub Issue."
+  },
+  "copyFailedText": {
+    "message": "Copierea a eșuat. Încearcă să selectezi și să copiezi manual textul.",
+    "description": "Copy failed.  Try manually selecting and copying the text.  Shown after a failed attempt to write text to clipboard."
+  },
+  "copySuccessText": {
+    "message": "Copiat!",
+    "description": "Copied successfully!  Shows after a successful text copy to clipboard."
+  },
+  "copyToClipboardText": {
+    "message": "Copiază în clipboard",
+    "description": "Copy to Clipboard.  Shown in a button to take action upon click."
   },
   "createDefaultExpressionOptionsText": {
     "message": "Crează opțiuni de expresie implicite",
@@ -205,6 +245,10 @@
     "message": "Activează Modul Depanare (Ieșiri Console Suplimentare)",
     "description": "Enable Debug Mode (Additional Console Outputs). Found in CAD Settings."
   },
+  "debugTitle": {
+    "message": "Informații de depanare",
+    "description": "Debug Information.  Header shown on About page."
+  },
   "defaultText": {
     "message": "Implicit",
     "description": "Default. Used in List of Expression in Firefox for Default / No Container."
@@ -221,6 +265,10 @@
     "message": "Schimbă pentru a dezactiva ștergerea automată (modul manual)",
     "description": "Toggle to disable automatic cleanup (manual mode)"
   },
+  "disableNewVersionPopup": {
+    "message": "Dezactivează fereastra pop-up la lansarea unei versiuni noi",
+    "description": "Disable Popup when New Version is Released"
+  },
   "documentationText": {
     "message": "Documentaţie",
     "description": "Documentation"
@@ -228,6 +276,10 @@
   "domainExpressionsText": {
     "message": "Expresie pentru domeniu",
     "description": "Domain Expression"
+  },
+  "domainPlaceholderText": {
+    "message": "example.com, subdomain.example.com, *.example.com, /(^|.)example\\.com/",
+    "description": "Domain Expression Example. For this one we'll keep the string as is.  Kept for historical purposes."
   },
   "dropdownAdditionalCleaningOptions": {
     "message": "Comută meniul acțiunilor adiționale de curățare",
@@ -293,6 +345,10 @@
     "message": "Filtru",
     "description": "Filter"
   },
+  "firefoxBuildText": {
+    "message": "Versiune pentru Mozilla Firefox",
+    "description": "Link text on the About page pointing to the Firefox build on GitHub Releases."
+  },
   "greyListWordText": {
     "message": "Lista gri",
     "description": "Greylist"
@@ -315,6 +371,16 @@
     "message": "Importă setările nucleului...",
     "description": "Import Core Settings... Found in CAD Settings."
   },
+  "importFileNotFound": {
+    "message": "Fișierul nu a fost găsit: $filename$",
+    "description": "File not found: $filename$.  Found in List of Expressions and CAD Settings.",
+    "placeholders": {
+      "filename": {
+        "content": "$1",
+        "example": "filename.json"
+      }
+    }
+  },
   "importFileTypeInvalid": {
     "message": "Fişierul dat nu este un tip de tip cu care ne ocupăm",
     "description": "File given is not a type we handle"
@@ -322,6 +388,20 @@
   "importFileValidationFailed": {
     "message": "Fișierul dat a eșuat validarea",
     "description": "File given failed validation"
+  },
+  "importInvalidExpressions": {
+    "message": "S-au detectat expresii nevalide la importul din fișier. Sunt enumerate mai jos cu motivul. Corectează erorile din fișier și importă din nou.",
+    "description": "Detected invalid expression(s) from file import. They are noted below with its reason. Check and fix any errors in that file and try importing again. Found in List of Expressions when imported file as expressions that aren't valid."
+  },
+  "importListNotArray": {
+    "message": "$identifier$ nu este formatat ca listă de tip array.",
+    "description": "$identifier$ is not formatted as an array list.  Found in List of Expressions during import validation.",
+    "placeholders": {
+      "identifier": {
+        "content": "$1",
+        "example": "jsonObjectKey"
+      }
+    }
   },
   "importMissingKey": {
     "message": "Identificator lipsă",
@@ -331,6 +411,20 @@
     "message": "Importă expresii...",
     "description": "Import Expressions... Found in List of Expressions."
   },
+  "importValidExpressions": {
+    "message": "S-au adăugat $num$ expresii din fișierul importat: $filename$.",
+    "description": "Successfully added $num$ expression(s) from imported file: $filename$.  Found in List of Expressions after successful valid expressions from import.",
+    "placeholders": {
+      "num": {
+        "content": "$1",
+        "example": "5"
+      },
+      "filename": {
+        "content": "$2",
+        "example": "filename.json"
+      }
+    }
+  },
   "indexedDBCleanupText": {
     "message": "Activează curățarea IndexedDB (Firefox 77+, Chrome 74+)",
     "description": "Enable IndexedDB Cleanup (Firefox 77+, Chrome 74+). Found in CAD Settings."
@@ -339,6 +433,54 @@
     "message": "IndexatDB",
     "description": "IndexedDB. Primarily used in notifications."
   },
+  "inputErrorComma": {
+    "message": "Virgulele sunt permise doar în expresiile regulate.",
+    "description": "Commas are only allowed in Regular Expressions. Found in editing expression errors."
+  },
+  "inputErrorEmpty": {
+    "message": "Expresia modificată nu poate fi goală!",
+    "description": "Revised expression cannot be empty!  Found in editing expression errors."
+  },
+  "inputErrorRegExp": {
+    "message": "Expresia regulată nu este validă. $RegexError$",
+    "description": "Regular Expression is not valid. <Error from new RegExp()>. Found in editing expression errors.",
+    "placeholders": {
+      "RegexError": {
+        "content": "$1",
+        "example": "SyntaxError:  unterminated character class."
+      }
+    }
+  },
+  "inputErrorSlashEndMissingStart": {
+    "message": "S-a detectat o bară oblică finală, dar lipsește bara de început a expresiei regulate. Elimină bara finală pentru domenii.",
+    "description": "End slash detected, but missing start slash for Regular Expression. Remove end slash for domains. Found in editing expression errors."
+  },
+  "inputErrorSlashStartMissingEnd": {
+    "message": "S-a detectat o bară oblică de început, dar lipsește bara finală a expresiei regulate.",
+    "description": "Start slash detected, but missing end slash for Regular Expression. Found in editing expression errors."
+  },
+  "inputErrorSpace": {
+    "message": "Spațiile nu sunt permise în numele de gazdă.",
+    "description": "Spaces are not allowed in hostnames. Found in editing expression errors."
+  },
+  "inputAddSuccess": {
+    "message": "S-au adăugat $num$ expresii de tip $listType$ în lista activă.",
+    "description": "Successfully added $num$ expression(s) to $listType$ Type in the currently active list.  Found in List of Expressions after successful inputs.",
+    "placeholders": {
+      "num": {
+        "content": "$1",
+        "example": "5"
+      },
+      "listType": {
+        "content": "$2",
+        "example": "GreyList"
+      }
+    }
+  },
+  "invalidNewExpressions": {
+    "message": "S-au detectat expresii noi nevalide. Sunt enumerate mai jos cu motivul și au fost păstrate mai sus pentru editare.",
+    "description": "Detected invalid new expression(s). They are noted below with its reason and have been kept above for editing. Found in List of Expressions Settings Page."
+  },
   "keepAllCookiesText": {
     "message": "Păstrează toate cookie-urile",
     "description": "Keep All Cookies. Found in Expression Options. For Whitelist entries."
@@ -346,6 +488,26 @@
   "keepAllCookiesGreyText": {
     "message": "Păstrați toate cookie-urile până la repornire",
     "description": "Keep All Cookies until restart. Found in Expression Options. For Greylist entries."
+  },
+  "cookiesToKeepText": {
+    "message": "Cookie-uri de păstrat",
+    "description": "Label for the cookie-keeping policy dropdown. Found in Expression Options."
+  },
+  "keepFirstPartyOnlyText": {
+    "message": "Doar cookie-uri primare",
+    "description": "Keep only first-party cookies; delete cross-site partitioned (CHIPS) cookies. For Whitelist entries. Found in Expression Options."
+  },
+  "keepFirstPartyOnlyGreyText": {
+    "message": "Doar cookie-uri primare până la repornire",
+    "description": "Greylist variant of keepFirstPartyOnlyText. Found in Expression Options."
+  },
+  "keepSelectedCookiesText": {
+    "message": "Păstrează cookie-urile selectate…",
+    "description": "Keep only the individually selected cookie names. For Whitelist entries. Found in Expression Options."
+  },
+  "keepSelectedCookiesGreyText": {
+    "message": "Păstrează cookie-urile selectate până la repornire…",
+    "description": "Greylist variant of keepSelectedCookiesText. Found in Expression Options."
   },
   "keepCacheText": {
     "message": "Păstrează geocutia",
@@ -382,6 +544,14 @@
   "keepPluginDataGreyText": {
     "message": "Păstrare date Plugin până la repornire",
     "description": "Keep Plugin Data until restart. Found in Expression Options. For Greylist entries."
+  },
+  "keepFileSystemsText": {
+    "message": "Păstrează sistemul de fișiere",
+    "description": "Keep File System. Found in Expression Options. For Whitelist entries."
+  },
+  "keepFileSystemsGreyText": {
+    "message": "Păstrează sistemul de fișiere până la repornire",
+    "description": "Keep File System until restart. Found in Expression Options. For Greylist entries."
   },
   "keepServiceWorkersText": {
     "message": "Păstrați lucrătorii de serviciu",
@@ -533,6 +703,20 @@
       }
     }
   },
+  "manualCleanSiteDataFileSystems": {
+    "message": "Curăță sistemul de fișiere pentru acest domeniu",
+    "description": "Clean File System for this domain. Found in Popup clean dropdown menu."
+  },
+  "manualCleanSiteDataFileSystemsDomain": {
+    "message": "Șterge tot sistemul de fișiere pentru $domain$",
+    "description": "Clear all File System for $domain$. Found in Popup clean dropdown menu as mouseover.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "google.com"
+      }
+    }
+  },
   "manualCleanSiteDataServiceWorkers": {
     "message": "Lucrători de servicii curate pentru acest domeniu",
     "description": "Clean Service Workers for this domain. Found in Popup clean dropdown menu."
@@ -592,6 +776,10 @@
   "noPrivateLogging": {
     "message": "Jurnalele de curățare nu vor fi generate pentru file în navigare privată/ Incognito / InPrivat.",
     "description": "Cleanup Logs will not be generated for tabs in Private Browsing / Incognito / InPrivate."
+  },
+  "noSearchExpressionsFound": {
+    "message": "Nu s-au găsit expresii în urma căutării de mai sus.",
+    "description": "No expressions found from search above.  Found in List of Expressions."
   },
   "noRulesText": {
     "message": "Nicio regulă nu se potrivește pentru acest domeniu.",
@@ -685,9 +873,29 @@
       }
     }
   },
+  "reasonCADSiteDataCookieRestart": {
+    "message": "Șterge pentru a declanșa ștergerea datelor site-ului $hostname$ la repornire.",
+    "description": "Clean to trigger Site Data cleaning for $hostname$ on restart. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "hostname": {
+        "content": "$1",
+        "placeholder": "example.com"
+      }
+    }
+  },
   "reasonCleanCookieExpired": {
     "message": "Curățare parțială din cauza cookie-urilor expirate de la $hostname$.",
     "description": "Partial clean because of expired cookies from $hostname$. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "hostname": {
+        "content": "$1",
+        "placeholder": "sub.domain.com"
+      }
+    }
+  },
+  "reasonCleanCookieExpiredRestart": {
+    "message": "Ștergere parțială la repornire din cauza cookie-urilor expirate de la $hostname$.",
+    "description": "Partial clean because of expired cookies from $hostname$ on restart. Found in Activity Log Detailed Entries.",
     "placeholders": {
       "hostname": {
         "content": "$1",
@@ -726,6 +934,34 @@
       "hostname": {
         "content": "$1",
         "example": "sub.google.com"
+      }
+    }
+  },
+  "reasonCleanPartitionedThirdParty": {
+    "message": "Șterge deoarece $cookieDomain$ este un cookie terț partiționat (CHIPS) stocat sub $partition$, dar nu este el însuși în lista albă",
+    "description": "Clean because $cookieDomain$ is a third-party partitioned (CHIPS) cookie stored under $partition$ but is not itself whitelisted. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "cookieDomain": {
+        "content": "$1",
+        "example": ".doubleclick.net"
+      },
+      "partition": {
+        "content": "$2",
+        "example": "youtube.com"
+      }
+    }
+  },
+  "reasonCleanFirstPartyOnly": {
+    "message": "Șterge deoarece $partition$ păstrează doar cookie-urile primare ($cookieDomain$ este un cookie partiționat între site-uri)",
+    "description": "Clean because the partition site is set to keep first-party cookies only. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "cookieDomain": {
+        "content": "$1",
+        "example": "youtube.com"
+      },
+      "partition": {
+        "content": "$2",
+        "example": "x.com"
       }
     }
   },
@@ -899,6 +1135,10 @@
     "message": "Arată numărul de cookie-uri pentru acest domeniu prin pictogramă",
     "description": "Show Number of Cookies for that Domain over the Icon"
   },
+  "siteDataEmptyOnEnable": {
+    "message": "Șterge datele existente pentru tipurile de date de navigare activate recent",
+    "description": "Clean Existing Data for Newly Enabled Browsing Data Types"
+  },
   "siteDataText": {
     "message": "Date site",
     "description": "Site Data. Found in Activity Log Summary and Notifications."
@@ -988,5 +1228,69 @@
   "whiteListWordText": {
     "message": "Lista albă",
     "description": "Whitelist"
+  },
+  "setupRequiredText": {
+    "message": "Este necesară o alegere. Cookie AutoDelete nu va șterge nimic până nu alegi.",
+    "description": "A choice is required. Cookie AutoDelete will not clean anything until you choose."
+  },
+  "setupCleanAllTitle": {
+    "message": "Șterge totul",
+    "description": "Clean everything"
+  },
+  "setupCleanAllDescription": {
+    "message": "Imediat ce închizi o filă, se șterg cookie-urile tuturor site-urilor care nu sunt deschise. Vei fi deconectat din conturile tale.",
+    "description": "As soon as you close a tab, cookies are deleted for every site that is not open. You will be signed out of your accounts."
+  },
+  "setupChooseTitle": {
+    "message": "Alege mai întâi ce păstrezi",
+    "description": "Choose what to keep first"
+  },
+  "setupChooseDescription": {
+    "message": "Alege site-urile în care vrei să rămâi autentificat. Restul se șterge ca la „Șterge totul”.",
+    "description": "Pick the sites you want to stay signed in to. Everything else is cleaned as in \"Clean everything\"."
+  },
+  "setupBackText": {
+    "message": "Înapoi",
+    "description": "Back"
+  },
+  "setupOpenNowText": {
+    "message": "Deschise acum",
+    "description": "Open now"
+  },
+  "setupKnownText": {
+    "message": "Servicii cunoscute găsite",
+    "description": "Known services found"
+  },
+  "setupSearchText": {
+    "message": "Caută alte site-uri",
+    "description": "Search other sites"
+  },
+  "setupKeepButton": {
+    "message": "Păstrează site-urile selectate și începe curățarea",
+    "description": "Keep the selected sites and start cleaning"
+  },
+  "setupDeleteNote": {
+    "message": "Cookie-urile tuturor celorlalte site-uri vor fi șterse.",
+    "description": "Cookies of all other sites will be deleted."
+  },
+  "setupPendingText": {
+    "message": "Configurarea nu este terminată. Niciun cookie nu se șterge până nu alegi.",
+    "description": "Setup is not finished. No cookies are deleted until you choose."
+  },
+  "setupFinishText": {
+    "message": "Finalizează configurarea",
+    "description": "Finish setup"
+  },
+  "setupReadError": {
+    "message": "Nu s-au putut citi cookie-urile. Reîncarcă pagina și încearcă din nou.",
+    "description": "Could not read your cookies. Reload this page to try again."
+  },
+  "setupSaveError": {
+    "message": "Nu s-a putut salva alegerea. Reîncarcă pagina și încearcă din nou.",
+    "description": "Could not save your choice. Reload this page and try again."
+  },
+  "setupWildcardNote": {
+    "message": "example.com păstrează acea adresă și www.example.com. *.example.com păstrează și toate celelalte subdomenii, cum ar fi mail.example.com.",
+    "description": "Difference between a domain and its wildcard"
   }
 }

@@ -59,6 +59,10 @@
     "message": "Automaattinen puhdistus käytössä",
     "description": "Auto-clean enabled"
   },
+  "browsingDataNoEmptyWarning": {
+    "message": "VAROITUS: Olemassa olevia sivustotietoja EI puhdisteta, kun tyyppi otetaan käyttöön. EMME voi puhdistaa olemassa olevia tietoja ennen kuin niiden verkkotunnuksessa on käyty vähintään kerran, ei myöskään ei-toivotuista verkkotunnuksista.",
+    "description": "WARNING:  Existing site data types will NOT be cleaned when newly enabled. We will NOT be able to clean any of the existing data until its domain has been visited at least once, including from unwanted domains. Found in CAD Settings"
+  },
   "browsingDataWarning": {
     "message": "VAROITUS: Kun otat käyttöön jonkin seuraavan sivuston tietojen puhdistusvaihtoehdot, kaikki olemassa olevat tiedot kyseisen tyypin tyhjennetään.",
     "description": "WARNING: Upon enabling any of the following site data cleanup options, ALL existing data for that type will be cleared. Found in CAD Settings"
@@ -70,6 +74,14 @@
   "cacheText": {
     "message": "Välimuisti",
     "description": "Cache. Primarily used in notifications."
+  },
+  "fileSystemsText": {
+    "message": "Tiedostojärjestelmä",
+    "description": "File System. Primarily used in notifications and the activity log."
+  },
+  "fileSystemsCleanupText": {
+    "message": "Ota tiedostojärjestelmän puhdistus käyttöön (Chrome 74+)",
+    "description": "Enable File System Cleanup (Chrome 74+). Found in CAD Settings."
   },
   "chromeDebugMode": {
     "message": "Varmista, että 'Kehittäjätila' on käytössä, napsauta sitten Taustasivu kohdassa Tarkasta näkymä.",
@@ -171,6 +183,10 @@
     "message": "Osallistu",
     "description": "Contribute"
   },
+  "contributorsPageText": {
+    "message": "Avustajien sivu",
+    "description": "Link text on the About page pointing to the GitHub contributors graph for the project."
+  },
   "contributorsText": {
     "message": "Avustajat",
     "description": "Contributors"
@@ -186,6 +202,26 @@
   "cookieCleanupText": {
     "message": "Suorita siivous nyt, sulje verkkotunnukset avoimista välilehdistä",
     "description": "Run cleanup now, exclude domains from open tabs. This is shown on mouseover on the button."
+  },
+  "copyDebugSettingText": {
+    "message": "Nykyiset asetuksesi. Tarvittaessa kopioi ja liitä tämä GitHub-ilmoitukseen.",
+    "description": "Your current settings.  If necessary, copy and paste this into the GitHub Issue."
+  },
+  "copyDebugSystemText": {
+    "message": "Järjestelmäsi tiedot. Kopioi ja liitä GitHub-ilmoituksen asiaankuuluvaan kohtaan.",
+    "description": "Your System Info.  Copy and paste into the relevant section of the GitHub Issue."
+  },
+  "copyFailedText": {
+    "message": "Kopiointi epäonnistui. Yritä valita ja kopioida teksti käsin.",
+    "description": "Copy failed.  Try manually selecting and copying the text.  Shown after a failed attempt to write text to clipboard."
+  },
+  "copySuccessText": {
+    "message": "Kopiointi onnistui!",
+    "description": "Copied successfully!  Shows after a successful text copy to clipboard."
+  },
+  "copyToClipboardText": {
+    "message": "Kopioi leikepöydälle",
+    "description": "Copy to Clipboard.  Shown in a button to take action upon click."
   },
   "createDefaultExpressionOptionsText": {
     "message": "Luo Lausekkeen Oletusasetukset",
@@ -209,6 +245,10 @@
     "message": "Ota virheenkorjaustila käyttöön (lisäkonsolilähdöt)",
     "description": "Enable Debug Mode (Additional Console Outputs). Found in CAD Settings."
   },
+  "debugTitle": {
+    "message": "Vianmääritystiedot",
+    "description": "Debug Information.  Header shown on About page."
+  },
   "defaultText": {
     "message": "Oletus",
     "description": "Default. Used in List of Expression in Firefox for Default / No Container."
@@ -225,6 +265,10 @@
     "message": "Vaihda automaattisen puhdistuksen poistamiseksi käytöstä (manuaalitila)",
     "description": "Toggle to disable automatic cleanup (manual mode)"
   },
+  "disableNewVersionPopup": {
+    "message": "Älä näytä ponnahdusikkunaa uuden version julkaisun yhteydessä",
+    "description": "Disable Popup when New Version is Released"
+  },
   "documentationText": {
     "message": "Dokumentaatio",
     "description": "Documentation"
@@ -232,6 +276,10 @@
   "domainExpressionsText": {
     "message": "Domain sääntö",
     "description": "Domain Expression"
+  },
+  "domainPlaceholderText": {
+    "message": "example.com, subdomain.example.com, *.example.com, /(^|.)example\\.com/",
+    "description": "Domain Expression Example. For this one we'll keep the string as is.  Kept for historical purposes."
   },
   "dropdownAdditionalCleaningOptions": {
     "message": "Vaihda avattava lisäpuhdistustoimenpide",
@@ -297,6 +345,10 @@
     "message": "Filter",
     "description": "Filter"
   },
+  "firefoxBuildText": {
+    "message": "Mozilla Firefox -versio",
+    "description": "Link text on the About page pointing to the Firefox build on GitHub Releases."
+  },
   "greyListWordText": {
     "message": "Harmaa lista",
     "description": "Greylist"
@@ -319,6 +371,16 @@
     "message": "Tuo Ydinasetukset...",
     "description": "Import Core Settings... Found in CAD Settings."
   },
+  "importFileNotFound": {
+    "message": "Tiedostoa ei löydy: $filename$",
+    "description": "File not found: $filename$.  Found in List of Expressions and CAD Settings.",
+    "placeholders": {
+      "filename": {
+        "content": "$1",
+        "example": "filename.json"
+      }
+    }
+  },
   "importFileTypeInvalid": {
     "message": "Annettu tiedosto ei ole tyyppi, jota käsittelemme",
     "description": "File given is not a type we handle"
@@ -326,6 +388,20 @@
   "importFileValidationFailed": {
     "message": "Tiedoston validointi epäonnistui",
     "description": "File given failed validation"
+  },
+  "importInvalidExpressions": {
+    "message": "Tuodussa tiedostossa havaittiin virheellisiä lausekkeita. Ne on lueteltu alla syineen. Tarkista ja korjaa tiedoston virheet ja yritä tuontia uudelleen.",
+    "description": "Detected invalid expression(s) from file import. They are noted below with its reason. Check and fix any errors in that file and try importing again. Found in List of Expressions when imported file as expressions that aren't valid."
+  },
+  "importListNotArray": {
+    "message": "$identifier$ ei ole taulukkoluettelon muodossa.",
+    "description": "$identifier$ is not formatted as an array list.  Found in List of Expressions during import validation.",
+    "placeholders": {
+      "identifier": {
+        "content": "$1",
+        "example": "jsonObjectKey"
+      }
+    }
   },
   "importMissingKey": {
     "message": "Puuttuu tunniste",
@@ -335,6 +411,20 @@
     "message": "Tuo Lausekkeita...",
     "description": "Import Expressions... Found in List of Expressions."
   },
+  "importValidExpressions": {
+    "message": "Lisättiin $num$ lauseke(tta) tuodusta tiedostosta: $filename$.",
+    "description": "Successfully added $num$ expression(s) from imported file: $filename$.  Found in List of Expressions after successful valid expressions from import.",
+    "placeholders": {
+      "num": {
+        "content": "$1",
+        "example": "5"
+      },
+      "filename": {
+        "content": "$2",
+        "example": "filename.json"
+      }
+    }
+  },
   "indexedDBCleanupText": {
     "message": "Ota IndexedDb Siivoaminen Käyttöön (Firefox 77+, Chrome 74+)",
     "description": "Enable IndexedDB Cleanup (Firefox 77+, Chrome 74+). Found in CAD Settings."
@@ -343,6 +433,54 @@
     "message": "Indeksoitu DB",
     "description": "IndexedDB. Primarily used in notifications."
   },
+  "inputErrorComma": {
+    "message": "Pilkut ovat sallittuja vain säännöllisissä lausekkeissa.",
+    "description": "Commas are only allowed in Regular Expressions. Found in editing expression errors."
+  },
+  "inputErrorEmpty": {
+    "message": "Muokattu lauseke ei voi olla tyhjä!",
+    "description": "Revised expression cannot be empty!  Found in editing expression errors."
+  },
+  "inputErrorRegExp": {
+    "message": "Säännöllinen lauseke ei kelpaa. $RegexError$",
+    "description": "Regular Expression is not valid. <Error from new RegExp()>. Found in editing expression errors.",
+    "placeholders": {
+      "RegexError": {
+        "content": "$1",
+        "example": "SyntaxError:  unterminated character class."
+      }
+    }
+  },
+  "inputErrorSlashEndMissingStart": {
+    "message": "Lopusta löytyi vinoviiva, mutta säännöllisen lausekkeen alkuvinoviiva puuttuu. Poista loppuvinoviiva verkkotunnuksista.",
+    "description": "End slash detected, but missing start slash for Regular Expression. Remove end slash for domains. Found in editing expression errors."
+  },
+  "inputErrorSlashStartMissingEnd": {
+    "message": "Alusta löytyi vinoviiva, mutta säännöllisen lausekkeen loppuvinoviiva puuttuu.",
+    "description": "Start slash detected, but missing end slash for Regular Expression. Found in editing expression errors."
+  },
+  "inputErrorSpace": {
+    "message": "Välilyönnit eivät ole sallittuja isäntänimissä.",
+    "description": "Spaces are not allowed in hostnames. Found in editing expression errors."
+  },
+  "inputAddSuccess": {
+    "message": "Lisättiin $num$ lauseke(tta) tyypillä $listType$ nykyiseen aktiiviseen luetteloon.",
+    "description": "Successfully added $num$ expression(s) to $listType$ Type in the currently active list.  Found in List of Expressions after successful inputs.",
+    "placeholders": {
+      "num": {
+        "content": "$1",
+        "example": "5"
+      },
+      "listType": {
+        "content": "$2",
+        "example": "GreyList"
+      }
+    }
+  },
+  "invalidNewExpressions": {
+    "message": "Havaittiin virheellisiä uusia lausekkeita. Ne on lueteltu alla syineen ja säilytetty yllä muokkausta varten.",
+    "description": "Detected invalid new expression(s). They are noted below with its reason and have been kept above for editing. Found in List of Expressions Settings Page."
+  },
   "keepAllCookiesText": {
     "message": "Pidä kaikki evästeet",
     "description": "Keep All Cookies. Found in Expression Options. For Whitelist entries."
@@ -350,6 +488,26 @@
   "keepAllCookiesGreyText": {
     "message": "Pidä kaikki evästeet uudelleenkäynnistykseen asti",
     "description": "Keep All Cookies until restart. Found in Expression Options. For Greylist entries."
+  },
+  "cookiesToKeepText": {
+    "message": "Säilytettävät evästeet",
+    "description": "Label for the cookie-keeping policy dropdown. Found in Expression Options."
+  },
+  "keepFirstPartyOnlyText": {
+    "message": "Vain ensimmäisen osapuolen evästeet",
+    "description": "Keep only first-party cookies; delete cross-site partitioned (CHIPS) cookies. For Whitelist entries. Found in Expression Options."
+  },
+  "keepFirstPartyOnlyGreyText": {
+    "message": "Vain ensimmäisen osapuolen evästeet uudelleenkäynnistykseen asti",
+    "description": "Greylist variant of keepFirstPartyOnlyText. Found in Expression Options."
+  },
+  "keepSelectedCookiesText": {
+    "message": "Säilytä valitut evästeet…",
+    "description": "Keep only the individually selected cookie names. For Whitelist entries. Found in Expression Options."
+  },
+  "keepSelectedCookiesGreyText": {
+    "message": "Säilytä valitut evästeet uudelleenkäynnistykseen asti…",
+    "description": "Greylist variant of keepSelectedCookiesText. Found in Expression Options."
   },
   "keepCacheText": {
     "message": "Pidä Välimuisti",
@@ -386,6 +544,14 @@
   "keepPluginDataGreyText": {
     "message": "Pidä lisäosan tiedot uudelleenkäynnistykseen asti",
     "description": "Keep Plugin Data until restart. Found in Expression Options. For Greylist entries."
+  },
+  "keepFileSystemsText": {
+    "message": "Säilytä tiedostojärjestelmä",
+    "description": "Keep File System. Found in Expression Options. For Whitelist entries."
+  },
+  "keepFileSystemsGreyText": {
+    "message": "Säilytä tiedostojärjestelmä uudelleenkäynnistykseen asti",
+    "description": "Keep File System until restart. Found in Expression Options. For Greylist entries."
   },
   "keepServiceWorkersText": {
     "message": "Säilytä Palvelun Työntekijät",
@@ -537,6 +703,20 @@
       }
     }
   },
+  "manualCleanSiteDataFileSystems": {
+    "message": "Puhdista tiedostojärjestelmä tälle verkkotunnukselle",
+    "description": "Clean File System for this domain. Found in Popup clean dropdown menu."
+  },
+  "manualCleanSiteDataFileSystemsDomain": {
+    "message": "Tyhjennä koko tiedostojärjestelmä kohteelle $domain$",
+    "description": "Clear all File System for $domain$. Found in Popup clean dropdown menu as mouseover.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "google.com"
+      }
+    }
+  },
   "manualCleanSiteDataServiceWorkers": {
     "message": "Clean Service Workers tälle verkkotunnukselle",
     "description": "Clean Service Workers for this domain. Found in Popup clean dropdown menu."
@@ -596,6 +776,10 @@
   "noPrivateLogging": {
     "message": "Siivouslokeja ei luoda välilehdille Yksityinen selaus / Incognito / InPrivate.",
     "description": "Cleanup Logs will not be generated for tabs in Private Browsing / Incognito / InPrivate."
+  },
+  "noSearchExpressionsFound": {
+    "message": "Haulla ei löytynyt lausekkeita.",
+    "description": "No expressions found from search above.  Found in List of Expressions."
   },
   "noRulesText": {
     "message": "Ei sääntöjä tällä domainilla.",
@@ -689,9 +873,29 @@
       }
     }
   },
+  "reasonCADSiteDataCookieRestart": {
+    "message": "Puhdas käynnistääksesi Sivuston tietojen puhdistuksen kohteelle $hostname$ uudelleenkäynnistyksessä.",
+    "description": "Clean to trigger Site Data cleaning for $hostname$ on restart. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "hostname": {
+        "content": "$1",
+        "placeholder": "example.com"
+      }
+    }
+  },
   "reasonCleanCookieExpired": {
     "message": "Puhdista osittain vanhentuneiden evästeiden takia käyttäjältä $hostname$.",
     "description": "Partial clean because of expired cookies from $hostname$. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "hostname": {
+        "content": "$1",
+        "placeholder": "sub.domain.com"
+      }
+    }
+  },
+  "reasonCleanCookieExpiredRestart": {
+    "message": "Puhdista osittain uudelleenkäynnistyksessä vanhentuneiden evästeiden takia käyttäjältä $hostname$.",
+    "description": "Partial clean because of expired cookies from $hostname$ on restart. Found in Activity Log Detailed Entries.",
     "placeholders": {
       "hostname": {
         "content": "$1",
@@ -730,6 +934,34 @@
       "hostname": {
         "content": "$1",
         "example": "sub.google.com"
+      }
+    }
+  },
+  "reasonCleanPartitionedThirdParty": {
+    "message": "Puhdista, koska $cookieDomain$ on kolmannen osapuolen osioitu (CHIPS) eväste, joka on tallennettu kohteen $partition$ alle, mutta ei itse ole valkoisella listalla",
+    "description": "Clean because $cookieDomain$ is a third-party partitioned (CHIPS) cookie stored under $partition$ but is not itself whitelisted. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "cookieDomain": {
+        "content": "$1",
+        "example": ".doubleclick.net"
+      },
+      "partition": {
+        "content": "$2",
+        "example": "youtube.com"
+      }
+    }
+  },
+  "reasonCleanFirstPartyOnly": {
+    "message": "Puhdista, koska $partition$ säilyttää vain ensimmäisen osapuolen evästeet ($cookieDomain$ on sivustojen välinen osioitu eväste)",
+    "description": "Clean because the partition site is set to keep first-party cookies only. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "cookieDomain": {
+        "content": "$1",
+        "example": "youtube.com"
+      },
+      "partition": {
+        "content": "$2",
+        "example": "x.com"
       }
     }
   },
@@ -903,6 +1135,10 @@
     "message": "Näytä kyseisen verkkotunnuksen evästeiden määrä kuvakkeen päällä",
     "description": "Show Number of Cookies for that Domain over the Icon"
   },
+  "siteDataEmptyOnEnable": {
+    "message": "Puhdista juuri käyttöön otettujen selaustietotyyppien olemassa olevat tiedot",
+    "description": "Clean Existing Data for Newly Enabled Browsing Data Types"
+  },
   "siteDataText": {
     "message": "Sivuston Tiedot",
     "description": "Site Data. Found in Activity Log Summary and Notifications."
@@ -992,5 +1228,69 @@
   "whiteListWordText": {
     "message": "Sallitut sivut",
     "description": "Whitelist"
+  },
+  "setupRequiredText": {
+    "message": "Valinta vaaditaan. Cookie AutoDelete ei puhdista mitään ennen kuin valitset.",
+    "description": "A choice is required. Cookie AutoDelete will not clean anything until you choose."
+  },
+  "setupCleanAllTitle": {
+    "message": "Puhdista kaikki",
+    "description": "Clean everything"
+  },
+  "setupCleanAllDescription": {
+    "message": "Heti kun suljet välilehden, kaikkien sivustojen, jotka eivät ole auki, evästeet poistetaan. Sinut kirjataan ulos tileiltäsi.",
+    "description": "As soon as you close a tab, cookies are deleted for every site that is not open. You will be signed out of your accounts."
+  },
+  "setupChooseTitle": {
+    "message": "Valitse ensin säilytettävät",
+    "description": "Choose what to keep first"
+  },
+  "setupChooseDescription": {
+    "message": "Valitse sivustot, joille haluat jäädä kirjautuneeksi. Kaikki muu puhdistetaan kuten kohdassa \"Puhdista kaikki\".",
+    "description": "Pick the sites you want to stay signed in to. Everything else is cleaned as in \"Clean everything\"."
+  },
+  "setupBackText": {
+    "message": "Takaisin",
+    "description": "Back"
+  },
+  "setupOpenNowText": {
+    "message": "Nyt auki",
+    "description": "Open now"
+  },
+  "setupKnownText": {
+    "message": "Löydetyt tunnetut palvelut",
+    "description": "Known services found"
+  },
+  "setupSearchText": {
+    "message": "Etsi muita sivustoja",
+    "description": "Search other sites"
+  },
+  "setupKeepButton": {
+    "message": "Säilytä valitut sivustot ja aloita puhdistus",
+    "description": "Keep the selected sites and start cleaning"
+  },
+  "setupDeleteNote": {
+    "message": "Kaikkien muiden sivustojen evästeet poistetaan.",
+    "description": "Cookies of all other sites will be deleted."
+  },
+  "setupPendingText": {
+    "message": "Käyttöönotto on kesken. Evästeitä ei poisteta ennen kuin valitset.",
+    "description": "Setup is not finished. No cookies are deleted until you choose."
+  },
+  "setupFinishText": {
+    "message": "Viimeistele käyttöönotto",
+    "description": "Finish setup"
+  },
+  "setupReadError": {
+    "message": "Evästeitäsi ei voitu lukea. Yritä uudelleen lataamalla sivu uudelleen.",
+    "description": "Could not read your cookies. Reload this page to try again."
+  },
+  "setupSaveError": {
+    "message": "Valintaasi ei voitu tallentaa. Lataa sivu uudelleen ja yritä uudelleen.",
+    "description": "Could not save your choice. Reload this page and try again."
+  },
+  "setupWildcardNote": {
+    "message": "example.com säilyttää kyseisen osoitteen ja www.example.com. *.example.com säilyttää lisäksi kaikki muut aliverkkotunnukset, kuten mail.example.com.",
+    "description": "Difference between a domain and its wildcard"
   }
 }

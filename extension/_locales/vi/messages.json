@@ -11,6 +11,46 @@
     "message": "Cho phép tự động làm sạch",
     "description": "Enable Automatic Cleaning"
   },
+  "activityLogSiteDataDomainsText": {
+    "message": "Đã chạy dọn dẹp $siteData$ cho: $domains$",
+    "description": "Invoked cleanup of $siteData$ for: $domains$. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "siteData": {
+        "content": "$1",
+        "example": "Cache (translated version)"
+      },
+      "domains": {
+        "content": "$2",
+        "example": "example.com, github.com"
+      }
+    }
+  },
+  "addNewExpressionNotification": {
+    "message": "Đang thêm $expression$ vào danh sách loại $listType$ trong kho cookie $cookieStore$.",
+    "description": "Adding $expression$ to list type $listType$ under cookie store $cookieStore$. Used in notification when right-click action was performed.",
+    "placeholders": {
+      "expression": {
+        "content": "$1",
+        "example": "example.com"
+      },
+      "listType": {
+        "content": "$2",
+        "example": "WHITE"
+      },
+      "cookieStore": {
+        "content": "$3",
+        "example": "'default' -or- 'firefox-container-1 (Personal)'"
+      }
+    }
+  },
+  "addNewExpressionNotificationFailed": {
+    "message": "Không thể lấy tên miền để thêm từ vị trí bạn nhấp chuột phải.",
+    "description": "Could not fetch domain to add from where right-click was issued."
+  },
+  "addNewExpressionNotificationIgnore": {
+    "message": "Nếu biểu thức đã tồn tại, thao tác này sẽ bị bỏ qua.",
+    "description": "If expression already exists, this will be ignored. Used in notification when right-click action was performed."
+  },
   "autoDeleteDisabledText": {
     "message": "Tắt tự động dọn dẹp",
     "description": "Auto-clean disabled"
@@ -19,9 +59,41 @@
     "message": "Bật tự động dọn dẹp",
     "description": "Auto-clean enabled"
   },
+  "browsingDataNoEmptyWarning": {
+    "message": "CẢNH BÁO: Dữ liệu trang web hiện có sẽ KHÔNG được dọn khi mới bật loại dữ liệu. Không thể dọn dữ liệu hiện có cho đến khi tên miền của nó được truy cập ít nhất một lần, kể cả các tên miền không mong muốn.",
+    "description": "WARNING:  Existing site data types will NOT be cleaned when newly enabled. We will NOT be able to clean any of the existing data until its domain has been visited at least once, including from unwanted domains. Found in CAD Settings"
+  },
+  "browsingDataWarning": {
+    "message": "CẢNH BÁO: Khi bật bất kỳ tùy chọn dọn dữ liệu trang web nào dưới đây, TOÀN BỘ dữ liệu hiện có của loại đó sẽ bị xóa.",
+    "description": "WARNING: Upon enabling any of the following site data cleanup options, ALL existing data for that type will be cleared. Found in CAD Settings"
+  },
+  "cacheCleanupText": {
+    "message": "Bật dọn bộ nhớ đệm (Firefox 78+, Chrome 74+)",
+    "description": "Enable Cache Cleanup (Firefox 78+, Chrome 74+). Found in CAD Settings."
+  },
+  "cacheText": {
+    "message": "Bộ nhớ đệm",
+    "description": "Cache. Primarily used in notifications."
+  },
+  "fileSystemsText": {
+    "message": "Hệ thống tệp",
+    "description": "File System. Primarily used in notifications and the activity log."
+  },
+  "fileSystemsCleanupText": {
+    "message": "Bật dọn hệ thống tệp (Chrome 74+)",
+    "description": "Enable File System Cleanup (Chrome 74+). Found in CAD Settings."
+  },
   "chromeDebugMode": {
     "message": "Đảm bảo 'Chế độ nhà phát triển' được bật, sau đó nhấp vào 'trang nền' bên dưới Chế độ xem kiểm tra.",
     "description": "Ensure 'Developer Mode' is enabled, then click on 'background page' under Inspect View. This is shown if debug mode is enabled."
+  },
+  "cleanDiscardedText": {
+    "message": "Bật dọn dẹp cho các thẻ bị hủy/chưa tải",
+    "description": "Enable Cleanup for Discarded/Unloaded Tabs. Found in Settings."
+  },
+  "cleanExpiredCookiesText": {
+    "message": "Dọn tất cả cookie đã hết hạn",
+    "description": "Clean All Expired Cookies. Found in Settings."
   },
   "cleanIgnoringOpenTabsText": {
     "message": "Dọn dẹp, bao gồm các trang đang mở",
@@ -51,13 +123,77 @@
     "message": "Nhấp vào tab Bảng điều khiển",
     "description": "Click on the Console Tab. Found after enabling debug mode."
   },
+  "containerSiteDataWarning": {
+    "message": "CẢNH BÁO: Bật thẻ Container cùng với bất kỳ tùy chọn dọn dữ liệu duyệt web bổ sung nào ở trên có thể gây tác dụng phụ không mong muốn do giới hạn API của trình duyệt. Các loại dữ liệu trang web, trừ cookie, sẽ bị xóa theo tên máy chủ cho TẤT CẢ container.",
+    "description": "WARNING: Enabling Container Tabs with any of the additional browsing data cleanups above may cause unwanted side effects due to browser API limitations. Site data types, with the exception of cookies, will be cleared by hostname for ALL containers. Found in CAD Settings."
+  },
+  "contextMenusParentClean": {
+    "message": "Trình đơn dọn thủ công",
+    "description": "Manual Cleaning Menu. Shown on right-clicks of Page/Browser Action."
+  },
+  "contextMenusParentExpression": {
+    "message": "Trình đơn thêm tên miền/biểu thức",
+    "description": "Add Domain/Expression Menu. Shown on right-clicks of Page/Link/Selection."
+  },
+  "contextMenusSelectedDomainLink": {
+    "message": "Chỉ cho tên miền của liên kết đã chọn",
+    "description": "For domain only of selected link. Shown in right-click menu."
+  },
+  "contextMenusSelectedDomainPage": {
+    "message": "Chỉ cho tên miền của trang đã chọn",
+    "description": "For domain only of selected page. Shown in right-click menu."
+  },
+  "contextMenusSelectedDomainText": {
+    "message": "Chỉ cho tên miền của văn bản đã chọn: $selected$",
+    "description": "For domain only of selected text: $selected$. Shown in right-click menu.",
+    "placeholders": {
+      "selected": {
+        "content": "$1",
+        "example": "github.com"
+      }
+    }
+  },
+  "contextMenusSelectedSubdomainLink": {
+    "message": "Cho tất cả tên miền phụ thuộc tên miền của liên kết đã chọn",
+    "description": "For all subdomains with domain of selected link. Shown in right-click menu."
+  },
+  "contextMenusSelectedSubdomainPage": {
+    "message": "Cho tất cả tên miền phụ thuộc tên miền của trang đã chọn",
+    "description": "For all subdomains with domain of selected page. Shown in right-click menu."
+  },
+  "contextMenusSelectedSubdomainText": {
+    "message": "Cho tất cả tên miền phụ thuộc tên miền của văn bản đã chọn: $selected$",
+    "description": "For all subdomains with domain of selected text: $selected$. Shown in right-click menu.",
+    "placeholders": {
+      "selected": {
+        "content": "$1",
+        "example": "github.com"
+      }
+    }
+  },
+  "contextualIdentitiesAutoRemoveText": {
+    "message": "Bật tự động xóa danh sách biểu thức khi Container của nó bị xóa.",
+    "description": "Enable Automatic Removal of Expression List when its Container is Removed. Only in Firefox."
+  },
+  "contextualIdentitiesEnabledText": {
+    "message": "Bật hỗ trợ thẻ Container",
+    "description": "Enable Support for Container Tabs. Currently only in Firefox."
+  },
   "contributeText": {
     "message": "Đóng góp",
     "description": "Contribute"
   },
+  "contributorsPageText": {
+    "message": "Trang người đóng góp",
+    "description": "Link text on the About page pointing to the GitHub contributors graph for the project."
+  },
   "contributorsText": {
     "message": "Những người tham gia đóng góp",
     "description": "Contributors"
+  },
+  "cookiesText": {
+    "message": "Cookie",
+    "description": "Cookies. Primarily used in popup via alternate clean action dropdown."
   },
   "cookieCleanupIgnoreOpenTabsText": {
     "message": "Chạy dọn dẹp ngay bây giờ, bao gồm các tên miền từ các tab đang mở",
@@ -67,9 +203,59 @@
     "message": "Chạy dọn dẹp ngay bây giờ, loại trừ các tên miền khỏi các tab đang mở",
     "description": "Run cleanup now, exclude domains from open tabs. This is shown on mouseover on the button."
   },
+  "copyDebugSettingText": {
+    "message": "Cài đặt hiện tại của bạn. Nếu cần, hãy sao chép và dán vào GitHub Issue.",
+    "description": "Your current settings.  If necessary, copy and paste this into the GitHub Issue."
+  },
+  "copyDebugSystemText": {
+    "message": "Thông tin hệ thống của bạn. Sao chép và dán vào mục tương ứng của GitHub Issue.",
+    "description": "Your System Info.  Copy and paste into the relevant section of the GitHub Issue."
+  },
+  "copyFailedText": {
+    "message": "Sao chép không thành công. Hãy thử tự chọn và sao chép văn bản.",
+    "description": "Copy failed.  Try manually selecting and copying the text.  Shown after a failed attempt to write text to clipboard."
+  },
+  "copySuccessText": {
+    "message": "Đã sao chép!",
+    "description": "Copied successfully!  Shows after a successful text copy to clipboard."
+  },
+  "copyToClipboardText": {
+    "message": "Sao chép vào bảng nhớ tạm",
+    "description": "Copy to Clipboard.  Shown in a button to take action upon click."
+  },
+  "createDefaultExpressionOptionsText": {
+    "message": "Tạo tùy chọn biểu thức mặc định",
+    "description": "Create Default Expression Options. Used in 'List of Expressions'"
+  },
+  "currentContainerInfo": {
+    "message": "Container đang chọn: $ID$ ( $Name$ )",
+    "description": "Current Container Selected: $ID$ ( $Name ). Found in List of Expressions only if Firefox containers enabled.",
+    "placeholders": {
+      "ID": {
+        "content": "$1",
+        "example": "firefox-container-1"
+      },
+      "Name": {
+        "content": "$2",
+        "example": "Personal (whatever the user has named the container) - or - translated version of 'Invalid Container'"
+      }
+    }
+  },
   "debugMode": {
     "message": "Bật Chế độ gỡ lỗi (Đầu ra bảng điều khiển bổ sung)",
     "description": "Enable Debug Mode (Additional Console Outputs). Found in CAD Settings."
+  },
+  "debugTitle": {
+    "message": "Thông tin gỡ lỗi",
+    "description": "Debug Information.  Header shown on About page."
+  },
+  "defaultText": {
+    "message": "Mặc định",
+    "description": "Default. Used in List of Expression in Firefox for Default / No Container."
+  },
+  "defaultContainerText": {
+    "message": "Không có Container",
+    "description": "No Container. This will be in brackets. Used in List of Expression in Firefox for Default / No Container"
   },
   "defaultSettingsText": {
     "message": "Hoàn lại cài đặt ban đầu",
@@ -79,6 +265,10 @@
     "message": "Chuyển sang tắt tự động dọn dẹp (Chế độ thủ công)",
     "description": "Toggle to disable automatic cleanup (manual mode)"
   },
+  "disableNewVersionPopup": {
+    "message": "Tắt cửa sổ bật lên khi có phiên bản mới",
+    "description": "Disable Popup when New Version is Released"
+  },
   "documentationText": {
     "message": "Tài Liệu",
     "description": "Documentation"
@@ -86,6 +276,10 @@
   "domainExpressionsText": {
     "message": "Tên miền biểu thức",
     "description": "Domain Expression"
+  },
+  "domainPlaceholderText": {
+    "message": "example.com, subdomain.example.com, *.example.com, /(^|.)example\\.com/",
+    "description": "Domain Expression Example. For this one we'll keep the string as is.  Kept for historical purposes."
   },
   "dropdownAdditionalCleaningOptions": {
     "message": "Chuyển đổi thả xuống bổ sung hành động làm sạch",
@@ -102,6 +296,10 @@
   "enableCleanupLogText": {
     "message": "Bật dọn dẹp nhật ký và ngược lại",
     "description": "Enable Cleanup Log and Counter"
+  },
+  "enableContextMenus": {
+    "message": "Bật trình đơn ngữ cảnh (trình đơn chuột phải)",
+    "description": "Enable Context Menus (Right-Click Menu). Shown in CAD Settings"
   },
   "enableGreyListCleanup": {
     "message": "Kích hoạt dọn dẹp Greylist khi khởi động lại trình duyệt",
@@ -147,9 +345,23 @@
     "message": "Bộ lọc",
     "description": "Filter"
   },
+  "firefoxBuildText": {
+    "message": "Bản dựng cho Mozilla Firefox",
+    "description": "Link text on the About page pointing to the Firefox build on GitHub Releases."
+  },
   "greyListWordText": {
     "message": "Danh sách xám",
     "description": "Greylist"
+  },
+  "groupExpressionDefaultNotice": {
+    "message": "Bạn muốn đặt tùy chọn mặc định cho biểu thức mới? Tính năng này nay đã trở thành một tùy chọn của biểu thức! Vào $listExpression$ để bắt đầu!",
+    "description": "Looking to set default expression options for new expressions?  It has been enhanced to be an expression option itself!  Visit $listExpression$ to get started!  Shown in Settings",
+    "placeholders": {
+      "listExpression": {
+        "content": "$1",
+        "example": "List of Expressions <- the translated version"
+      }
+    }
   },
   "importCoreSettingsFailed": {
     "message": "Nhập cài đặt lõi không thành công - Không tìm thấy cài đặt",
@@ -159,6 +371,16 @@
     "message": "Nhập cài đặt lõi",
     "description": "Import Core Settings... Found in CAD Settings."
   },
+  "importFileNotFound": {
+    "message": "Không tìm thấy tệp: $filename$",
+    "description": "File not found: $filename$.  Found in List of Expressions and CAD Settings.",
+    "placeholders": {
+      "filename": {
+        "content": "$1",
+        "example": "filename.json"
+      }
+    }
+  },
   "importFileTypeInvalid": {
     "message": "Tệp đã cho không phải là loại chúng tôi xử lý",
     "description": "File given is not a type we handle"
@@ -166,6 +388,20 @@
   "importFileValidationFailed": {
     "message": "Tệp được xác nhận không thành công",
     "description": "File given failed validation"
+  },
+  "importInvalidExpressions": {
+    "message": "Phát hiện biểu thức không hợp lệ khi nhập tệp. Chúng được liệt kê bên dưới kèm lý do. Hãy sửa lỗi trong tệp rồi nhập lại.",
+    "description": "Detected invalid expression(s) from file import. They are noted below with its reason. Check and fix any errors in that file and try importing again. Found in List of Expressions when imported file as expressions that aren't valid."
+  },
+  "importListNotArray": {
+    "message": "$identifier$ không có định dạng danh sách mảng.",
+    "description": "$identifier$ is not formatted as an array list.  Found in List of Expressions during import validation.",
+    "placeholders": {
+      "identifier": {
+        "content": "$1",
+        "example": "jsonObjectKey"
+      }
+    }
   },
   "importMissingKey": {
     "message": "Thiếu định danh",
@@ -175,17 +411,155 @@
     "message": "Nhập các biểu thức",
     "description": "Import Expressions... Found in List of Expressions."
   },
+  "importValidExpressions": {
+    "message": "Đã thêm $num$ biểu thức từ tệp đã nhập: $filename$.",
+    "description": "Successfully added $num$ expression(s) from imported file: $filename$.  Found in List of Expressions after successful valid expressions from import.",
+    "placeholders": {
+      "num": {
+        "content": "$1",
+        "example": "5"
+      },
+      "filename": {
+        "content": "$2",
+        "example": "filename.json"
+      }
+    }
+  },
+  "indexedDBCleanupText": {
+    "message": "Bật dọn IndexedDB (Firefox 77+, Chrome 74+)",
+    "description": "Enable IndexedDB Cleanup (Firefox 77+, Chrome 74+). Found in CAD Settings."
+  },
+  "indexedDBText": {
+    "message": "IndexedDB",
+    "description": "IndexedDB. Primarily used in notifications."
+  },
+  "inputErrorComma": {
+    "message": "Dấu phẩy chỉ được dùng trong biểu thức chính quy.",
+    "description": "Commas are only allowed in Regular Expressions. Found in editing expression errors."
+  },
+  "inputErrorEmpty": {
+    "message": "Biểu thức sửa đổi không được để trống!",
+    "description": "Revised expression cannot be empty!  Found in editing expression errors."
+  },
+  "inputErrorRegExp": {
+    "message": "Biểu thức chính quy không hợp lệ. $RegexError$",
+    "description": "Regular Expression is not valid. <Error from new RegExp()>. Found in editing expression errors.",
+    "placeholders": {
+      "RegexError": {
+        "content": "$1",
+        "example": "SyntaxError:  unterminated character class."
+      }
+    }
+  },
+  "inputErrorSlashEndMissingStart": {
+    "message": "Có dấu gạch chéo cuối nhưng thiếu dấu gạch chéo đầu của biểu thức chính quy. Với tên miền, hãy xóa dấu gạch chéo cuối.",
+    "description": "End slash detected, but missing start slash for Regular Expression. Remove end slash for domains. Found in editing expression errors."
+  },
+  "inputErrorSlashStartMissingEnd": {
+    "message": "Có dấu gạch chéo đầu nhưng thiếu dấu gạch chéo cuối của biểu thức chính quy.",
+    "description": "Start slash detected, but missing end slash for Regular Expression. Found in editing expression errors."
+  },
+  "inputErrorSpace": {
+    "message": "Tên máy chủ không được chứa dấu cách.",
+    "description": "Spaces are not allowed in hostnames. Found in editing expression errors."
+  },
+  "inputAddSuccess": {
+    "message": "Đã thêm $num$ biểu thức loại $listType$ vào danh sách đang hoạt động.",
+    "description": "Successfully added $num$ expression(s) to $listType$ Type in the currently active list.  Found in List of Expressions after successful inputs.",
+    "placeholders": {
+      "num": {
+        "content": "$1",
+        "example": "5"
+      },
+      "listType": {
+        "content": "$2",
+        "example": "GreyList"
+      }
+    }
+  },
+  "invalidNewExpressions": {
+    "message": "Phát hiện biểu thức mới không hợp lệ. Chúng được liệt kê bên dưới kèm lý do và được giữ lại phía trên để chỉnh sửa.",
+    "description": "Detected invalid new expression(s). They are noted below with its reason and have been kept above for editing. Found in List of Expressions Settings Page."
+  },
   "keepAllCookiesText": {
     "message": "Lưu trữ tất cả các cookie",
     "description": "Keep All Cookies. Found in Expression Options. For Whitelist entries."
+  },
+  "keepAllCookiesGreyText": {
+    "message": "Giữ tất cả cookie đến khi khởi động lại",
+    "description": "Keep All Cookies until restart. Found in Expression Options. For Greylist entries."
+  },
+  "cookiesToKeepText": {
+    "message": "Cookie cần giữ",
+    "description": "Label for the cookie-keeping policy dropdown. Found in Expression Options."
+  },
+  "keepFirstPartyOnlyText": {
+    "message": "Chỉ cookie bên thứ nhất",
+    "description": "Keep only first-party cookies; delete cross-site partitioned (CHIPS) cookies. For Whitelist entries. Found in Expression Options."
+  },
+  "keepFirstPartyOnlyGreyText": {
+    "message": "Chỉ cookie bên thứ nhất đến khi khởi động lại",
+    "description": "Greylist variant of keepFirstPartyOnlyText. Found in Expression Options."
+  },
+  "keepSelectedCookiesText": {
+    "message": "Giữ cookie đã chọn…",
+    "description": "Keep only the individually selected cookie names. For Whitelist entries. Found in Expression Options."
+  },
+  "keepSelectedCookiesGreyText": {
+    "message": "Giữ cookie đã chọn đến khi khởi động lại…",
+    "description": "Greylist variant of keepSelectedCookiesText. Found in Expression Options."
+  },
+  "keepCacheText": {
+    "message": "Giữ bộ nhớ đệm",
+    "description": "Keep Cache. Found in Expression Options. For Whitelist entries."
+  },
+  "keepCacheGreyText": {
+    "message": "Giữ bộ nhớ đệm đến khi khởi động lại",
+    "description": "Keep Cache until restart. Found in Expression Options. For Greylist entries."
   },
   "keepDefaultIcon": {
     "message": "Giữ biểu tượng mặc định trên tất cả các loại danh sách",
     "description": "Keep Default Icons on all list types. Disabled: keep blue icon, grey for automatic cleaning disabled. Enabled: red/yellow/blue depending on matching expressions in list."
   },
+  "keepIndexedDBText": {
+    "message": "Giữ IndexedDB",
+    "description": "Keep IndexedDB. Found in Expression Options. For Whitelist entries."
+  },
+  "keepIndexedDBGreyText": {
+    "message": "Giữ IndexedDB đến khi khởi động lại",
+    "description": "Keep IndexedDB until restart. Found in Expression Options. For Greylist entries."
+  },
   "keepLocalstorageText": {
     "message": "Lưu trữ cục bộ",
     "description": "Keep LocalStorage. Found in Expression Options. For Whitelist entries."
+  },
+  "keepLocalstorageGreyText": {
+    "message": "Giữ LocalStorage đến khi khởi động lại",
+    "description": "Keep LocalStorage until restart. Found in Expression Options. For Greylist entries."
+  },
+  "keepPluginDataText": {
+    "message": "Giữ dữ liệu plugin",
+    "description": "Keep Plugin Data. Found in Expression Options. For Whitelist entries."
+  },
+  "keepPluginDataGreyText": {
+    "message": "Giữ dữ liệu plugin đến khi khởi động lại",
+    "description": "Keep Plugin Data until restart. Found in Expression Options. For Greylist entries."
+  },
+  "keepFileSystemsText": {
+    "message": "Giữ hệ thống tệp",
+    "description": "Keep File System. Found in Expression Options. For Whitelist entries."
+  },
+  "keepFileSystemsGreyText": {
+    "message": "Giữ hệ thống tệp đến khi khởi động lại",
+    "description": "Keep File System until restart. Found in Expression Options. For Greylist entries."
+  },
+  "keepServiceWorkersText": {
+    "message": "Giữ Service Workers",
+    "description": "Keep Service Workers. Found in Expression Options. For Whitelist entries."
+  },
+  "keepServiceWorkersGreyText": {
+    "message": "Giữ Service Workers đến khi khởi động lại",
+    "description": "Keep Service Workers until restart. Found in Expression Options. For Greylist entries."
   },
   "keepText": {
     "message": "Giữ",
@@ -194,6 +568,186 @@
   "listTypeText": {
     "message": "Kiểu danh sách",
     "description": "List Type"
+  },
+  "localStorageCleanupText": {
+    "message": "Bật dọn LocalStorage (Firefox 58+, Chrome 74+)",
+    "description": "Enable LocalStorage Cleanup (Firefox 58+, Chrome 74+). Found in CAD Settings."
+  },
+  "localStorageText": {
+    "message": "LocalStorage",
+    "description": "LocalStorage. Primarily used in notifications."
+  },
+  "manualActionNotification": {
+    "message": "Thông báo thao tác thủ công",
+    "description": "Manual Action Notification - used as Notification Title."
+  },
+  "manualCleanError": {
+    "message": "Không thể dọn $siteData$ cho thẻ:",
+    "description": "$siteData$ cannot be cleaned for tab:. Shown as notification if manual clean cookies cannot be done.",
+    "placeholders": {
+      "siteData": {
+        "content": "$1",
+        "example": "Cookies"
+      }
+    }
+  },
+  "manualCleanNothing": {
+    "message": "Không tìm thấy $siteData$ để dọn trên $url$.",
+    "description": "No $siteData$ were found for cleaning on $url$. Used in notification after manual clean.",
+    "placeholders": {
+      "siteData": {
+        "content": "$1",
+        "example": "Cookies"
+      },
+      "url": {
+        "content": "$2",
+        "example": "example.com"
+      }
+    }
+  },
+  "manualCleanRemoved": {
+    "message": "Đã xóa $deleted$ trên tổng số $total$.",
+    "description": "Removed $deleted$ of $total$. Used as part of success notification on manual clean.",
+    "placeholders": {
+      "deleted": {
+        "content": "$1",
+        "example": "5"
+      },
+      "total": {
+        "content": "$2",
+        "example": "5"
+      }
+    }
+  },
+  "manualCleanSiteDataAll": {
+    "message": "Dọn tất cả cho tên miền này",
+    "description": "Clean All for this domain. Found in Popup clean dropdown menu."
+  },
+  "manualCleanSiteDataAllDomain": {
+    "message": "Xóa toàn bộ dữ liệu trang web của $domain$",
+    "description": "Clear all site data for $domain$. Found in Popup clean dropdown menu as mouseover.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "example.com"
+      }
+    }
+  },
+  "manualCleanSiteDataCache": {
+    "message": "Dọn bộ nhớ đệm cho tên miền này",
+    "description": "Clean Cache for this domain. Found in Popup clean dropdown menu."
+  },
+  "manualCleanSiteDataCacheDomain": {
+    "message": "Xóa toàn bộ bộ nhớ đệm của $domain$",
+    "description": "Clear all Cache for $domain$. Found in Popup clean dropdown menu as mouseover.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "example.com"
+      }
+    }
+  },
+  "manualCleanSiteDataCookies": {
+    "message": "Dọn cookie cho tên miền này",
+    "description": "Clean Cookies for this domain. Found in Popup clean dropdown menu."
+  },
+  "manualCleanSiteDataCookiesDomain": {
+    "message": "Xóa toàn bộ cookie của $domain$",
+    "description": "Clear all Cookies for $domain$. Found in Popup clean dropdown menu as mouseover.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "example.com"
+      }
+    }
+  },
+  "manualCleanSiteDataIndexedDB": {
+    "message": "Dọn IndexedDB cho tên miền này",
+    "description": "Clean IndexedDB for this domain. Found in Popup clean dropdown menu."
+  },
+  "manualCleanSiteDataIndexedDBDomain": {
+    "message": "Xóa toàn bộ IndexedDB của $domain$",
+    "description": "Clear all IndexedDB for $domain$. Found in Popup clean dropdown menu as mouseover.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "example.com"
+      }
+    }
+  },
+  "manualCleanSiteDataLocalStorage": {
+    "message": "Dọn LocalStorage cho tên miền này",
+    "description": "Clean LocalStorage for this domain. Found in Popup clean dropdown menu."
+  },
+  "manualCleanSiteDataLocalStorageDomain": {
+    "message": "Xóa toàn bộ LocalStorage của $domain$",
+    "description": "Clear all LocalStorage for $domain$. Found in Popup clean dropdown menu as mouseover.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "example.com"
+      }
+    }
+  },
+  "manualCleanSiteDataPluginData": {
+    "message": "Dọn dữ liệu plugin cho tên miền này",
+    "description": "Clean Plugin Data for this domain. Found in Popup clean dropdown menu."
+  },
+  "manualCleanSiteDataPluginDataDomain": {
+    "message": "Xóa toàn bộ dữ liệu plugin của $domain$",
+    "description": "Clear all Plugin Data for $domain$. Found in Popup clean dropdown menu as mouseover.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "example.com"
+      }
+    }
+  },
+  "manualCleanSiteDataFileSystems": {
+    "message": "Dọn hệ thống tệp cho tên miền này",
+    "description": "Clean File System for this domain. Found in Popup clean dropdown menu."
+  },
+  "manualCleanSiteDataFileSystemsDomain": {
+    "message": "Xóa toàn bộ hệ thống tệp của $domain$",
+    "description": "Clear all File System for $domain$. Found in Popup clean dropdown menu as mouseover.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "google.com"
+      }
+    }
+  },
+  "manualCleanSiteDataServiceWorkers": {
+    "message": "Dọn Service Workers cho tên miền này",
+    "description": "Clean Service Workers for this domain. Found in Popup clean dropdown menu."
+  },
+  "manualCleanSiteDataServiceWorkersDomain": {
+    "message": "Xóa toàn bộ Service Workers của $domain$",
+    "description": "Clear all Service Workers for $domain$. Found in Popup clean dropdown menu as mouseover.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "example.com"
+      }
+    }
+  },
+  "manualCleanSuccess": {
+    "message": "Kết quả dọn $siteData$ trên $url$:",
+    "description": "Cleanup for $siteData$ on $url$ result:  Shown as notification after successful manual cleaning.",
+    "placeholders": {
+      "siteData": {
+        "content": "$1",
+        "example": "Cookies"
+      },
+      "url": {
+        "content": "$2",
+        "example": "example.com"
+      }
+    }
+  },
+  "manualNotificationsText": {
+    "message": "Hiện thông báo khi dọn dữ liệu trang web thủ công",
+    "description": "Show Notification from Manual Site Data Cleanups. Found in settings"
   },
   "matchedDomainExpressionText": {
     "message": "Trùng tên miền biểu thức",
@@ -207,6 +761,10 @@
     "message": "Phút(s)",
     "description": "minute(s)"
   },
+  "missingContainerText": {
+    "message": "CONTAINER KHÔNG HỢP LỆ",
+    "description": "INVALID CONTAINER. Shown when a CAD list exists but cannot link id to available containers (Firefox)."
+  },
   "noCleanupLogText": {
     "message": "Không tìm thấy các nhật ký dọn dẹp",
     "description": "No Cleanup Logs Found"
@@ -219,6 +777,10 @@
     "message": "Nhật ký dọn dẹp sẽ không được tạo cho các tab trong Duyệt web riêng tư / Ẩn danh / InPrivate.",
     "description": "Cleanup Logs will not be generated for tabs in Private Browsing / Incognito / InPrivate."
   },
+  "noSearchExpressionsFound": {
+    "message": "Không tìm thấy biểu thức nào theo tìm kiếm ở trên.",
+    "description": "No expressions found from search above.  Found in List of Expressions."
+  },
   "noRulesText": {
     "message": "Không có quy tắc phù hợp với tên miền này.",
     "description": "No rules matched this domain"
@@ -226,6 +788,24 @@
   "noneText": {
     "message": "Trống",
     "description": "None"
+  },
+  "notificationContent": {
+    "message": "Đã xóa một số dữ liệu trang web, gồm $Num$ cookie, từ $total$ tên miền, trong đó có: $Websites$",
+    "description": "Some site data, including 123 Cookie(s), removed from 8 domain(s), including: google.com, facebook.com",
+    "placeholders": {
+      "num": {
+        "content": "$1",
+        "example": "123"
+      },
+      "total": {
+        "content": "$2",
+        "example": "8"
+      },
+      "websites": {
+        "content": "$3",
+        "example": "google.com, facebook.com"
+      }
+    }
   },
   "notificationDisabledText": {
     "message": "Tắt thông báo",
@@ -239,9 +819,17 @@
     "message": "Các Cookie đã bị xoá!",
     "description": "Cookies were deleted!  Used in Notification Title."
   },
+  "notificationTitleSiteData": {
+    "message": "Đã kích hoạt xóa dữ liệu trang web!",
+    "description": "Site Data Removal Triggered!  Used in Notification Title."
+  },
   "notifyCookieCleanupDelayText": {
     "message": "Thời lượng thông báo",
     "description": "Duration for Notifications"
+  },
+  "notifyCookieCleanUpText": {
+    "message": "Hiện thông báo sau khi tự động dọn dẹp",
+    "description": "Show Notification After Automatic Cleanup. Found in settings."
   },
   "oldReleasesText": {
     "message": "Ghi chú phát hành cũ hơn có thể được xem trực tuyến tại",
@@ -255,6 +843,14 @@
     "message": "Tùy chọn",
     "description": "Options"
   },
+  "pluginDataCleanupText": {
+    "message": "Bật dọn dữ liệu plugin (Firefox 78+, Chrome 74+)",
+    "description": "Enable Plugin Data Cleanup (Firefox 78+, Chrome 74+). Found in CAD Settings."
+  },
+  "pluginDataText": {
+    "message": "Dữ liệu plugin",
+    "description": "Plugin Data. Primarily used in notifications."
+  },
   "popupCookieCountText": {
     "message": "Bánh",
     "description": "Cookies. Due to visual formatting, Cookie Count will always be located on the right side after the colon. Found in Popup near top-right."
@@ -266,6 +862,46 @@
   "questionExpression": {
     "message": "Các biểu thức hoạt động như thế nào?",
     "description": "How do Expressions work?"
+  },
+  "reasonCADSiteDataCookie": {
+    "message": "Dọn để kích hoạt dọn dữ liệu trang web cho $hostname$.",
+    "description": "Clean to trigger Site Data cleaning for $hostname$. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "hostname": {
+        "content": "$1",
+        "placeholder": "example.com"
+      }
+    }
+  },
+  "reasonCADSiteDataCookieRestart": {
+    "message": "Dọn để kích hoạt dọn dữ liệu trang web cho $hostname$ khi khởi động lại.",
+    "description": "Clean to trigger Site Data cleaning for $hostname$ on restart. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "hostname": {
+        "content": "$1",
+        "placeholder": "example.com"
+      }
+    }
+  },
+  "reasonCleanCookieExpired": {
+    "message": "Dọn một phần do có cookie hết hạn từ $hostname$.",
+    "description": "Partial clean because of expired cookies from $hostname$. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "hostname": {
+        "content": "$1",
+        "placeholder": "sub.domain.com"
+      }
+    }
+  },
+  "reasonCleanCookieExpiredRestart": {
+    "message": "Dọn một phần khi khởi động lại do có cookie hết hạn từ $hostname$.",
+    "description": "Partial clean because of expired cookies from $hostname$ on restart. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "hostname": {
+        "content": "$1",
+        "placeholder": "sub.domain.com"
+      }
+    }
   },
   "reasonCleanCookieName": {
     "message": "Dọn sạch một phần vì trùng với $matchedExpression$ trong $listType$",
@@ -298,6 +934,34 @@
       "hostname": {
         "content": "$1",
         "example": "sub.google.com"
+      }
+    }
+  },
+  "reasonCleanPartitionedThirdParty": {
+    "message": "Dọn vì $cookieDomain$ là cookie phân vùng (CHIPS) của bên thứ ba được lưu dưới $partition$ nhưng bản thân nó không nằm trong danh sách trắng",
+    "description": "Clean because $cookieDomain$ is a third-party partitioned (CHIPS) cookie stored under $partition$ but is not itself whitelisted. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "cookieDomain": {
+        "content": "$1",
+        "example": ".doubleclick.net"
+      },
+      "partition": {
+        "content": "$2",
+        "example": "youtube.com"
+      }
+    }
+  },
+  "reasonCleanFirstPartyOnly": {
+    "message": "Dọn vì $partition$ chỉ giữ cookie bên thứ nhất ($cookieDomain$ là cookie phân vùng liên trang)",
+    "description": "Clean because the partition site is set to keep first-party cookies only. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "cookieDomain": {
+        "content": "$1",
+        "example": "youtube.com"
+      },
+      "partition": {
+        "content": "$2",
+        "example": "x.com"
       }
     }
   },
@@ -347,6 +1011,10 @@
     "message": "Ghi chú Phát hành",
     "description": "Release Notes"
   },
+  "removeActivityLogEntryText": {
+    "message": "Xóa mục nhật ký",
+    "description": "Remove Log Entry. Shown in summary activity log for individual log removal."
+  },
   "removeAllExpressions": {
     "message": "Xóa tất cả các biểu thức",
     "description": "Remove All Expressions"
@@ -373,9 +1041,31 @@
     "message": "Loại bỏ biểu thức",
     "description": "Remove expression"
   },
+  "removeListText": {
+    "message": "Xóa tất cả biểu thức khỏi danh sách đã chọn",
+    "description": "Remove All Expressions from Selected List. Shown in List of Expressions, only on Firefox and if containers/contextual identities is enabled."
+  },
+  "removeStorageCount": {
+    "message": "Đã xóa $count$ mục khỏi $storageType$.",
+    "description": "Removed $count$ item(s) from $storageType$. Used in manual localstorage clean notification.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      },
+      "storageType": {
+        "content": "$2",
+        "example": "LocalStorage"
+      }
+    }
+  },
   "reportIssuesText": {
     "message": "Báo cáo các sự cố và đề xuất các tính năng",
     "description": "Report issues and suggest features"
+  },
+  "resetCookieCounterText": {
+    "message": "Đặt lại bộ đếm cookie",
+    "description": "Reset Cookie Counters. Button in Welcome Page."
   },
   "resetExtensionDataText": {
     "message": "Thiết lập lại dữ liệu mở rộng",
@@ -402,6 +1092,18 @@
   "secondsText": {
     "message": "Giây(s)",
     "description": "second(s)"
+  },
+  "serviceWorkersCleanupText": {
+    "message": "Bật dọn Service Workers (Firefox 77+, Chrome 74+)",
+    "description": "Enable Service Workers Cleanup (Firefox 77+, Chrome 74+). Found in CAD Settings."
+  },
+  "serviceWorkersText": {
+    "message": "Service Workers",
+    "description": "Service Workers. Primarily used in notifications."
+  },
+  "sessionStorageText": {
+    "message": "SessionStorage",
+    "description": "SessionStorage. Used in manual localstorage clean notification"
   },
   "settingGroupAutoClean": {
     "message": "Tùy chọn làm sạch tự động",
@@ -432,6 +1134,14 @@
   "showNumberOfCookiesInIconText": {
     "message": "Hiển thị số lượng cookie cho tên miền đó qua biểu tượng",
     "description": "Show Number of Cookies for that Domain over the Icon"
+  },
+  "siteDataEmptyOnEnable": {
+    "message": "Dọn dữ liệu hiện có cho các loại dữ liệu duyệt web mới bật",
+    "description": "Clean Existing Data for Newly Enabled Browsing Data Types"
+  },
+  "siteDataText": {
+    "message": "Dữ liệu trang web",
+    "description": "Site Data. Found in Activity Log Summary and Notifications."
   },
   "sizePopupText": {
     "message": "Kích thước của Popup (tính bằng px)",
@@ -511,8 +1221,76 @@
     "message": "Chào mừng",
     "description": "Welcome"
   },
+  "expressionListText": {
+    "message": "Danh sách biểu thức",
+    "description": "List of Expressions"
+  },
   "whiteListWordText": {
     "message": "Danh sách trắng",
     "description": "Whitelist"
+  },
+  "setupRequiredText": {
+    "message": "Bạn cần chọn. Cookie AutoDelete sẽ không dọn gì cho đến khi bạn chọn.",
+    "description": "A choice is required. Cookie AutoDelete will not clean anything until you choose."
+  },
+  "setupCleanAllTitle": {
+    "message": "Dọn tất cả",
+    "description": "Clean everything"
+  },
+  "setupCleanAllDescription": {
+    "message": "Ngay khi bạn đóng thẻ, cookie của mọi trang web không còn mở sẽ bị xóa. Bạn sẽ bị đăng xuất khỏi các tài khoản.",
+    "description": "As soon as you close a tab, cookies are deleted for every site that is not open. You will be signed out of your accounts."
+  },
+  "setupChooseTitle": {
+    "message": "Chọn những gì cần giữ trước",
+    "description": "Choose what to keep first"
+  },
+  "setupChooseDescription": {
+    "message": "Chọn các trang web bạn muốn duy trì đăng nhập. Mọi thứ khác được dọn như trong \"Dọn tất cả\".",
+    "description": "Pick the sites you want to stay signed in to. Everything else is cleaned as in \"Clean everything\"."
+  },
+  "setupBackText": {
+    "message": "Quay lại",
+    "description": "Back"
+  },
+  "setupOpenNowText": {
+    "message": "Đang mở",
+    "description": "Open now"
+  },
+  "setupKnownText": {
+    "message": "Dịch vụ phổ biến tìm thấy",
+    "description": "Known services found"
+  },
+  "setupSearchText": {
+    "message": "Tìm trang web khác",
+    "description": "Search other sites"
+  },
+  "setupKeepButton": {
+    "message": "Giữ các trang đã chọn và bắt đầu dọn",
+    "description": "Keep the selected sites and start cleaning"
+  },
+  "setupDeleteNote": {
+    "message": "Cookie của tất cả trang web khác sẽ bị xóa.",
+    "description": "Cookies of all other sites will be deleted."
+  },
+  "setupPendingText": {
+    "message": "Chưa thiết lập xong. Không cookie nào bị xóa cho đến khi bạn chọn.",
+    "description": "Setup is not finished. No cookies are deleted until you choose."
+  },
+  "setupFinishText": {
+    "message": "Hoàn tất thiết lập",
+    "description": "Finish setup"
+  },
+  "setupReadError": {
+    "message": "Không thể đọc cookie của bạn. Hãy tải lại trang và thử lại.",
+    "description": "Could not read your cookies. Reload this page to try again."
+  },
+  "setupSaveError": {
+    "message": "Không thể lưu lựa chọn của bạn. Hãy tải lại trang và thử lại.",
+    "description": "Could not save your choice. Reload this page and try again."
+  },
+  "setupWildcardNote": {
+    "message": "example.com giữ địa chỉ đó và www.example.com. *.example.com còn giữ mọi tên miền phụ khác, chẳng hạn mail.example.com.",
+    "description": "Difference between a domain and its wildcard"
   }
 }

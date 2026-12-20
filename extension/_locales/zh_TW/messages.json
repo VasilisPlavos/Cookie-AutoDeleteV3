@@ -11,6 +11,38 @@
     "message": "開啟自動清理",
     "description": "Enable Automatic Cleaning"
   },
+  "activityLogSiteDataDomainsText": {
+    "message": "已對下列網域執行 $siteData$ 清理：$domains$",
+    "description": "Invoked cleanup of $siteData$ for: $domains$. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "siteData": {
+        "content": "$1",
+        "example": "Cache (translated version)"
+      },
+      "domains": {
+        "content": "$2",
+        "example": "example.com, github.com"
+      }
+    }
+  },
+  "addNewExpressionNotification": {
+    "message": "正在將 $expression$ 新增至 Cookie 儲存區 $cookieStore$ 的 $listType$ 名單。",
+    "description": "Adding $expression$ to list type $listType$ under cookie store $cookieStore$. Used in notification when right-click action was performed.",
+    "placeholders": {
+      "expression": {
+        "content": "$1",
+        "example": "example.com"
+      },
+      "listType": {
+        "content": "$2",
+        "example": "WHITE"
+      },
+      "cookieStore": {
+        "content": "$3",
+        "example": "'default' -or- 'firefox-container-1 (Personal)'"
+      }
+    }
+  },
   "addNewExpressionNotificationFailed": {
     "message": "無法從右鍵點擊的位置取得網址。",
     "description": "Could not fetch domain to add from where right-click was issued."
@@ -42,6 +74,14 @@
   "cacheText": {
     "message": "快取",
     "description": "Cache. Primarily used in notifications."
+  },
+  "fileSystemsText": {
+    "message": "檔案系統",
+    "description": "File System. Primarily used in notifications and the activity log."
+  },
+  "fileSystemsCleanupText": {
+    "message": "開啟檔案系統清理 (Chrome 74+)",
+    "description": "Enable File System Cleanup (Chrome 74+). Found in CAD Settings."
   },
   "chromeDebugMode": {
     "message": "確保啟用了“開發人員模式”，然後在檢查視圖下單擊“背景頁”。",
@@ -82,6 +122,10 @@
   "consoleDebugMode": {
     "message": "單擊控制台選項卡",
     "description": "Click on the Console Tab. Found after enabling debug mode."
+  },
+  "containerSiteDataWarning": {
+    "message": "警告：啟用容器分頁並搭配上述任何其他瀏覽資料清理功能，可能因瀏覽器 API 限制而產生非預期的副作用。除 Cookie 外，網站資料類型會依主機名稱清除「所有」容器的資料。",
+    "description": "WARNING: Enabling Container Tabs with any of the additional browsing data cleanups above may cause unwanted side effects due to browser API limitations. Site data types, with the exception of cookies, will be cleared by hostname for ALL containers. Found in CAD Settings."
   },
   "contextMenusParentClean": {
     "message": "手動清除選單",
@@ -127,9 +171,21 @@
       }
     }
   },
+  "contextualIdentitiesAutoRemoveText": {
+    "message": "容器移除時自動移除其表達式列表。",
+    "description": "Enable Automatic Removal of Expression List when its Container is Removed. Only in Firefox."
+  },
+  "contextualIdentitiesEnabledText": {
+    "message": "啟用容器分頁支援",
+    "description": "Enable Support for Container Tabs. Currently only in Firefox."
+  },
   "contributeText": {
     "message": "貢獻",
     "description": "Contribute"
+  },
+  "contributorsPageText": {
+    "message": "貢獻者頁面",
+    "description": "Link text on the About page pointing to the GitHub contributors graph for the project."
   },
   "contributorsText": {
     "message": "貢獻者",
@@ -171,6 +227,20 @@
     "message": "建立預設表達式選項",
     "description": "Create Default Expression Options. Used in 'List of Expressions'"
   },
+  "currentContainerInfo": {
+    "message": "目前選取的容器：$ID$ ( $Name$ )",
+    "description": "Current Container Selected: $ID$ ( $Name ). Found in List of Expressions only if Firefox containers enabled.",
+    "placeholders": {
+      "ID": {
+        "content": "$1",
+        "example": "firefox-container-1"
+      },
+      "Name": {
+        "content": "$2",
+        "example": "Personal (whatever the user has named the container) - or - translated version of 'Invalid Container'"
+      }
+    }
+  },
   "debugMode": {
     "message": "啟用調試模式（其他控制台輸出）",
     "description": "Enable Debug Mode (Additional Console Outputs). Found in CAD Settings."
@@ -183,6 +253,10 @@
     "message": "預設",
     "description": "Default. Used in List of Expression in Firefox for Default / No Container."
   },
+  "defaultContainerText": {
+    "message": "無容器",
+    "description": "No Container. This will be in brackets. Used in List of Expression in Firefox for Default / No Container"
+  },
   "defaultSettingsText": {
     "message": "恢復預設設定",
     "description": "Restore Default Settings"
@@ -191,6 +265,10 @@
     "message": "切換至手動模式（停止自動清除）",
     "description": "Toggle to disable automatic cleanup (manual mode)"
   },
+  "disableNewVersionPopup": {
+    "message": "發布新版本時不顯示彈出視窗",
+    "description": "Disable Popup when New Version is Released"
+  },
   "documentationText": {
     "message": "文件集",
     "description": "Documentation"
@@ -198,6 +276,10 @@
   "domainExpressionsText": {
     "message": "網址表示式",
     "description": "Domain Expression"
+  },
+  "domainPlaceholderText": {
+    "message": "example.com, subdomain.example.com, *.example.com, /(^|.)example\\.com/",
+    "description": "Domain Expression Example. For this one we'll keep the string as is.  Kept for historical purposes."
   },
   "dropdownAdditionalCleaningOptions": {
     "message": "切換其他清除動作下拉選單",
@@ -263,6 +345,10 @@
     "message": "過濾器",
     "description": "Filter"
   },
+  "firefoxBuildText": {
+    "message": "Mozilla Firefox 版本",
+    "description": "Link text on the About page pointing to the Firefox build on GitHub Releases."
+  },
   "greyListWordText": {
     "message": "灰名單",
     "description": "Greylist"
@@ -307,6 +393,16 @@
     "message": "從檔案中偵測到了無效的表達式。下面說明了錯誤原因，請修正匯入檔案的錯誤再重新匯入",
     "description": "Detected invalid expression(s) from file import. They are noted below with its reason. Check and fix any errors in that file and try importing again. Found in List of Expressions when imported file as expressions that aren't valid."
   },
+  "importListNotArray": {
+    "message": "$identifier$ 的格式不是陣列清單。",
+    "description": "$identifier$ is not formatted as an array list.  Found in List of Expressions during import validation.",
+    "placeholders": {
+      "identifier": {
+        "content": "$1",
+        "example": "jsonObjectKey"
+      }
+    }
+  },
   "importMissingKey": {
     "message": "缺少標識符",
     "description": "Missing identifier"
@@ -344,6 +440,16 @@
   "inputErrorEmpty": {
     "message": "請填入表達式!",
     "description": "Revised expression cannot be empty!  Found in editing expression errors."
+  },
+  "inputErrorRegExp": {
+    "message": "正規表示式無效。$RegexError$",
+    "description": "Regular Expression is not valid. <Error from new RegExp()>. Found in editing expression errors.",
+    "placeholders": {
+      "RegexError": {
+        "content": "$1",
+        "example": "SyntaxError:  unterminated character class."
+      }
+    }
   },
   "inputErrorSlashEndMissingStart": {
     "message": "偵測到結束的斜線，但少了正規表達式的起始斜線。請刪除網址中結束的斜線",
@@ -383,6 +489,26 @@
     "message": "保留所有Cookie直到重新啟動",
     "description": "Keep All Cookies until restart. Found in Expression Options. For Greylist entries."
   },
+  "cookiesToKeepText": {
+    "message": "要保留的 Cookie",
+    "description": "Label for the cookie-keeping policy dropdown. Found in Expression Options."
+  },
+  "keepFirstPartyOnlyText": {
+    "message": "僅第一方 Cookie",
+    "description": "Keep only first-party cookies; delete cross-site partitioned (CHIPS) cookies. For Whitelist entries. Found in Expression Options."
+  },
+  "keepFirstPartyOnlyGreyText": {
+    "message": "僅保留第一方 Cookie 直到重新啟動",
+    "description": "Greylist variant of keepFirstPartyOnlyText. Found in Expression Options."
+  },
+  "keepSelectedCookiesText": {
+    "message": "保留選取的 Cookie…",
+    "description": "Keep only the individually selected cookie names. For Whitelist entries. Found in Expression Options."
+  },
+  "keepSelectedCookiesGreyText": {
+    "message": "保留選取的 Cookie 直到重新啟動…",
+    "description": "Greylist variant of keepSelectedCookiesText. Found in Expression Options."
+  },
   "keepCacheText": {
     "message": "保留快取",
     "description": "Keep Cache. Found in Expression Options. For Whitelist entries."
@@ -390,6 +516,10 @@
   "keepCacheGreyText": {
     "message": "保留快取直到重新啟動",
     "description": "Keep Cache until restart. Found in Expression Options. For Greylist entries."
+  },
+  "keepDefaultIcon": {
+    "message": "所有名單類型都使用預設圖示",
+    "description": "Keep Default Icons on all list types. Disabled: keep blue icon, grey for automatic cleaning disabled. Enabled: red/yellow/blue depending on matching expressions in list."
   },
   "keepIndexedDBText": {
     "message": "保留IndexedDB",
@@ -403,6 +533,10 @@
     "message": "保持本機存放區",
     "description": "Keep LocalStorage. Found in Expression Options. For Whitelist entries."
   },
+  "keepLocalstorageGreyText": {
+    "message": "保留本機存放區直到重新啟動",
+    "description": "Keep LocalStorage until restart. Found in Expression Options. For Greylist entries."
+  },
   "keepPluginDataText": {
     "message": "保留擴充功能資料",
     "description": "Keep Plugin Data. Found in Expression Options. For Whitelist entries."
@@ -410,6 +544,14 @@
   "keepPluginDataGreyText": {
     "message": "保留擴充功能資料直到重新啟動",
     "description": "Keep Plugin Data until restart. Found in Expression Options. For Greylist entries."
+  },
+  "keepFileSystemsText": {
+    "message": "保留檔案系統",
+    "description": "Keep File System. Found in Expression Options. For Whitelist entries."
+  },
+  "keepFileSystemsGreyText": {
+    "message": "保留檔案系統直到重新啟動",
+    "description": "Keep File System until restart. Found in Expression Options. For Greylist entries."
   },
   "keepServiceWorkersText": {
     "message": "保留 Service Workers",
@@ -426,6 +568,14 @@
   "listTypeText": {
     "message": "名單",
     "description": "List Type"
+  },
+  "localStorageCleanupText": {
+    "message": "開啟 LocalStorage 清理 (Firefox 58+, Chrome 74+)",
+    "description": "Enable LocalStorage Cleanup (Firefox 58+, Chrome 74+). Found in CAD Settings."
+  },
+  "localStorageText": {
+    "message": "LocalStorage",
+    "description": "LocalStorage. Primarily used in notifications."
   },
   "manualActionNotification": {
     "message": "手動操作通知",
@@ -525,6 +675,20 @@
       }
     }
   },
+  "manualCleanSiteDataLocalStorage": {
+    "message": "清理此網域的 LocalStorage",
+    "description": "Clean LocalStorage for this domain. Found in Popup clean dropdown menu."
+  },
+  "manualCleanSiteDataLocalStorageDomain": {
+    "message": "清除 $domain$ 的所有 LocalStorage",
+    "description": "Clear all LocalStorage for $domain$. Found in Popup clean dropdown menu as mouseover.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "example.com"
+      }
+    }
+  },
   "manualCleanSiteDataPluginData": {
     "message": "清除此網址的擴充功能資料",
     "description": "Clean Plugin Data for this domain. Found in Popup clean dropdown menu."
@@ -536,6 +700,20 @@
       "domain": {
         "content": "$1",
         "example": "example.com"
+      }
+    }
+  },
+  "manualCleanSiteDataFileSystems": {
+    "message": "清理此網域的檔案系統",
+    "description": "Clean File System for this domain. Found in Popup clean dropdown menu."
+  },
+  "manualCleanSiteDataFileSystemsDomain": {
+    "message": "清除 $domain$ 的所有檔案系統",
+    "description": "Clear all File System for $domain$. Found in Popup clean dropdown menu as mouseover.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "google.com"
       }
     }
   },
@@ -582,6 +760,10 @@
   "minutesText": {
     "message": "分鐘",
     "description": "minute(s)"
+  },
+  "missingContainerText": {
+    "message": "無效的容器",
+    "description": "INVALID CONTAINER. Shown when a CAD list exists but cannot link id to available containers (Firefox)."
   },
   "noCleanupLogText": {
     "message": "沒有找到清理記錄",
@@ -711,6 +893,16 @@
       }
     }
   },
+  "reasonCleanCookieExpiredRestart": {
+    "message": "因為 $hostname$ 有過期的 Cookie，重新啟動時部分清理。",
+    "description": "Partial clean because of expired cookies from $hostname$ on restart. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "hostname": {
+        "content": "$1",
+        "placeholder": "sub.domain.com"
+      }
+    }
+  },
   "reasonCleanCookieName": {
     "message": "保留，因為在 $listType$ 中找到相符的 $matchedExpression$",
     "description": "Partial clean because of matched $matchedExpression$ in the $listType$. Used in cleanup logs.",
@@ -742,6 +934,34 @@
       "hostname": {
         "content": "$1",
         "example": "sub.google.com"
+      }
+    }
+  },
+  "reasonCleanPartitionedThirdParty": {
+    "message": "清理，因為 $cookieDomain$ 是儲存在 $partition$ 下的第三方分區 (CHIPS) Cookie，且本身不在白名單中",
+    "description": "Clean because $cookieDomain$ is a third-party partitioned (CHIPS) cookie stored under $partition$ but is not itself whitelisted. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "cookieDomain": {
+        "content": "$1",
+        "example": ".doubleclick.net"
+      },
+      "partition": {
+        "content": "$2",
+        "example": "youtube.com"
+      }
+    }
+  },
+  "reasonCleanFirstPartyOnly": {
+    "message": "清理，因為 $partition$ 僅保留第一方 Cookie（$cookieDomain$ 是跨網站分區 Cookie）",
+    "description": "Clean because the partition site is set to keep first-party cookies only. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "cookieDomain": {
+        "content": "$1",
+        "example": "youtube.com"
+      },
+      "partition": {
+        "content": "$2",
+        "example": "x.com"
       }
     }
   },
@@ -881,6 +1101,10 @@
     "message": "Service Workers",
     "description": "Service Workers. Primarily used in notifications."
   },
+  "sessionStorageText": {
+    "message": "SessionStorage",
+    "description": "SessionStorage. Used in manual localstorage clean notification"
+  },
   "settingGroupAutoClean": {
     "message": "自動清潔選項",
     "description": "Automatic Cleaning Options"
@@ -910,6 +1134,10 @@
   "showNumberOfCookiesInIconText": {
     "message": "在擴充功能圖標上顯示該網站的Cookie數量",
     "description": "Show Number of Cookies for that Domain over the Icon"
+  },
+  "siteDataEmptyOnEnable": {
+    "message": "清理新啟用的瀏覽資料類型的現有資料",
+    "description": "Clean Existing Data for Newly Enabled Browsing Data Types"
   },
   "siteDataText": {
     "message": "網站資料",
@@ -1000,5 +1228,69 @@
   "whiteListWordText": {
     "message": "白名單",
     "description": "Whitelist"
+  },
+  "setupRequiredText": {
+    "message": "必須做出選擇。在您選擇之前，Cookie AutoDelete 不會清理任何內容。",
+    "description": "A choice is required. Cookie AutoDelete will not clean anything until you choose."
+  },
+  "setupCleanAllTitle": {
+    "message": "全部清理",
+    "description": "Clean everything"
+  },
+  "setupCleanAllDescription": {
+    "message": "一旦關閉分頁，所有未開啟網站的 Cookie 都會被刪除。您會從帳戶登出。",
+    "description": "As soon as you close a tab, cookies are deleted for every site that is not open. You will be signed out of your accounts."
+  },
+  "setupChooseTitle": {
+    "message": "先選擇要保留的內容",
+    "description": "Choose what to keep first"
+  },
+  "setupChooseDescription": {
+    "message": "選擇您想保持登入的網站。其餘內容依「全部清理」的方式清理。",
+    "description": "Pick the sites you want to stay signed in to. Everything else is cleaned as in \"Clean everything\"."
+  },
+  "setupBackText": {
+    "message": "返回",
+    "description": "Back"
+  },
+  "setupOpenNowText": {
+    "message": "目前開啟",
+    "description": "Open now"
+  },
+  "setupKnownText": {
+    "message": "找到的常見服務",
+    "description": "Known services found"
+  },
+  "setupSearchText": {
+    "message": "搜尋其他網站",
+    "description": "Search other sites"
+  },
+  "setupKeepButton": {
+    "message": "保留所選網站並開始清理",
+    "description": "Keep the selected sites and start cleaning"
+  },
+  "setupDeleteNote": {
+    "message": "所有其他網站的 Cookie 將被刪除。",
+    "description": "Cookies of all other sites will be deleted."
+  },
+  "setupPendingText": {
+    "message": "設定尚未完成。在您選擇之前不會刪除任何 Cookie。",
+    "description": "Setup is not finished. No cookies are deleted until you choose."
+  },
+  "setupFinishText": {
+    "message": "完成設定",
+    "description": "Finish setup"
+  },
+  "setupReadError": {
+    "message": "無法讀取您的 Cookie。請重新載入此頁面後再試一次。",
+    "description": "Could not read your cookies. Reload this page to try again."
+  },
+  "setupSaveError": {
+    "message": "無法儲存您的選擇。請重新載入此頁面後再試一次。",
+    "description": "Could not save your choice. Reload this page and try again."
+  },
+  "setupWildcardNote": {
+    "message": "example.com 會保留該位址和 www.example.com。*.example.com 也會保留其他所有子網域，例如 mail.example.com。",
+    "description": "Difference between a domain and its wildcard"
   }
 }

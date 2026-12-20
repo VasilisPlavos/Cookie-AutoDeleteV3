@@ -1,1 +1,1292 @@
-{}
+{
+  "aboutText": {
+    "message": "Acerca de",
+    "description": "About"
+  },
+  "activeModeDelayText": {
+    "message": "Atraso antes da limpeza automática",
+    "description": "Delay Before Automatic Cleaning"
+  },
+  "activeModeText": {
+    "message": "Activar a limpeza automática",
+    "description": "Enable Automatic Cleaning"
+  },
+  "activityLogSiteDataDomainsText": {
+    "message": "Executouse a limpeza de $siteData$ para: $domains$",
+    "description": "Invoked cleanup of $siteData$ for: $domains$. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "siteData": {
+        "content": "$1",
+        "example": "Cache (translated version)"
+      },
+      "domains": {
+        "content": "$2",
+        "example": "example.com, github.com"
+      }
+    }
+  },
+  "addNewExpressionNotification": {
+    "message": "Engadindo $expression$ á lista de tipo $listType$ no almacén de cookies $cookieStore$.",
+    "description": "Adding $expression$ to list type $listType$ under cookie store $cookieStore$. Used in notification when right-click action was performed.",
+    "placeholders": {
+      "expression": {
+        "content": "$1",
+        "example": "example.com"
+      },
+      "listType": {
+        "content": "$2",
+        "example": "WHITE"
+      },
+      "cookieStore": {
+        "content": "$3",
+        "example": "'default' -or- 'firefox-container-1 (Personal)'"
+      }
+    }
+  },
+  "addNewExpressionNotificationFailed": {
+    "message": "Non se puido obter o dominio que engadir desde onde se fixo clic dereito.",
+    "description": "Could not fetch domain to add from where right-click was issued."
+  },
+  "addNewExpressionNotificationIgnore": {
+    "message": "Se a expresión xa existe, ignorarase.",
+    "description": "If expression already exists, this will be ignored. Used in notification when right-click action was performed."
+  },
+  "autoDeleteDisabledText": {
+    "message": "Limpeza automática desactivada",
+    "description": "Auto-clean disabled"
+  },
+  "autoDeleteEnabledText": {
+    "message": "Limpeza automática activada",
+    "description": "Auto-clean enabled"
+  },
+  "browsingDataNoEmptyWarning": {
+    "message": "AVISO: os datos de sitios que xa existen NON se limparán ao activar un tipo. NON poderemos limpar ningún dato existente ata que o seu dominio se visite polo menos unha vez, incluídos os dominios non desexados.",
+    "description": "WARNING:  Existing site data types will NOT be cleaned when newly enabled. We will NOT be able to clean any of the existing data until its domain has been visited at least once, including from unwanted domains. Found in CAD Settings"
+  },
+  "browsingDataWarning": {
+    "message": "AVISO: ao activar calquera das seguintes opcións de limpeza de datos de sitios, borraranse TODOS os datos existentes dese tipo.",
+    "description": "WARNING: Upon enabling any of the following site data cleanup options, ALL existing data for that type will be cleared. Found in CAD Settings"
+  },
+  "cacheCleanupText": {
+    "message": "Activar a limpeza da caché (Firefox 78+, Chrome 74+)",
+    "description": "Enable Cache Cleanup (Firefox 78+, Chrome 74+). Found in CAD Settings."
+  },
+  "cacheText": {
+    "message": "Caché",
+    "description": "Cache. Primarily used in notifications."
+  },
+  "fileSystemsText": {
+    "message": "Sistema de ficheiros",
+    "description": "File System. Primarily used in notifications and the activity log."
+  },
+  "fileSystemsCleanupText": {
+    "message": "Activar a limpeza do sistema de ficheiros (Chrome 74+)",
+    "description": "Enable File System Cleanup (Chrome 74+). Found in CAD Settings."
+  },
+  "chromeDebugMode": {
+    "message": "Asegúrese de que o «Modo de programador» está activado e prema en «background page» en Inspeccionar vista.",
+    "description": "Ensure 'Developer Mode' is enabled, then click on 'background page' under Inspect View. This is shown if debug mode is enabled."
+  },
+  "cleanDiscardedText": {
+    "message": "Activar a limpeza das lapelas descartadas/descargadas",
+    "description": "Enable Cleanup for Discarded/Unloaded Tabs. Found in Settings."
+  },
+  "cleanExpiredCookiesText": {
+    "message": "Limpar todas as cookies caducadas",
+    "description": "Clean All Expired Cookies. Found in Settings."
+  },
+  "cleanIgnoringOpenTabsText": {
+    "message": "Limpar, incluíndo as lapelas abertas",
+    "description": "Clean, include open tabs. Found in the additional cleanup options in the popup."
+  },
+  "cleanText": {
+    "message": "Limpar",
+    "description": "Clean"
+  },
+  "cleanupDomainChangeText": {
+    "message": "Activar a limpeza ao cambiar de dominio",
+    "description": "Enable Cleanup on Domain Change"
+  },
+  "cleanupActionsBypass": {
+    "message": "Aviso: as accións de abaixo ignoran os axustes!",
+    "description": "Warning - Actions below ignore settings! Found in the additional cleanup options in the popup."
+  },
+  "cleanupLogText": {
+    "message": "Rexistro de limpezas",
+    "description": "Cleanup Log"
+  },
+  "clearLogsText": {
+    "message": "Borrar os rexistros",
+    "description": "Clear Logs"
+  },
+  "consoleDebugMode": {
+    "message": "Prema na lapela Consola",
+    "description": "Click on the Console Tab. Found after enabling debug mode."
+  },
+  "containerSiteDataWarning": {
+    "message": "AVISO: activar as lapelas contedoras xunto con calquera das limpezas adicionais de datos de navegación anteriores pode provocar efectos secundarios non desexados por limitacións da API do navegador. Os tipos de datos de sitios, agás as cookies, bórranse por nome de servidor para TODOS os contedores.",
+    "description": "WARNING: Enabling Container Tabs with any of the additional browsing data cleanups above may cause unwanted side effects due to browser API limitations. Site data types, with the exception of cookies, will be cleared by hostname for ALL containers. Found in CAD Settings."
+  },
+  "contextMenusParentClean": {
+    "message": "Menú de limpeza manual",
+    "description": "Manual Cleaning Menu. Shown on right-clicks of Page/Browser Action."
+  },
+  "contextMenusParentExpression": {
+    "message": "Menú para engadir dominio/expresión",
+    "description": "Add Domain/Expression Menu. Shown on right-clicks of Page/Link/Selection."
+  },
+  "contextMenusSelectedDomainLink": {
+    "message": "Só para o dominio da ligazón seleccionada",
+    "description": "For domain only of selected link. Shown in right-click menu."
+  },
+  "contextMenusSelectedDomainPage": {
+    "message": "Só para o dominio da páxina seleccionada",
+    "description": "For domain only of selected page. Shown in right-click menu."
+  },
+  "contextMenusSelectedDomainText": {
+    "message": "Só para o dominio do texto seleccionado: $selected$",
+    "description": "For domain only of selected text: $selected$. Shown in right-click menu.",
+    "placeholders": {
+      "selected": {
+        "content": "$1",
+        "example": "github.com"
+      }
+    }
+  },
+  "contextMenusSelectedSubdomainLink": {
+    "message": "Para todos os subdominios co dominio da ligazón seleccionada",
+    "description": "For all subdomains with domain of selected link. Shown in right-click menu."
+  },
+  "contextMenusSelectedSubdomainPage": {
+    "message": "Para todos os subdominios co dominio da páxina seleccionada",
+    "description": "For all subdomains with domain of selected page. Shown in right-click menu."
+  },
+  "contextMenusSelectedSubdomainText": {
+    "message": "Para todos os subdominios co dominio do texto seleccionado: $selected$",
+    "description": "For all subdomains with domain of selected text: $selected$. Shown in right-click menu.",
+    "placeholders": {
+      "selected": {
+        "content": "$1",
+        "example": "github.com"
+      }
+    }
+  },
+  "contextualIdentitiesAutoRemoveText": {
+    "message": "Activar a eliminación automática da lista de expresións cando se elimina o seu contedor.",
+    "description": "Enable Automatic Removal of Expression List when its Container is Removed. Only in Firefox."
+  },
+  "contextualIdentitiesEnabledText": {
+    "message": "Activar a compatibilidade coas lapelas contedoras",
+    "description": "Enable Support for Container Tabs. Currently only in Firefox."
+  },
+  "contributeText": {
+    "message": "Contribuír",
+    "description": "Contribute"
+  },
+  "contributorsPageText": {
+    "message": "Páxina de colaboradores",
+    "description": "Link text on the About page pointing to the GitHub contributors graph for the project."
+  },
+  "contributorsText": {
+    "message": "Colaboradores",
+    "description": "Contributors"
+  },
+  "cookiesText": {
+    "message": "Cookies",
+    "description": "Cookies. Primarily used in popup via alternate clean action dropdown."
+  },
+  "cookieCleanupIgnoreOpenTabsText": {
+    "message": "Executar a limpeza agora, incluíndo os dominios das lapelas abertas",
+    "description": "Run cleanup now, include cookies from open tabs. This is shown on mouseover from the available dropdown buttons."
+  },
+  "cookieCleanupText": {
+    "message": "Executar a limpeza agora, excluíndo os dominios das lapelas abertas",
+    "description": "Run cleanup now, exclude domains from open tabs. This is shown on mouseover on the button."
+  },
+  "copyDebugSettingText": {
+    "message": "Os seus axustes actuais. Se cómpre, copie e pegue isto na incidencia de GitHub.",
+    "description": "Your current settings.  If necessary, copy and paste this into the GitHub Issue."
+  },
+  "copyDebugSystemText": {
+    "message": "A información do seu sistema. Cópiea e pégue na sección correspondente da incidencia de GitHub.",
+    "description": "Your System Info.  Copy and paste into the relevant section of the GitHub Issue."
+  },
+  "copyFailedText": {
+    "message": "Fallou a copia. Probe a seleccionar e copiar o texto manualmente.",
+    "description": "Copy failed.  Try manually selecting and copying the text.  Shown after a failed attempt to write text to clipboard."
+  },
+  "copySuccessText": {
+    "message": "Copiado correctamente!",
+    "description": "Copied successfully!  Shows after a successful text copy to clipboard."
+  },
+  "copyToClipboardText": {
+    "message": "Copiar no portapapeis",
+    "description": "Copy to Clipboard.  Shown in a button to take action upon click."
+  },
+  "createDefaultExpressionOptionsText": {
+    "message": "Crear opcións de expresión predeterminadas",
+    "description": "Create Default Expression Options. Used in 'List of Expressions'"
+  },
+  "currentContainerInfo": {
+    "message": "Contedor actual seleccionado: $ID$ ( $Name$ )",
+    "description": "Current Container Selected: $ID$ ( $Name ). Found in List of Expressions only if Firefox containers enabled.",
+    "placeholders": {
+      "ID": {
+        "content": "$1",
+        "example": "firefox-container-1"
+      },
+      "Name": {
+        "content": "$2",
+        "example": "Personal (whatever the user has named the container) - or - translated version of 'Invalid Container'"
+      }
+    }
+  },
+  "debugMode": {
+    "message": "Activar o modo de depuración (saídas adicionais na consola)",
+    "description": "Enable Debug Mode (Additional Console Outputs). Found in CAD Settings."
+  },
+  "debugTitle": {
+    "message": "Información de depuración",
+    "description": "Debug Information.  Header shown on About page."
+  },
+  "defaultText": {
+    "message": "Predeterminado",
+    "description": "Default. Used in List of Expression in Firefox for Default / No Container."
+  },
+  "defaultContainerText": {
+    "message": "Sen contedor",
+    "description": "No Container. This will be in brackets. Used in List of Expression in Firefox for Default / No Container"
+  },
+  "defaultSettingsText": {
+    "message": "Restaurar os axustes predeterminados",
+    "description": "Restore Default Settings"
+  },
+  "disableAutoDeleteText": {
+    "message": "Alternar para desactivar a limpeza automática (modo manual)",
+    "description": "Toggle to disable automatic cleanup (manual mode)"
+  },
+  "disableNewVersionPopup": {
+    "message": "Desactivar a xanela emerxente cando se publique unha versión nova",
+    "description": "Disable Popup when New Version is Released"
+  },
+  "documentationText": {
+    "message": "Documentación",
+    "description": "Documentation"
+  },
+  "domainExpressionsText": {
+    "message": "Expresión de dominio",
+    "description": "Domain Expression"
+  },
+  "domainPlaceholderText": {
+    "message": "example.com, subdomain.example.com, *.example.com, /(^|.)example\\.com/",
+    "description": "Domain Expression Example. For this one we'll keep the string as is.  Kept for historical purposes."
+  },
+  "dropdownAdditionalCleaningOptions": {
+    "message": "Amosar ou agochar as accións de limpeza adicionais",
+    "description": "(Screen-readers only) - Toggle Additional Cleaning Actions Dropdown"
+  },
+  "editExpressionText": {
+    "message": "Editar a expresión",
+    "description": "Edit expression"
+  },
+  "enableAutoDeleteText": {
+    "message": "Alternar para activar a limpeza automática (modo automático)",
+    "description": "Toggle to enable automatic cleanup (automatic mode)"
+  },
+  "enableCleanupLogText": {
+    "message": "Activar o rexistro de limpezas e o contador",
+    "description": "Enable Cleanup Log and Counter"
+  },
+  "enableContextMenus": {
+    "message": "Activar os menús contextuais (menú do botón dereito)",
+    "description": "Enable Context Menus (Right-Click Menu). Shown in CAD Settings"
+  },
+  "enableGreyListCleanup": {
+    "message": "Activar a limpeza da lista gris ao reiniciar o navegador",
+    "description": "Enable Greylist Cleanup on Browser Restart"
+  },
+  "errorText": {
+    "message": "Erro!",
+    "description": "Error!"
+  },
+  "exportSettingsText": {
+    "message": "Exportar os axustes principais...",
+    "description": "Export Core Settings... Found in CAD Settings."
+  },
+  "exportURLSText": {
+    "message": "Exportar as expresións...",
+    "description": "Export Expressions... Found in List of Expressions."
+  },
+  "exportTitleTimestamp": {
+    "message": "Ao exportar engadirase unha marca de tempo ao nome do ficheiro.",
+    "description": "A timestamp will be appended to the filename on export."
+  },
+  "extensionDescription": {
+    "message": "Controle as cookies! Borre automaticamente as cookies non desexadas das lapelas pechadas e conserve as que queira. (Fork V3)",
+    "description": "Control your cookies! Automatically delete unwanted cookies from your closed tabs while keeping the ones you want."
+  },
+  "extensionName": {
+    "message": "Cookie AutoDelete V3",
+    "description": "Name of the extension."
+  },
+  "faqText": {
+    "message": "Preguntas frecuentes, problemas habituais e solucións",
+    "description": "Frequently Asked Questions, Common issues and solutions"
+  },
+  "filterDebugMode": {
+    "message": "Para ver só as saídas de depuración desta extensión, filtre a saída pola seguinte liña:",
+    "description": "To see only debug outputs by this extension, filter output by the following line. Found after enabling debug mode."
+  },
+  "filterText": {
+    "message": "Filtrar",
+    "description": "Filter"
+  },
+  "firefoxBuildText": {
+    "message": "Compilación de Mozilla Firefox",
+    "description": "Link text on the About page pointing to the Firefox build on GitHub Releases."
+  },
+  "greyListWordText": {
+    "message": "Lista gris",
+    "description": "Greylist"
+  },
+  "groupExpressionDefaultNotice": {
+    "message": "Quere definir opcións predeterminadas para as expresións novas? Mellorouse e agora é unha opción da propia expresión! Visite $listExpression$ para comezar!",
+    "description": "Looking to set default expression options for new expressions?  It has been enhanced to be an expression option itself!  Visit $listExpression$ to get started!  Shown in Settings",
+    "placeholders": {
+      "listExpression": {
+        "content": "$1",
+        "example": "List of Expressions <- the translated version"
+      }
+    }
+  },
+  "importCoreSettingsFailed": {
+    "message": "Fallou a importación dos axustes principais: atopouse un axuste descoñecido",
+    "description": "Import Core Settings Failed - Found unknown setting"
+  },
+  "importCoreSettingsText": {
+    "message": "Importar os axustes principais...",
+    "description": "Import Core Settings... Found in CAD Settings."
+  },
+  "importFileNotFound": {
+    "message": "Non se atopou o ficheiro: $filename$",
+    "description": "File not found: $filename$.  Found in List of Expressions and CAD Settings.",
+    "placeholders": {
+      "filename": {
+        "content": "$1",
+        "example": "filename.json"
+      }
+    }
+  },
+  "importFileTypeInvalid": {
+    "message": "O ficheiro indicado non é dun tipo que admitamos",
+    "description": "File given is not a type we handle"
+  },
+  "importFileValidationFailed": {
+    "message": "O ficheiro indicado non superou a validación",
+    "description": "File given failed validation"
+  },
+  "importInvalidExpressions": {
+    "message": "Detectáronse expresións non válidas na importación do ficheiro. Indícanse abaixo co seu motivo. Revise e corrixa os erros dese ficheiro e probe a importalo de novo.",
+    "description": "Detected invalid expression(s) from file import. They are noted below with its reason. Check and fix any errors in that file and try importing again. Found in List of Expressions when imported file as expressions that aren't valid."
+  },
+  "importListNotArray": {
+    "message": "$identifier$ non ten formato de lista (array).",
+    "description": "$identifier$ is not formatted as an array list.  Found in List of Expressions during import validation.",
+    "placeholders": {
+      "identifier": {
+        "content": "$1",
+        "example": "jsonObjectKey"
+      }
+    }
+  },
+  "importMissingKey": {
+    "message": "Falta o identificador",
+    "description": "Missing identifier"
+  },
+  "importURLSText": {
+    "message": "Importar expresións...",
+    "description": "Import Expressions... Found in List of Expressions."
+  },
+  "importValidExpressions": {
+    "message": "Engadíronse correctamente $num$ expresións do ficheiro importado: $filename$.",
+    "description": "Successfully added $num$ expression(s) from imported file: $filename$.  Found in List of Expressions after successful valid expressions from import.",
+    "placeholders": {
+      "num": {
+        "content": "$1",
+        "example": "5"
+      },
+      "filename": {
+        "content": "$2",
+        "example": "filename.json"
+      }
+    }
+  },
+  "indexedDBCleanupText": {
+    "message": "Activar a limpeza de IndexedDB (Firefox 77+, Chrome 74+)",
+    "description": "Enable IndexedDB Cleanup (Firefox 77+, Chrome 74+). Found in CAD Settings."
+  },
+  "indexedDBText": {
+    "message": "IndexedDB",
+    "description": "IndexedDB. Primarily used in notifications."
+  },
+  "inputErrorComma": {
+    "message": "As comas só se permiten nas expresións regulares.",
+    "description": "Commas are only allowed in Regular Expressions. Found in editing expression errors."
+  },
+  "inputErrorEmpty": {
+    "message": "A expresión revisada non pode estar baleira!",
+    "description": "Revised expression cannot be empty!  Found in editing expression errors."
+  },
+  "inputErrorRegExp": {
+    "message": "A expresión regular non é válida. $RegexError$",
+    "description": "Regular Expression is not valid. <Error from new RegExp()>. Found in editing expression errors.",
+    "placeholders": {
+      "RegexError": {
+        "content": "$1",
+        "example": "SyntaxError:  unterminated character class."
+      }
+    }
+  },
+  "inputErrorSlashEndMissingStart": {
+    "message": "Detectouse unha barra final, pero falta a barra inicial da expresión regular. Retire a barra final nos dominios.",
+    "description": "End slash detected, but missing start slash for Regular Expression. Remove end slash for domains. Found in editing expression errors."
+  },
+  "inputErrorSlashStartMissingEnd": {
+    "message": "Detectouse unha barra inicial, pero falta a barra final da expresión regular.",
+    "description": "Start slash detected, but missing end slash for Regular Expression. Found in editing expression errors."
+  },
+  "inputErrorSpace": {
+    "message": "Non se permiten espazos nos nomes de servidor.",
+    "description": "Spaces are not allowed in hostnames. Found in editing expression errors."
+  },
+  "inputAddSuccess": {
+    "message": "Engadíronse correctamente $num$ expresións de tipo $listType$ á lista activa.",
+    "description": "Successfully added $num$ expression(s) to $listType$ Type in the currently active list.  Found in List of Expressions after successful inputs.",
+    "placeholders": {
+      "num": {
+        "content": "$1",
+        "example": "5"
+      },
+      "listType": {
+        "content": "$2",
+        "example": "GreyList"
+      }
+    }
+  },
+  "invalidNewExpressions": {
+    "message": "Detectáronse expresións novas non válidas. Indícanse abaixo co seu motivo e mantivéronse arriba para editalas.",
+    "description": "Detected invalid new expression(s). They are noted below with its reason and have been kept above for editing. Found in List of Expressions Settings Page."
+  },
+  "keepAllCookiesText": {
+    "message": "Conservar todas as cookies",
+    "description": "Keep All Cookies. Found in Expression Options. For Whitelist entries."
+  },
+  "keepAllCookiesGreyText": {
+    "message": "Conservar todas as cookies ata o reinicio",
+    "description": "Keep All Cookies until restart. Found in Expression Options. For Greylist entries."
+  },
+  "cookiesToKeepText": {
+    "message": "Cookies que conservar",
+    "description": "Label for the cookie-keeping policy dropdown. Found in Expression Options."
+  },
+  "keepFirstPartyOnlyText": {
+    "message": "Só cookies propias",
+    "description": "Keep only first-party cookies; delete cross-site partitioned (CHIPS) cookies. For Whitelist entries. Found in Expression Options."
+  },
+  "keepFirstPartyOnlyGreyText": {
+    "message": "Só cookies propias ata o reinicio",
+    "description": "Greylist variant of keepFirstPartyOnlyText. Found in Expression Options."
+  },
+  "keepSelectedCookiesText": {
+    "message": "Conservar as cookies seleccionadas…",
+    "description": "Keep only the individually selected cookie names. For Whitelist entries. Found in Expression Options."
+  },
+  "keepSelectedCookiesGreyText": {
+    "message": "Conservar as cookies seleccionadas ata o reinicio…",
+    "description": "Greylist variant of keepSelectedCookiesText. Found in Expression Options."
+  },
+  "keepCacheText": {
+    "message": "Conservar a caché",
+    "description": "Keep Cache. Found in Expression Options. For Whitelist entries."
+  },
+  "keepCacheGreyText": {
+    "message": "Conservar a caché ata o reinicio",
+    "description": "Keep Cache until restart. Found in Expression Options. For Greylist entries."
+  },
+  "keepDefaultIcon": {
+    "message": "Manter as iconas predeterminadas en todos os tipos de lista",
+    "description": "Keep Default Icons on all list types. Disabled: keep blue icon, grey for automatic cleaning disabled. Enabled: red/yellow/blue depending on matching expressions in list."
+  },
+  "keepIndexedDBText": {
+    "message": "Conservar IndexedDB",
+    "description": "Keep IndexedDB. Found in Expression Options. For Whitelist entries."
+  },
+  "keepIndexedDBGreyText": {
+    "message": "Conservar IndexedDB ata o reinicio",
+    "description": "Keep IndexedDB until restart. Found in Expression Options. For Greylist entries."
+  },
+  "keepLocalstorageText": {
+    "message": "Conservar LocalStorage",
+    "description": "Keep LocalStorage. Found in Expression Options. For Whitelist entries."
+  },
+  "keepLocalstorageGreyText": {
+    "message": "Conservar LocalStorage ata o reinicio",
+    "description": "Keep LocalStorage until restart. Found in Expression Options. For Greylist entries."
+  },
+  "keepPluginDataText": {
+    "message": "Conservar os datos de complementos",
+    "description": "Keep Plugin Data. Found in Expression Options. For Whitelist entries."
+  },
+  "keepPluginDataGreyText": {
+    "message": "Conservar os datos de complementos ata o reinicio",
+    "description": "Keep Plugin Data until restart. Found in Expression Options. For Greylist entries."
+  },
+  "keepFileSystemsText": {
+    "message": "Conservar o sistema de ficheiros",
+    "description": "Keep File System. Found in Expression Options. For Whitelist entries."
+  },
+  "keepFileSystemsGreyText": {
+    "message": "Conservar o sistema de ficheiros ata o reinicio",
+    "description": "Keep File System until restart. Found in Expression Options. For Greylist entries."
+  },
+  "keepServiceWorkersText": {
+    "message": "Conservar os Service Workers",
+    "description": "Keep Service Workers. Found in Expression Options. For Whitelist entries."
+  },
+  "keepServiceWorkersGreyText": {
+    "message": "Conservar os Service Workers ata o reinicio",
+    "description": "Keep Service Workers until restart. Found in Expression Options. For Greylist entries."
+  },
+  "keepText": {
+    "message": "Conservar",
+    "description": "Keep"
+  },
+  "listTypeText": {
+    "message": "Tipo de lista",
+    "description": "List Type"
+  },
+  "localStorageCleanupText": {
+    "message": "Activar a limpeza de LocalStorage (Firefox 58+, Chrome 74+)",
+    "description": "Enable LocalStorage Cleanup (Firefox 58+, Chrome 74+). Found in CAD Settings."
+  },
+  "localStorageText": {
+    "message": "LocalStorage",
+    "description": "LocalStorage. Primarily used in notifications."
+  },
+  "manualActionNotification": {
+    "message": "Notificación de acción manual",
+    "description": "Manual Action Notification - used as Notification Title."
+  },
+  "manualCleanError": {
+    "message": "Non se pode limpar $siteData$ na lapela:",
+    "description": "$siteData$ cannot be cleaned for tab:. Shown as notification if manual clean cookies cannot be done.",
+    "placeholders": {
+      "siteData": {
+        "content": "$1",
+        "example": "Cookies"
+      }
+    }
+  },
+  "manualCleanNothing": {
+    "message": "Non se atopou $siteData$ que limpar en $url$.",
+    "description": "No $siteData$ were found for cleaning on $url$. Used in notification after manual clean.",
+    "placeholders": {
+      "siteData": {
+        "content": "$1",
+        "example": "Cookies"
+      },
+      "url": {
+        "content": "$2",
+        "example": "example.com"
+      }
+    }
+  },
+  "manualCleanRemoved": {
+    "message": "Elimináronse $deleted$ de $total$.",
+    "description": "Removed $deleted$ of $total$. Used as part of success notification on manual clean.",
+    "placeholders": {
+      "deleted": {
+        "content": "$1",
+        "example": "5"
+      },
+      "total": {
+        "content": "$2",
+        "example": "5"
+      }
+    }
+  },
+  "manualCleanSiteDataAll": {
+    "message": "Limpar todo para este dominio",
+    "description": "Clean All for this domain. Found in Popup clean dropdown menu."
+  },
+  "manualCleanSiteDataAllDomain": {
+    "message": "Borrar todos os datos de sitio de $domain$",
+    "description": "Clear all site data for $domain$. Found in Popup clean dropdown menu as mouseover.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "example.com"
+      }
+    }
+  },
+  "manualCleanSiteDataCache": {
+    "message": "Limpar a caché deste dominio",
+    "description": "Clean Cache for this domain. Found in Popup clean dropdown menu."
+  },
+  "manualCleanSiteDataCacheDomain": {
+    "message": "Borrar toda a caché de $domain$",
+    "description": "Clear all Cache for $domain$. Found in Popup clean dropdown menu as mouseover.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "example.com"
+      }
+    }
+  },
+  "manualCleanSiteDataCookies": {
+    "message": "Limpar as cookies deste dominio",
+    "description": "Clean Cookies for this domain. Found in Popup clean dropdown menu."
+  },
+  "manualCleanSiteDataCookiesDomain": {
+    "message": "Borrar todas as cookies de $domain$",
+    "description": "Clear all Cookies for $domain$. Found in Popup clean dropdown menu as mouseover.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "example.com"
+      }
+    }
+  },
+  "manualCleanSiteDataIndexedDB": {
+    "message": "Limpar IndexedDB deste dominio",
+    "description": "Clean IndexedDB for this domain. Found in Popup clean dropdown menu."
+  },
+  "manualCleanSiteDataIndexedDBDomain": {
+    "message": "Borrar todo o IndexedDB de $domain$",
+    "description": "Clear all IndexedDB for $domain$. Found in Popup clean dropdown menu as mouseover.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "example.com"
+      }
+    }
+  },
+  "manualCleanSiteDataLocalStorage": {
+    "message": "Limpar LocalStorage deste dominio",
+    "description": "Clean LocalStorage for this domain. Found in Popup clean dropdown menu."
+  },
+  "manualCleanSiteDataLocalStorageDomain": {
+    "message": "Borrar todo o LocalStorage de $domain$",
+    "description": "Clear all LocalStorage for $domain$. Found in Popup clean dropdown menu as mouseover.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "example.com"
+      }
+    }
+  },
+  "manualCleanSiteDataPluginData": {
+    "message": "Limpar os datos de complementos deste dominio",
+    "description": "Clean Plugin Data for this domain. Found in Popup clean dropdown menu."
+  },
+  "manualCleanSiteDataPluginDataDomain": {
+    "message": "Borrar todos os datos de complementos de $domain$",
+    "description": "Clear all Plugin Data for $domain$. Found in Popup clean dropdown menu as mouseover.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "example.com"
+      }
+    }
+  },
+  "manualCleanSiteDataFileSystems": {
+    "message": "Limpar o sistema de ficheiros deste dominio",
+    "description": "Clean File System for this domain. Found in Popup clean dropdown menu."
+  },
+  "manualCleanSiteDataFileSystemsDomain": {
+    "message": "Borrar todo o sistema de ficheiros de $domain$",
+    "description": "Clear all File System for $domain$. Found in Popup clean dropdown menu as mouseover.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "google.com"
+      }
+    }
+  },
+  "manualCleanSiteDataServiceWorkers": {
+    "message": "Limpar os Service Workers deste dominio",
+    "description": "Clean Service Workers for this domain. Found in Popup clean dropdown menu."
+  },
+  "manualCleanSiteDataServiceWorkersDomain": {
+    "message": "Borrar todos os Service Workers de $domain$",
+    "description": "Clear all Service Workers for $domain$. Found in Popup clean dropdown menu as mouseover.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "example.com"
+      }
+    }
+  },
+  "manualCleanSuccess": {
+    "message": "Resultado da limpeza de $siteData$ en $url$:",
+    "description": "Cleanup for $siteData$ on $url$ result:  Shown as notification after successful manual cleaning.",
+    "placeholders": {
+      "siteData": {
+        "content": "$1",
+        "example": "Cookies"
+      },
+      "url": {
+        "content": "$2",
+        "example": "example.com"
+      }
+    }
+  },
+  "manualNotificationsText": {
+    "message": "Amosar notificación nas limpezas manuais de datos de sitios",
+    "description": "Show Notification from Manual Site Data Cleanups. Found in settings"
+  },
+  "matchedDomainExpressionText": {
+    "message": "Expresión de dominio coincidente",
+    "description": "Matched Domain Expression"
+  },
+  "menuText": {
+    "message": "Menú",
+    "description": "Menu. Only shown when the settings screen is small / when the hamburger icon shows / when the menu is collapsed."
+  },
+  "minutesText": {
+    "message": "minuto(s)",
+    "description": "minute(s)"
+  },
+  "missingContainerText": {
+    "message": "CONTEDOR NON VÁLIDO",
+    "description": "INVALID CONTAINER. Shown when a CAD list exists but cannot link id to available containers (Firefox)."
+  },
+  "noCleanupLogText": {
+    "message": "Non hai rexistros de limpeza",
+    "description": "No Cleanup Logs Found"
+  },
+  "noExpressionsText": {
+    "message": "Non hai expresións definidas.",
+    "description": "No expressions defined."
+  },
+  "noPrivateLogging": {
+    "message": "Non se xerarán rexistros de limpeza para as lapelas en navegación privada / Incógnito / InPrivate.",
+    "description": "Cleanup Logs will not be generated for tabs in Private Browsing / Incognito / InPrivate."
+  },
+  "noSearchExpressionsFound": {
+    "message": "Non se atoparon expresións na busca anterior.",
+    "description": "No expressions found from search above.  Found in List of Expressions."
+  },
+  "noRulesText": {
+    "message": "Ningunha regra coincide con este dominio.",
+    "description": "No rules matched this domain"
+  },
+  "noneText": {
+    "message": "Ningún",
+    "description": "None"
+  },
+  "notificationContent": {
+    "message": "Elimináronse algúns datos de sitios, incluídas $Num$ cookies, de $total$ dominios, entre eles: $Websites$",
+    "description": "Some site data, including 123 Cookie(s), removed from 8 domain(s), including: google.com, facebook.com",
+    "placeholders": {
+      "num": {
+        "content": "$1",
+        "example": "123"
+      },
+      "total": {
+        "content": "$2",
+        "example": "8"
+      },
+      "websites": {
+        "content": "$3",
+        "example": "google.com, facebook.com"
+      }
+    }
+  },
+  "notificationDisabledText": {
+    "message": "Notificacións desactivadas",
+    "description": "Notification disabled"
+  },
+  "notificationEnabledText": {
+    "message": "Notificacións activadas",
+    "description": "Notification enabled"
+  },
+  "notificationTitle": {
+    "message": "Borráronse cookies!",
+    "description": "Cookies were deleted!  Used in Notification Title."
+  },
+  "notificationTitleSiteData": {
+    "message": "Activouse a eliminación de datos de sitios!",
+    "description": "Site Data Removal Triggered!  Used in Notification Title."
+  },
+  "notifyCookieCleanupDelayText": {
+    "message": "Duración das notificacións",
+    "description": "Duration for Notifications"
+  },
+  "notifyCookieCleanUpText": {
+    "message": "Amosar notificación despois da limpeza automática",
+    "description": "Show Notification After Automatic Cleanup. Found in settings."
+  },
+  "oldReleasesText": {
+    "message": "As notas de versións anteriores pódense ver en liña en",
+    "description": "Older release notes can be viewed online at"
+  },
+  "openDebugMode": {
+    "message": "Para ver as saídas de depuración, abra unha lapela nova e visite",
+    "description": "To view the debug outputs, open a new tab and visit"
+  },
+  "optionsText": {
+    "message": "Opcións",
+    "description": "Options"
+  },
+  "pluginDataCleanupText": {
+    "message": "Activar a limpeza de datos de complementos (Firefox 78+, Chrome 74+)",
+    "description": "Enable Plugin Data Cleanup (Firefox 78+, Chrome 74+). Found in CAD Settings."
+  },
+  "pluginDataText": {
+    "message": "Datos de complementos",
+    "description": "Plugin Data. Primarily used in notifications."
+  },
+  "popupCookieCountText": {
+    "message": "Cookies",
+    "description": "Cookies. Due to visual formatting, Cookie Count will always be located on the right side after the colon. Found in Popup near top-right."
+  },
+  "preferencesText": {
+    "message": "Axustes",
+    "description": "Settings"
+  },
+  "questionExpression": {
+    "message": "Como funcionan as expresións?",
+    "description": "How do Expressions work?"
+  },
+  "reasonCADSiteDataCookie": {
+    "message": "Limpar para activar a limpeza de datos de sitio de $hostname$.",
+    "description": "Clean to trigger Site Data cleaning for $hostname$. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "hostname": {
+        "content": "$1",
+        "placeholder": "example.com"
+      }
+    }
+  },
+  "reasonCADSiteDataCookieRestart": {
+    "message": "Limpar para activar a limpeza de datos de sitio de $hostname$ ao reiniciar.",
+    "description": "Clean to trigger Site Data cleaning for $hostname$ on restart. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "hostname": {
+        "content": "$1",
+        "placeholder": "example.com"
+      }
+    }
+  },
+  "reasonCleanCookieExpired": {
+    "message": "Limpeza parcial por cookies caducadas de $hostname$.",
+    "description": "Partial clean because of expired cookies from $hostname$. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "hostname": {
+        "content": "$1",
+        "placeholder": "sub.domain.com"
+      }
+    }
+  },
+  "reasonCleanCookieExpiredRestart": {
+    "message": "Limpeza parcial ao reiniciar por cookies caducadas de $hostname$.",
+    "description": "Partial clean because of expired cookies from $hostname$ on restart. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "hostname": {
+        "content": "$1",
+        "placeholder": "sub.domain.com"
+      }
+    }
+  },
+  "reasonCleanCookieName": {
+    "message": "Limpeza parcial por coincidencia de $matchedExpression$ na $listType$",
+    "description": "Partial clean because of matched $matchedExpression$ in the $listType$. Used in cleanup logs.",
+    "placeholders": {
+      "matchedExpression": {
+        "content": "$1",
+        "example": "*.google.com"
+      },
+      "listType": {
+        "content": "$2",
+        "example": "Whitelist"
+      }
+    }
+  },
+  "reasonCleanGreyList": {
+    "message": "Limpar pola limpeza de inicio e porque $matchedExpression$ está na lista gris",
+    "description": "Clean because of startup cleanup and $matchedExpression$ is in the Greylist. Used in cleanup log.",
+    "placeholders": {
+      "matchedExpression": {
+        "content": "$1",
+        "example": "*.google.com"
+      }
+    }
+  },
+  "reasonCleanNoList": {
+    "message": "Limpar porque $hostname$ non está nas listas branca nin gris",
+    "description": "Clean because $hostname$ is not in the White or Grey lists",
+    "placeholders": {
+      "hostname": {
+        "content": "$1",
+        "example": "sub.google.com"
+      }
+    }
+  },
+  "reasonCleanPartitionedThirdParty": {
+    "message": "Limpar porque $cookieDomain$ é unha cookie particionada (CHIPS) de terceiros gardada baixo $partition$ pero non está na lista branca",
+    "description": "Clean because $cookieDomain$ is a third-party partitioned (CHIPS) cookie stored under $partition$ but is not itself whitelisted. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "cookieDomain": {
+        "content": "$1",
+        "example": ".doubleclick.net"
+      },
+      "partition": {
+        "content": "$2",
+        "example": "youtube.com"
+      }
+    }
+  },
+  "reasonCleanFirstPartyOnly": {
+    "message": "Limpar porque $partition$ só conserva as cookies propias ($cookieDomain$ é unha cookie particionada entre sitios)",
+    "description": "Clean because the partition site is set to keep first-party cookies only. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "cookieDomain": {
+        "content": "$1",
+        "example": "youtube.com"
+      },
+      "partition": {
+        "content": "$2",
+        "example": "x.com"
+      }
+    }
+  },
+  "reasonCleanStartupNoList": {
+    "message": "Limpar pola limpeza de inicio e porque $hostname$ non está nas listas branca nin gris",
+    "description": "Clean because of startup cleanup and $hostname$ is not in the White or Grey lists",
+    "placeholders": {
+      "hostname": {
+        "content": "$1",
+        "example": "sub.google.com"
+      }
+    }
+  },
+  "reasonKeep": {
+    "message": "Conservar por coincidencia de $matchedExpression$ na $listType$",
+    "description": "Keep because of matched $matchedExpression$ in the $listType$",
+    "placeholders": {
+      "matchedExpression": {
+        "content": "$1",
+        "example": "*.google.com"
+      },
+      "listType": {
+        "content": "$2",
+        "example": "Whitelist"
+      }
+    }
+  },
+  "reasonKeepOpenTab": {
+    "message": "Conservar porque hai lapelas abertas de *.$mainDomain$",
+    "description": "Keep because of open tabs of *.$mainDomain$",
+    "placeholders": {
+      "mainDomain": {
+        "content": "$1",
+        "example": "google.com"
+      }
+    }
+  },
+  "reasonTabsWereIgnored": {
+    "message": "e ademais ignoráronse as lapelas abertas",
+    "description": "[Clean because of sub.google.com is not in the White or Grey lists] and also open tabs were ignored"
+  },
+  "reasonTabsWereNotIgnored": {
+    "message": "ou en ningunha lapela aberta",
+    "description": "[Clean because of sub.google.com is not in the White or Grey lists] or in any open tabs"
+  },
+  "releaseNotesText": {
+    "message": "Notas da versión",
+    "description": "Release Notes"
+  },
+  "removeActivityLogEntryText": {
+    "message": "Eliminar a entrada do rexistro",
+    "description": "Remove Log Entry. Shown in summary activity log for individual log removal."
+  },
+  "removeAllExpressions": {
+    "message": "Eliminar todas as expresións",
+    "description": "Remove All Expressions"
+  },
+  "removeAllExpressionsConfirm": {
+    "message": "Seguro que quere eliminar TODAS as ($expressionCount$) expresións gardadas de ($listCount$) listas?\n\nISTO NON SE PODE DESFACER!\n\nEscriba [ $expressionCount$ ] e prema Aceptar para borralas.",
+    "description": "Are you sure you want to remove ALL ($expressionCount$) saved expression(s) from ($listCount$) list(s)?\n\nTHIS CANNOT BE UNDONE!\n\nType [ $expressionCount$ ] and click OK to delete. Popup prompt if Delete All Expression is clicked.",
+    "placeholders": {
+      "expressionCount": {
+        "content": "$1",
+        "example": "75"
+      },
+      "listCount": {
+        "content": "$2",
+        "example": "5"
+      }
+    }
+  },
+  "removeAllExpressionsNoneFound": {
+    "message": "Non hai expresións que eliminar!",
+    "description": "No expressions to remove!"
+  },
+  "removeExpressionText": {
+    "message": "Eliminar a expresión",
+    "description": "Remove expression"
+  },
+  "removeListText": {
+    "message": "Eliminar todas as expresións da lista seleccionada",
+    "description": "Remove All Expressions from Selected List. Shown in List of Expressions, only on Firefox and if containers/contextual identities is enabled."
+  },
+  "removeStorageCount": {
+    "message": "Elimináronse $count$ elementos de $storageType$.",
+    "description": "Removed $count$ item(s) from $storageType$. Used in manual localstorage clean notification.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      },
+      "storageType": {
+        "content": "$2",
+        "example": "LocalStorage"
+      }
+    }
+  },
+  "reportIssuesText": {
+    "message": "Informar de problemas e suxerir funcións",
+    "description": "Report issues and suggest features"
+  },
+  "resetCookieCounterText": {
+    "message": "Restablecer os contadores de cookies",
+    "description": "Reset Cookie Counters. Button in Welcome Page."
+  },
+  "resetExtensionDataText": {
+    "message": "Restablecer os datos da extensión",
+    "description": "Reset Extension Data"
+  },
+  "restoreText": {
+    "message": "Restaurar",
+    "description": "Restore. Restores cookies that was cleaned up by this extension. Found in Activity Log entries."
+  },
+  "reviewLinkMessage": {
+    "message": "Grazas por probar $cadTitle$. Se lle gustou, deixe unha valoración.",
+    "description": "Thanks for trying out Cookie AutoDelete. If you liked it, then please give a review.",
+    "placeholders": {
+      "cadTitle": {
+        "content": "$1",
+        "example": "Cookie AutoDelete"
+      }
+    }
+  },
+  "saveExpressionText": {
+    "message": "Gardar a expresión",
+    "description": "Save expression"
+  },
+  "secondsText": {
+    "message": "segundo(s)",
+    "description": "second(s)"
+  },
+  "serviceWorkersCleanupText": {
+    "message": "Activar a limpeza de Service Workers (Firefox 77+, Chrome 74+)",
+    "description": "Enable Service Workers Cleanup (Firefox 77+, Chrome 74+). Found in CAD Settings."
+  },
+  "serviceWorkersText": {
+    "message": "Service Workers",
+    "description": "Service Workers. Primarily used in notifications."
+  },
+  "sessionStorageText": {
+    "message": "SessionStorage",
+    "description": "SessionStorage. Used in manual localstorage clean notification"
+  },
+  "settingGroupAutoClean": {
+    "message": "Opcións de limpeza automática",
+    "description": "Automatic Cleaning Options"
+  },
+  "settingGroupExpression": {
+    "message": "Opcións de expresións",
+    "description": "Expression Options"
+  },
+  "settingGroupExtension": {
+    "message": "Opcións da extensión",
+    "description": "Extension Options"
+  },
+  "settingGroupOtherBrowsing": {
+    "message": "Outras opcións de limpeza de datos de navegación",
+    "description": "Other Browsing Data Cleanup Options"
+  },
+  "settingsText": {
+    "message": "Axustes de $CAD$",
+    "description": "$CAD$ Settings",
+    "placeholders": {
+      "CAD": {
+        "content": "CAD",
+        "example": "CAD - Short form of Cookie AutoDelete"
+      }
+    }
+  },
+  "showNumberOfCookiesInIconText": {
+    "message": "Amosar sobre a icona o número de cookies dese dominio",
+    "description": "Show Number of Cookies for that Domain over the Icon"
+  },
+  "siteDataEmptyOnEnable": {
+    "message": "Limpar os datos existentes dos tipos de datos de navegación recén activados",
+    "description": "Clean Existing Data for Newly Enabled Browsing Data Types"
+  },
+  "siteDataText": {
+    "message": "Datos do sitio",
+    "description": "Site Data. Found in Activity Log Summary and Notifications."
+  },
+  "sizePopupText": {
+    "message": "Tamaño da xanela emerxente (en px)",
+    "description": "Size of Popup (in px). This sets the font size in the Popup."
+  },
+  "sizeSettingText": {
+    "message": "Tamaño das páxinas de axustes (en px)",
+    "description": "Size of Setting Pages (in px). This sets the font size in the Setting Pages."
+  },
+  "stopEditingText": {
+    "message": "Deixar de editar",
+    "description": "Stop editing"
+  },
+  "successText": {
+    "message": "Feito!",
+    "description": "Success!"
+  },
+  "toGreyListText": {
+    "message": "Engadir á lista gris (limpar ao reiniciar o navegador)",
+    "description": "Add to Greylist (Clean on Browser Restart)"
+  },
+  "toWhiteListText": {
+    "message": "Engadir á lista branca (non limpar nunca)",
+    "description": "Add to Whitelist (Never Clean)"
+  },
+  "toggleNotificationText": {
+    "message": "Alternar para activar ou desactivar as notificacións",
+    "description": "Toggle to enable or disable notifications"
+  },
+  "toggleToGreyListWordText": {
+    "message": "Pasar á lista gris",
+    "description": "Toggle to greylist"
+  },
+  "toggleToWhiteListWordText": {
+    "message": "Pasar á lista branca",
+    "description": "Toggle to whitelist"
+  },
+  "versionNumberText": {
+    "message": "Versión de $CAD$",
+    "description": "$CAD$ version 3.2.1. The actual number is formatted differently and will be right below this text.",
+    "placeholders": {
+      "CAD": {
+        "content": "$1",
+        "example": "CAD or Cookie AutoDelete"
+      }
+    }
+  },
+  "versionText": {
+    "message": "Versión de $browser$",
+    "description": "Firefox version",
+    "placeholders": {
+      "browser": {
+        "content": "$1",
+        "example": "Firefox"
+      }
+    }
+  },
+  "welcomeMessage": {
+    "message": "Ola! Nesta sesión, $cadTitle$ borrou $sessionDeleted$ cookies e en total $totalDeleted$ cookies.",
+    "description": "Hi there! During this session, Cookie AutoDelete has deleted 123 cookies and in total 456 cookies.",
+    "placeholders": {
+      "cadTitle": {
+        "content": "$1",
+        "example": "Cookie AutoDelete"
+      },
+      "sessionDeleted": {
+        "content": "$2",
+        "example": "123"
+      },
+      "totalDeleted": {
+        "content": "$3",
+        "example": "456"
+      }
+    }
+  },
+  "welcomeText": {
+    "message": "Benvida",
+    "description": "Welcome"
+  },
+  "expressionListText": {
+    "message": "Lista de expresións",
+    "description": "List of Expressions"
+  },
+  "whiteListWordText": {
+    "message": "Lista branca",
+    "description": "Whitelist"
+  },
+  "setupRequiredText": {
+    "message": "Cómpre escoller. Cookie AutoDelete non limpará nada ata que escolla.",
+    "description": "A choice is required. Cookie AutoDelete will not clean anything until you choose."
+  },
+  "setupCleanAllTitle": {
+    "message": "Limpar todo",
+    "description": "Clean everything"
+  },
+  "setupCleanAllDescription": {
+    "message": "En canto peche unha lapela, bórranse as cookies de todos os sitios que non estean abertos. Pecharanse as sesións das súas contas.",
+    "description": "As soon as you close a tab, cookies are deleted for every site that is not open. You will be signed out of your accounts."
+  },
+  "setupChooseTitle": {
+    "message": "Escoller primeiro que conservar",
+    "description": "Choose what to keep first"
+  },
+  "setupChooseDescription": {
+    "message": "Escolla os sitios nos que quere manter a sesión iniciada. Todo o demais límpase como en \"Limpar todo\".",
+    "description": "Pick the sites you want to stay signed in to. Everything else is cleaned as in \"Clean everything\"."
+  },
+  "setupBackText": {
+    "message": "Atrás",
+    "description": "Back"
+  },
+  "setupOpenNowText": {
+    "message": "Abertos agora",
+    "description": "Open now"
+  },
+  "setupKnownText": {
+    "message": "Servizos coñecidos atopados",
+    "description": "Known services found"
+  },
+  "setupSearchText": {
+    "message": "Buscar outros sitios",
+    "description": "Search other sites"
+  },
+  "setupKeepButton": {
+    "message": "Conservar os sitios seleccionados e comezar a limpar",
+    "description": "Keep the selected sites and start cleaning"
+  },
+  "setupDeleteNote": {
+    "message": "Borraranse as cookies de todos os demais sitios.",
+    "description": "Cookies of all other sites will be deleted."
+  },
+  "setupPendingText": {
+    "message": "A configuración non rematou. Non se borra ningunha cookie ata que escolla.",
+    "description": "Setup is not finished. No cookies are deleted until you choose."
+  },
+  "setupFinishText": {
+    "message": "Rematar a configuración",
+    "description": "Finish setup"
+  },
+  "setupReadError": {
+    "message": "Non se puideron ler as súas cookies. Recargue esta páxina para tentalo de novo.",
+    "description": "Could not read your cookies. Reload this page to try again."
+  },
+  "setupSaveError": {
+    "message": "Non se puido gardar a súa escolla. Recargue esta páxina e ténteo de novo.",
+    "description": "Could not save your choice. Reload this page and try again."
+  },
+  "setupWildcardNote": {
+    "message": "example.com conserva ese enderezo e www.example.com. *.example.com conserva tamén todos os demais subdominios, como mail.example.com.",
+    "description": "Difference between a domain and its wildcard"
+  }
+}

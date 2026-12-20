@@ -59,6 +59,10 @@
     "message": "Otomatik Temizleme Açık",
     "description": "Auto-clean enabled"
   },
+  "browsingDataNoEmptyWarning": {
+    "message": "UYARI: Yeni etkinleştirilen site verisi türlerinin mevcut verileri TEMİZLENMEZ. İstenmeyen alan adları dahil, bir alan adı en az bir kez ziyaret edilene kadar mevcut verilerini temizleyemeyiz.",
+    "description": "WARNING:  Existing site data types will NOT be cleaned when newly enabled. We will NOT be able to clean any of the existing data until its domain has been visited at least once, including from unwanted domains. Found in CAD Settings"
+  },
   "browsingDataWarning": {
     "message": "DİKKAT: Aşağıdaki site verilerinin herhangi birinin temizlenme seçeneği etkinleştirilirse, o tür için TÜM mevcut veriler temizlenecektir.",
     "description": "WARNING: Upon enabling any of the following site data cleanup options, ALL existing data for that type will be cleared. Found in CAD Settings"
@@ -70,6 +74,14 @@
   "cacheText": {
     "message": "Çerez",
     "description": "Cache. Primarily used in notifications."
+  },
+  "fileSystemsText": {
+    "message": "Dosya Sistemi",
+    "description": "File System. Primarily used in notifications and the activity log."
+  },
+  "fileSystemsCleanupText": {
+    "message": "Dosya Sistemi temizlemeyi etkinleştir (Chrome 74+)",
+    "description": "Enable File System Cleanup (Chrome 74+). Found in CAD Settings."
   },
   "chromeDebugMode": {
     "message": "'Geliştirici Modu'nun etkinleştirildiğinden emin olun, ardından Görünümü Denetle altında' arka plan sayfasını 'tıklayın.",
@@ -110,6 +122,10 @@
   "consoleDebugMode": {
     "message": "Konsol Sekmesine tıklayın",
     "description": "Click on the Console Tab. Found after enabling debug mode."
+  },
+  "containerSiteDataWarning": {
+    "message": "UYARI: Yukarıdaki ek tarama verisi temizliklerinden biriyle birlikte Kapsayıcı Sekmeleri etkinleştirmek, tarayıcı API sınırlamaları nedeniyle istenmeyen yan etkilere yol açabilir. Çerezler dışındaki site verisi türleri TÜM kapsayıcılar için ana makine adına göre silinir.",
+    "description": "WARNING: Enabling Container Tabs with any of the additional browsing data cleanups above may cause unwanted side effects due to browser API limitations. Site data types, with the exception of cookies, will be cleared by hostname for ALL containers. Found in CAD Settings."
   },
   "contextMenusParentClean": {
     "message": "Manuel Temizleme Menüsü",
@@ -155,6 +171,10 @@
       }
     }
   },
+  "contextualIdentitiesAutoRemoveText": {
+    "message": "Kapsayıcı kaldırıldığında ifade listesinin otomatik kaldırılmasını etkinleştir.",
+    "description": "Enable Automatic Removal of Expression List when its Container is Removed. Only in Firefox."
+  },
   "contextualIdentitiesEnabledText": {
     "message": "Firefox Sekme Kapsayıcıları İçin Desteği Etkinleştir",
     "description": "Enable Support for Container Tabs. Currently only in Firefox."
@@ -162,6 +182,10 @@
   "contributeText": {
     "message": "Destek olabilirsiniz",
     "description": "Contribute"
+  },
+  "contributorsPageText": {
+    "message": "Katkıda bulunanlar sayfası",
+    "description": "Link text on the About page pointing to the GitHub contributors graph for the project."
   },
   "contributorsText": {
     "message": "Katkıda Bulunanlar",
@@ -179,6 +203,18 @@
     "message": "Temizlemeyi şimdi çalıştırın, alanları açık sekmelerden hariç tutun",
     "description": "Run cleanup now, exclude domains from open tabs. This is shown on mouseover on the button."
   },
+  "copyDebugSettingText": {
+    "message": "Mevcut ayarlarınız. Gerekirse kopyalayıp GitHub Issue'ya yapıştırın.",
+    "description": "Your current settings.  If necessary, copy and paste this into the GitHub Issue."
+  },
+  "copyDebugSystemText": {
+    "message": "Sistem bilgileriniz. Kopyalayıp GitHub Issue'daki ilgili bölüme yapıştırın.",
+    "description": "Your System Info.  Copy and paste into the relevant section of the GitHub Issue."
+  },
+  "copyFailedText": {
+    "message": "Kopyalanamadı. Metni elle seçip kopyalamayı deneyin.",
+    "description": "Copy failed.  Try manually selecting and copying the text.  Shown after a failed attempt to write text to clipboard."
+  },
   "copySuccessText": {
     "message": "Başarıyla Kopyalandı!",
     "description": "Copied successfully!  Shows after a successful text copy to clipboard."
@@ -187,13 +223,39 @@
     "message": "Panoya Kopyala",
     "description": "Copy to Clipboard.  Shown in a button to take action upon click."
   },
+  "createDefaultExpressionOptionsText": {
+    "message": "Varsayılan İfade Seçenekleri Oluştur",
+    "description": "Create Default Expression Options. Used in 'List of Expressions'"
+  },
+  "currentContainerInfo": {
+    "message": "Seçili Kapsayıcı: $ID$ ( $Name$ )",
+    "description": "Current Container Selected: $ID$ ( $Name ). Found in List of Expressions only if Firefox containers enabled.",
+    "placeholders": {
+      "ID": {
+        "content": "$1",
+        "example": "firefox-container-1"
+      },
+      "Name": {
+        "content": "$2",
+        "example": "Personal (whatever the user has named the container) - or - translated version of 'Invalid Container'"
+      }
+    }
+  },
   "debugMode": {
     "message": "Hata Ayıklama Modunu Etkinleştir (Ek Konsol Çıkışları)",
     "description": "Enable Debug Mode (Additional Console Outputs). Found in CAD Settings."
   },
+  "debugTitle": {
+    "message": "Hata Ayıklama Bilgisi",
+    "description": "Debug Information.  Header shown on About page."
+  },
   "defaultText": {
     "message": "Varsayılan",
     "description": "Default. Used in List of Expression in Firefox for Default / No Container."
+  },
+  "defaultContainerText": {
+    "message": "Kapsayıcı Yok",
+    "description": "No Container. This will be in brackets. Used in List of Expression in Firefox for Default / No Container"
   },
   "defaultSettingsText": {
     "message": "Varsayılan ayarları geri yükle",
@@ -203,6 +265,10 @@
     "message": "Otomatik temizliği devre dışı bırakmaya geçiş yap (Manuel mod)",
     "description": "Toggle to disable automatic cleanup (manual mode)"
   },
+  "disableNewVersionPopup": {
+    "message": "Yeni sürüm yayınlandığında açılır pencereyi devre dışı bırak",
+    "description": "Disable Popup when New Version is Released"
+  },
   "documentationText": {
     "message": "Dökümanlar",
     "description": "Documentation"
@@ -210,6 +276,10 @@
   "domainExpressionsText": {
     "message": "Site kuralı",
     "description": "Domain Expression"
+  },
+  "domainPlaceholderText": {
+    "message": "example.com, subdomain.example.com, *.example.com, /(^|.)example\\.com/",
+    "description": "Domain Expression Example. For this one we'll keep the string as is.  Kept for historical purposes."
   },
   "dropdownAdditionalCleaningOptions": {
     "message": "Ek Temizleme İşlemleri Açılır Menüsünü Aç / Kapat",
@@ -226,6 +296,10 @@
   "enableCleanupLogText": {
     "message": "Temizleme kaydını ve sayacını etkinleştir",
     "description": "Enable Cleanup Log and Counter"
+  },
+  "enableContextMenus": {
+    "message": "Bağlam menülerini etkinleştir (sağ tık menüsü)",
+    "description": "Enable Context Menus (Right-Click Menu). Shown in CAD Settings"
   },
   "enableGreyListCleanup": {
     "message": "Tarayıcı Yeniden Başlatıldığında Gri Liste Temizlemeyi Etkinleştir",
@@ -271,9 +345,23 @@
     "message": "Filtre",
     "description": "Filter"
   },
+  "firefoxBuildText": {
+    "message": "Mozilla Firefox sürümü",
+    "description": "Link text on the About page pointing to the Firefox build on GitHub Releases."
+  },
   "greyListWordText": {
     "message": "Greylist (Gri-liste)",
     "description": "Greylist"
+  },
+  "groupExpressionDefaultNotice": {
+    "message": "Yeni ifadeler için varsayılan seçenekleri mi ayarlamak istiyorsunuz? Artık bunun kendisi bir ifade seçeneği! Başlamak için $listExpression$ bölümüne gidin!",
+    "description": "Looking to set default expression options for new expressions?  It has been enhanced to be an expression option itself!  Visit $listExpression$ to get started!  Shown in Settings",
+    "placeholders": {
+      "listExpression": {
+        "content": "$1",
+        "example": "List of Expressions <- the translated version"
+      }
+    }
   },
   "importCoreSettingsFailed": {
     "message": "Çekirdek Ayarları İçe Aktarma Başarısız - Bilinmeyen ayar bulundu",
@@ -301,6 +389,20 @@
     "message": "Dosya doğrulanamadı",
     "description": "File given failed validation"
   },
+  "importInvalidExpressions": {
+    "message": "İçe aktarılan dosyada geçersiz ifadeler bulundu. Nedenleriyle birlikte aşağıda belirtildi. Dosyadaki hataları düzeltip yeniden içe aktarmayı deneyin.",
+    "description": "Detected invalid expression(s) from file import. They are noted below with its reason. Check and fix any errors in that file and try importing again. Found in List of Expressions when imported file as expressions that aren't valid."
+  },
+  "importListNotArray": {
+    "message": "$identifier$ dizi listesi olarak biçimlendirilmemiş.",
+    "description": "$identifier$ is not formatted as an array list.  Found in List of Expressions during import validation.",
+    "placeholders": {
+      "identifier": {
+        "content": "$1",
+        "example": "jsonObjectKey"
+      }
+    }
+  },
   "importMissingKey": {
     "message": "Eksik tanımlayıcı",
     "description": "Missing identifier"
@@ -309,17 +411,155 @@
     "message": "Kuralları yedekten geri yükle...",
     "description": "Import Expressions... Found in List of Expressions."
   },
+  "importValidExpressions": {
+    "message": "İçe aktarılan $filename$ dosyasından $num$ ifade eklendi.",
+    "description": "Successfully added $num$ expression(s) from imported file: $filename$.  Found in List of Expressions after successful valid expressions from import.",
+    "placeholders": {
+      "num": {
+        "content": "$1",
+        "example": "5"
+      },
+      "filename": {
+        "content": "$2",
+        "example": "filename.json"
+      }
+    }
+  },
+  "indexedDBCleanupText": {
+    "message": "IndexedDB temizlemeyi etkinleştir (Firefox 77+, Chrome 74+)",
+    "description": "Enable IndexedDB Cleanup (Firefox 77+, Chrome 74+). Found in CAD Settings."
+  },
+  "indexedDBText": {
+    "message": "IndexedDB",
+    "description": "IndexedDB. Primarily used in notifications."
+  },
+  "inputErrorComma": {
+    "message": "Virgüle yalnızca Düzenli İfadelerde izin verilir.",
+    "description": "Commas are only allowed in Regular Expressions. Found in editing expression errors."
+  },
+  "inputErrorEmpty": {
+    "message": "Düzenlenen ifade boş olamaz!",
+    "description": "Revised expression cannot be empty!  Found in editing expression errors."
+  },
+  "inputErrorRegExp": {
+    "message": "Düzenli İfade geçerli değil. $RegexError$",
+    "description": "Regular Expression is not valid. <Error from new RegExp()>. Found in editing expression errors.",
+    "placeholders": {
+      "RegexError": {
+        "content": "$1",
+        "example": "SyntaxError:  unterminated character class."
+      }
+    }
+  },
+  "inputErrorSlashEndMissingStart": {
+    "message": "Bitiş eğik çizgisi var ama Düzenli İfade için başlangıç eğik çizgisi eksik. Alan adlarında bitiş eğik çizgisini kaldırın.",
+    "description": "End slash detected, but missing start slash for Regular Expression. Remove end slash for domains. Found in editing expression errors."
+  },
+  "inputErrorSlashStartMissingEnd": {
+    "message": "Başlangıç eğik çizgisi var ama Düzenli İfade için bitiş eğik çizgisi eksik.",
+    "description": "Start slash detected, but missing end slash for Regular Expression. Found in editing expression errors."
+  },
+  "inputErrorSpace": {
+    "message": "Ana makine adlarında boşluğa izin verilmez.",
+    "description": "Spaces are not allowed in hostnames. Found in editing expression errors."
+  },
+  "inputAddSuccess": {
+    "message": "Etkin listeye $listType$ türünde $num$ ifade eklendi.",
+    "description": "Successfully added $num$ expression(s) to $listType$ Type in the currently active list.  Found in List of Expressions after successful inputs.",
+    "placeholders": {
+      "num": {
+        "content": "$1",
+        "example": "5"
+      },
+      "listType": {
+        "content": "$2",
+        "example": "GreyList"
+      }
+    }
+  },
+  "invalidNewExpressions": {
+    "message": "Geçersiz yeni ifadeler bulundu. Nedenleriyle birlikte aşağıda belirtildi ve düzenlemeniz için yukarıda tutuldu.",
+    "description": "Detected invalid new expression(s). They are noted below with its reason and have been kept above for editing. Found in List of Expressions Settings Page."
+  },
   "keepAllCookiesText": {
     "message": "Çerez bilgilerini koru",
     "description": "Keep All Cookies. Found in Expression Options. For Whitelist entries."
+  },
+  "keepAllCookiesGreyText": {
+    "message": "Yeniden başlatmaya kadar tüm çerezleri koru",
+    "description": "Keep All Cookies until restart. Found in Expression Options. For Greylist entries."
+  },
+  "cookiesToKeepText": {
+    "message": "Korunacak çerezler",
+    "description": "Label for the cookie-keeping policy dropdown. Found in Expression Options."
+  },
+  "keepFirstPartyOnlyText": {
+    "message": "Yalnızca birinci taraf çerezleri",
+    "description": "Keep only first-party cookies; delete cross-site partitioned (CHIPS) cookies. For Whitelist entries. Found in Expression Options."
+  },
+  "keepFirstPartyOnlyGreyText": {
+    "message": "Yeniden başlatmaya kadar yalnızca birinci taraf çerezleri",
+    "description": "Greylist variant of keepFirstPartyOnlyText. Found in Expression Options."
+  },
+  "keepSelectedCookiesText": {
+    "message": "Seçili çerezleri koru…",
+    "description": "Keep only the individually selected cookie names. For Whitelist entries. Found in Expression Options."
+  },
+  "keepSelectedCookiesGreyText": {
+    "message": "Yeniden başlatmaya kadar seçili çerezleri koru…",
+    "description": "Greylist variant of keepSelectedCookiesText. Found in Expression Options."
+  },
+  "keepCacheText": {
+    "message": "Önbelleği koru",
+    "description": "Keep Cache. Found in Expression Options. For Whitelist entries."
+  },
+  "keepCacheGreyText": {
+    "message": "Yeniden başlatmaya kadar önbelleği koru",
+    "description": "Keep Cache until restart. Found in Expression Options. For Greylist entries."
   },
   "keepDefaultIcon": {
     "message": "Tüm liste türlerinde Varsayılan Simgeleri Koru",
     "description": "Keep Default Icons on all list types. Disabled: keep blue icon, grey for automatic cleaning disabled. Enabled: red/yellow/blue depending on matching expressions in list."
   },
+  "keepIndexedDBText": {
+    "message": "IndexedDB'yi koru",
+    "description": "Keep IndexedDB. Found in Expression Options. For Whitelist entries."
+  },
+  "keepIndexedDBGreyText": {
+    "message": "Yeniden başlatmaya kadar IndexedDB'yi koru",
+    "description": "Keep IndexedDB until restart. Found in Expression Options. For Greylist entries."
+  },
   "keepLocalstorageText": {
     "message": "Yerel Depolama bilgilerini koru",
     "description": "Keep LocalStorage. Found in Expression Options. For Whitelist entries."
+  },
+  "keepLocalstorageGreyText": {
+    "message": "Yeniden başlatmaya kadar Yerel Depolamayı koru",
+    "description": "Keep LocalStorage until restart. Found in Expression Options. For Greylist entries."
+  },
+  "keepPluginDataText": {
+    "message": "Eklenti verilerini koru",
+    "description": "Keep Plugin Data. Found in Expression Options. For Whitelist entries."
+  },
+  "keepPluginDataGreyText": {
+    "message": "Yeniden başlatmaya kadar eklenti verilerini koru",
+    "description": "Keep Plugin Data until restart. Found in Expression Options. For Greylist entries."
+  },
+  "keepFileSystemsText": {
+    "message": "Dosya Sistemini koru",
+    "description": "Keep File System. Found in Expression Options. For Whitelist entries."
+  },
+  "keepFileSystemsGreyText": {
+    "message": "Yeniden başlatmaya kadar Dosya Sistemini koru",
+    "description": "Keep File System until restart. Found in Expression Options. For Greylist entries."
+  },
+  "keepServiceWorkersText": {
+    "message": "Service Workers'ı koru",
+    "description": "Keep Service Workers. Found in Expression Options. For Whitelist entries."
+  },
+  "keepServiceWorkersGreyText": {
+    "message": "Yeniden başlatmaya kadar Service Workers'ı koru",
+    "description": "Keep Service Workers until restart. Found in Expression Options. For Greylist entries."
   },
   "keepText": {
     "message": "Koru",
@@ -328,6 +568,10 @@
   "listTypeText": {
     "message": "Liste türü",
     "description": "List Type"
+  },
+  "localStorageCleanupText": {
+    "message": "Yerel Depolama temizlemeyi etkinleştir (Firefox 58+, Chrome 74+)",
+    "description": "Enable LocalStorage Cleanup (Firefox 58+, Chrome 74+). Found in CAD Settings."
   },
   "localStorageText": {
     "message": "YerelDepolama",
@@ -375,6 +619,10 @@
       }
     }
   },
+  "manualCleanSiteDataAll": {
+    "message": "Bu alan adı için tümünü temizle",
+    "description": "Clean All for this domain. Found in Popup clean dropdown menu."
+  },
   "manualCleanSiteDataAllDomain": {
     "message": "Tüm site verisini $domain$ alan adı için temizle",
     "description": "Clear all site data for $domain$. Found in Popup clean dropdown menu as mouseover.",
@@ -413,6 +661,76 @@
       }
     }
   },
+  "manualCleanSiteDataIndexedDB": {
+    "message": "Bu alan adı için IndexedDB'yi temizle",
+    "description": "Clean IndexedDB for this domain. Found in Popup clean dropdown menu."
+  },
+  "manualCleanSiteDataIndexedDBDomain": {
+    "message": "$domain$ için tüm IndexedDB'yi sil",
+    "description": "Clear all IndexedDB for $domain$. Found in Popup clean dropdown menu as mouseover.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "example.com"
+      }
+    }
+  },
+  "manualCleanSiteDataLocalStorage": {
+    "message": "Bu alan adı için Yerel Depolamayı temizle",
+    "description": "Clean LocalStorage for this domain. Found in Popup clean dropdown menu."
+  },
+  "manualCleanSiteDataLocalStorageDomain": {
+    "message": "$domain$ için tüm Yerel Depolamayı sil",
+    "description": "Clear all LocalStorage for $domain$. Found in Popup clean dropdown menu as mouseover.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "example.com"
+      }
+    }
+  },
+  "manualCleanSiteDataPluginData": {
+    "message": "Bu alan adı için Eklenti Verilerini temizle",
+    "description": "Clean Plugin Data for this domain. Found in Popup clean dropdown menu."
+  },
+  "manualCleanSiteDataPluginDataDomain": {
+    "message": "$domain$ için tüm Eklenti Verilerini sil",
+    "description": "Clear all Plugin Data for $domain$. Found in Popup clean dropdown menu as mouseover.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "example.com"
+      }
+    }
+  },
+  "manualCleanSiteDataFileSystems": {
+    "message": "Bu alan adı için Dosya Sistemini temizle",
+    "description": "Clean File System for this domain. Found in Popup clean dropdown menu."
+  },
+  "manualCleanSiteDataFileSystemsDomain": {
+    "message": "$domain$ için tüm Dosya Sistemini sil",
+    "description": "Clear all File System for $domain$. Found in Popup clean dropdown menu as mouseover.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "google.com"
+      }
+    }
+  },
+  "manualCleanSiteDataServiceWorkers": {
+    "message": "Bu alan adı için Service Workers'ı temizle",
+    "description": "Clean Service Workers for this domain. Found in Popup clean dropdown menu."
+  },
+  "manualCleanSiteDataServiceWorkersDomain": {
+    "message": "$domain$ için tüm Service Workers'ı sil",
+    "description": "Clear all Service Workers for $domain$. Found in Popup clean dropdown menu as mouseover.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "example.com"
+      }
+    }
+  },
   "manualCleanSuccess": {
     "message": "$url$ içeriğindeki $siteData$ için temizlik sonucu:",
     "description": "Cleanup for $siteData$ on $url$ result:  Shown as notification after successful manual cleaning.",
@@ -427,6 +745,10 @@
       }
     }
   },
+  "manualNotificationsText": {
+    "message": "Elle site verisi temizliklerinde bildirim göster",
+    "description": "Show Notification from Manual Site Data Cleanups. Found in settings"
+  },
   "matchedDomainExpressionText": {
     "message": "Eşleşen site kuralı",
     "description": "Matched Domain Expression"
@@ -438,6 +760,10 @@
   "minutesText": {
     "message": "Dakika",
     "description": "minute(s)"
+  },
+  "missingContainerText": {
+    "message": "GEÇERSİZ KAPSAYICI",
+    "description": "INVALID CONTAINER. Shown when a CAD list exists but cannot link id to available containers (Firefox)."
   },
   "noCleanupLogText": {
     "message": "Temizleme kaydı bulunamadı",
@@ -451,6 +777,10 @@
     "message": "Özel Tarama / Gizli mod / InPrivate içindeki sekmeler için Temizleme Günlükleri oluşturulmaz.",
     "description": "Cleanup Logs will not be generated for tabs in Private Browsing / Incognito / InPrivate."
   },
+  "noSearchExpressionsFound": {
+    "message": "Yukarıdaki aramada ifade bulunamadı.",
+    "description": "No expressions found from search above.  Found in List of Expressions."
+  },
   "noRulesText": {
     "message": "Site için kural bulunamadı.",
     "description": "No rules matched this domain"
@@ -458,6 +788,24 @@
   "noneText": {
     "message": "Hiç biri",
     "description": "None"
+  },
+  "notificationContent": {
+    "message": "$total$ alan adından $Num$ çerez dahil bazı site verileri kaldırıldı: $Websites$",
+    "description": "Some site data, including 123 Cookie(s), removed from 8 domain(s), including: google.com, facebook.com",
+    "placeholders": {
+      "num": {
+        "content": "$1",
+        "example": "123"
+      },
+      "total": {
+        "content": "$2",
+        "example": "8"
+      },
+      "websites": {
+        "content": "$3",
+        "example": "google.com, facebook.com"
+      }
+    }
   },
   "notificationDisabledText": {
     "message": "Bildirimler kapatıldı",
@@ -471,9 +819,17 @@
     "message": "Tarayıcı çerezlerin temizlendi!",
     "description": "Cookies were deleted!  Used in Notification Title."
   },
+  "notificationTitleSiteData": {
+    "message": "Site verisi kaldırma tetiklendi!",
+    "description": "Site Data Removal Triggered!  Used in Notification Title."
+  },
   "notifyCookieCleanupDelayText": {
     "message": "Bildirim Süresi",
     "description": "Duration for Notifications"
+  },
+  "notifyCookieCleanUpText": {
+    "message": "Otomatik temizlikten sonra bildirim göster",
+    "description": "Show Notification After Automatic Cleanup. Found in settings."
   },
   "oldReleasesText": {
     "message": "Eski sürüm notları çevrimiçi olarak şurada görülebilir",
@@ -487,6 +843,14 @@
     "message": "Ayarlar",
     "description": "Options"
   },
+  "pluginDataCleanupText": {
+    "message": "Eklenti verisi temizlemeyi etkinleştir (Firefox 78+, Chrome 74+)",
+    "description": "Enable Plugin Data Cleanup (Firefox 78+, Chrome 74+). Found in CAD Settings."
+  },
+  "pluginDataText": {
+    "message": "Eklenti Verileri",
+    "description": "Plugin Data. Primarily used in notifications."
+  },
   "popupCookieCountText": {
     "message": "Çerezler",
     "description": "Cookies. Due to visual formatting, Cookie Count will always be located on the right side after the colon. Found in Popup near top-right."
@@ -498,6 +862,46 @@
   "questionExpression": {
     "message": "Kuralların nasıl çalıştığını öğrenmek ister misin?",
     "description": "How do Expressions work?"
+  },
+  "reasonCADSiteDataCookie": {
+    "message": "$hostname$ için site verisi temizliğini tetiklemek üzere temizlendi.",
+    "description": "Clean to trigger Site Data cleaning for $hostname$. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "hostname": {
+        "content": "$1",
+        "placeholder": "example.com"
+      }
+    }
+  },
+  "reasonCADSiteDataCookieRestart": {
+    "message": "Yeniden başlatmada $hostname$ için site verisi temizliğini tetiklemek üzere temizlendi.",
+    "description": "Clean to trigger Site Data cleaning for $hostname$ on restart. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "hostname": {
+        "content": "$1",
+        "placeholder": "example.com"
+      }
+    }
+  },
+  "reasonCleanCookieExpired": {
+    "message": "$hostname$ kaynaklı süresi dolmuş çerezler nedeniyle kısmi temizlik.",
+    "description": "Partial clean because of expired cookies from $hostname$. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "hostname": {
+        "content": "$1",
+        "placeholder": "sub.domain.com"
+      }
+    }
+  },
+  "reasonCleanCookieExpiredRestart": {
+    "message": "Yeniden başlatmada $hostname$ kaynaklı süresi dolmuş çerezler nedeniyle kısmi temizlik.",
+    "description": "Partial clean because of expired cookies from $hostname$ on restart. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "hostname": {
+        "content": "$1",
+        "placeholder": "sub.domain.com"
+      }
+    }
   },
   "reasonCleanCookieName": {
     "message": "$matchedExpression$ alan adı $listType$ içinde bulunduğu için kısmen temizlendi",
@@ -530,6 +934,34 @@
       "hostname": {
         "content": "$1",
         "example": "sub.google.com"
+      }
+    }
+  },
+  "reasonCleanPartitionedThirdParty": {
+    "message": "$cookieDomain$, $partition$ altında saklanan üçüncü taraf bölümlenmiş (CHIPS) bir çerez olduğu ve kendisi Whitelist'te bulunmadığı için temizlendi",
+    "description": "Clean because $cookieDomain$ is a third-party partitioned (CHIPS) cookie stored under $partition$ but is not itself whitelisted. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "cookieDomain": {
+        "content": "$1",
+        "example": ".doubleclick.net"
+      },
+      "partition": {
+        "content": "$2",
+        "example": "youtube.com"
+      }
+    }
+  },
+  "reasonCleanFirstPartyOnly": {
+    "message": "$partition$ yalnızca birinci taraf çerezlerini koruduğu için temizlendi ($cookieDomain$ siteler arası bölümlenmiş bir çerez)",
+    "description": "Clean because the partition site is set to keep first-party cookies only. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "cookieDomain": {
+        "content": "$1",
+        "example": "youtube.com"
+      },
+      "partition": {
+        "content": "$2",
+        "example": "x.com"
       }
     }
   },
@@ -579,6 +1011,10 @@
     "message": "Sürüm Hakkında",
     "description": "Release Notes"
   },
+  "removeActivityLogEntryText": {
+    "message": "Kayıt Girdisini Kaldır",
+    "description": "Remove Log Entry. Shown in summary activity log for individual log removal."
+  },
   "removeAllExpressions": {
     "message": "Tüm İfadeleri Kaldır",
     "description": "Remove All Expressions"
@@ -605,6 +1041,10 @@
     "message": "Kuralı temizle",
     "description": "Remove expression"
   },
+  "removeListText": {
+    "message": "Seçili listedeki tüm ifadeleri kaldır",
+    "description": "Remove All Expressions from Selected List. Shown in List of Expressions, only on Firefox and if containers/contextual identities is enabled."
+  },
   "removeStorageCount": {
     "message": "$count$ içerik $storageType$ kısmından silindi.",
     "description": "Removed $count$ item(s) from $storageType$. Used in manual localstorage clean notification.",
@@ -622,6 +1062,10 @@
   "reportIssuesText": {
     "message": "Buradan sorunları bildirebilir veya sonraki sürümlerde görmek isteyeceğiniz önerilerde bulunabilirsiniz",
     "description": "Report issues and suggest features"
+  },
+  "resetCookieCounterText": {
+    "message": "Çerez sayaçlarını sıfırla",
+    "description": "Reset Cookie Counters. Button in Welcome Page."
   },
   "resetExtensionDataText": {
     "message": "Eklenti Verisini Sıfırla",
@@ -648,6 +1092,14 @@
   "secondsText": {
     "message": "Saniye",
     "description": "second(s)"
+  },
+  "serviceWorkersCleanupText": {
+    "message": "Service Workers temizlemeyi etkinleştir (Firefox 77+, Chrome 74+)",
+    "description": "Enable Service Workers Cleanup (Firefox 77+, Chrome 74+). Found in CAD Settings."
+  },
+  "serviceWorkersText": {
+    "message": "Service Workers",
+    "description": "Service Workers. Primarily used in notifications."
   },
   "sessionStorageText": {
     "message": "OturumDepolama",
@@ -682,6 +1134,14 @@
   "showNumberOfCookiesInIconText": {
     "message": "Bu Etki Alanı için Çerez Sayısını Simge Üzerinde Göster",
     "description": "Show Number of Cookies for that Domain over the Icon"
+  },
+  "siteDataEmptyOnEnable": {
+    "message": "Yeni etkinleştirilen tarama verisi türlerinin mevcut verilerini temizle",
+    "description": "Clean Existing Data for Newly Enabled Browsing Data Types"
+  },
+  "siteDataText": {
+    "message": "Site Verileri",
+    "description": "Site Data. Found in Activity Log Summary and Notifications."
   },
   "sizePopupText": {
     "message": "Popup Boyutu (px olarak)",
@@ -761,8 +1221,76 @@
     "message": "Hoşgeldiniz",
     "description": "Welcome"
   },
+  "expressionListText": {
+    "message": "İfade Listesi",
+    "description": "List of Expressions"
+  },
   "whiteListWordText": {
     "message": "Whitelist (Güvenilir-liste)",
     "description": "Whitelist"
+  },
+  "setupRequiredText": {
+    "message": "Bir seçim yapmanız gerekiyor. Siz seçene kadar Cookie AutoDelete hiçbir şeyi temizlemez.",
+    "description": "A choice is required. Cookie AutoDelete will not clean anything until you choose."
+  },
+  "setupCleanAllTitle": {
+    "message": "Her şeyi temizle",
+    "description": "Clean everything"
+  },
+  "setupCleanAllDescription": {
+    "message": "Bir sekmeyi kapattığınız anda, açık olmayan tüm sitelerin çerezleri silinir. Hesaplarınızdan çıkış yapılır.",
+    "description": "As soon as you close a tab, cookies are deleted for every site that is not open. You will be signed out of your accounts."
+  },
+  "setupChooseTitle": {
+    "message": "Önce neyin korunacağını seçin",
+    "description": "Choose what to keep first"
+  },
+  "setupChooseDescription": {
+    "message": "Oturumunuzun açık kalmasını istediğiniz siteleri seçin. Geri kalan her şey \"Her şeyi temizle\" seçeneğindeki gibi temizlenir.",
+    "description": "Pick the sites you want to stay signed in to. Everything else is cleaned as in \"Clean everything\"."
+  },
+  "setupBackText": {
+    "message": "Geri",
+    "description": "Back"
+  },
+  "setupOpenNowText": {
+    "message": "Şu an açık",
+    "description": "Open now"
+  },
+  "setupKnownText": {
+    "message": "Bulunan bilinen hizmetler",
+    "description": "Known services found"
+  },
+  "setupSearchText": {
+    "message": "Diğer siteleri ara",
+    "description": "Search other sites"
+  },
+  "setupKeepButton": {
+    "message": "Seçili siteleri koru ve temizlemeye başla",
+    "description": "Keep the selected sites and start cleaning"
+  },
+  "setupDeleteNote": {
+    "message": "Diğer tüm sitelerin çerezleri silinecek.",
+    "description": "Cookies of all other sites will be deleted."
+  },
+  "setupPendingText": {
+    "message": "Kurulum tamamlanmadı. Siz seçene kadar hiçbir çerez silinmez.",
+    "description": "Setup is not finished. No cookies are deleted until you choose."
+  },
+  "setupFinishText": {
+    "message": "Kurulumu tamamla",
+    "description": "Finish setup"
+  },
+  "setupReadError": {
+    "message": "Çerezleriniz okunamadı. Sayfayı yeniden yükleyip tekrar deneyin.",
+    "description": "Could not read your cookies. Reload this page to try again."
+  },
+  "setupSaveError": {
+    "message": "Seçiminiz kaydedilemedi. Sayfayı yeniden yükleyip tekrar deneyin.",
+    "description": "Could not save your choice. Reload this page and try again."
+  },
+  "setupWildcardNote": {
+    "message": "example.com o adresi ve www.example.com adresini korur. *.example.com ayrıca mail.example.com gibi diğer tüm alt alan adlarını da korur.",
+    "description": "Difference between a domain and its wildcard"
   }
 }
