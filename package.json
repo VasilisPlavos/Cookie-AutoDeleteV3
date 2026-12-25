@@ -93,6 +93,9 @@
   "overrides": {
     "eslint-plugin-react": {
       "eslint": "$eslint"
+    },
+    "jest-environment-jsdom": {
+      "parse5": "^8.1.1"
     }
   }
 }
